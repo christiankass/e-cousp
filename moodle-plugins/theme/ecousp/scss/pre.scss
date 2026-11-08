@@ -1,0 +1,22 @@
+// COUSP palette: institutional blue, DRC flag yellow as accent, red kept for alerts.
+// System fonts on purpose: no web font download on slow connections.
+$primary: #0B5CAD;
+$secondary: #4A5B6E;
+$success: #1C6B35;
+$info: #0B5CAD;
+$warning: #F2C200;
+$danger: #B42318;
+$dark: #0F2238;
+$body-color: #0F2238;
+$link-color: #0B5CAD;
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+$headings-font-weight: 700;
+$border-radius: .5rem;
+$border-radius-lg: .75rem;
+
+$ecousp-navy: #0B3A6E;
+$ecousp-ink: #0F2238;
+$ecousp-muted: #4A5B6E;
+$ecousp-line: #DDE3EA;
+$ecousp-tint: #E7F0FA;
+$ecousp-yellow: #F2C200;

@@ -7,7 +7,7 @@ on:
 
 jobs:
   plugin:
-    name: Plugin local_ecousp (Moodle ${{ matrix.moodle-branch }}, PHP ${{ matrix.php }})
+    name: ${{ matrix.plugin }} (Moodle ${{ matrix.moodle-branch }}, PHP ${{ matrix.php }})
     runs-on: ubuntu-22.04
 
     services:
@@ -26,6 +26,13 @@ jobs:
         include:
           - php: '8.3'
             moodle-branch: 'MOODLE_405_STABLE'
+            plugin: local/ecousp
+            extra: ''
+          - php: '8.3'
+            moodle-branch: 'MOODLE_405_STABLE'
+            plugin: theme/ecousp
+            # The theme uses the catalogue of local_ecousp.
+            extra: local/ecousp
 
     steps:
       - name: Check out repository
@@ -49,8 +56,14 @@ jobs:
           sudo locale-gen en_AU.UTF-8
           echo "NVM_DIR=$HOME/.nvm" >> $GITHUB_ENV
 
+      # --extra-plugins takes a folder holding one sub-folder per plugin.
+      - name: Prepare required plugins
+        run: |
+          mkdir -p extra
+          if [ -n "${{ matrix.extra }}" ]; then cp -r "repo/moodle-plugins/${{ matrix.extra }}" extra/; fi
+
       - name: Install Moodle and the plugin
-        run: moodle-plugin-ci install --plugin ./repo/moodle-plugins/local/ecousp --db-host=127.0.0.1
+        run: moodle-plugin-ci install --plugin ./repo/moodle-plugins/${{ matrix.plugin }} --extra-plugins ./extra --db-host=127.0.0.1
         env:
           DB: pgsql
           MOODLE_BRANCH: ${{ matrix.moodle-branch }}

@@ -53,7 +53,7 @@ class review_manager {
         require_once($CFG->dirroot . '/course/lib.php');
 
         $context = \context_course::instance($courseid);
-        $meta = self::get_or_create_meta($courseid);
+        $meta = self::get_meta($courseid);
         $from = $meta->state;
         $to = workflow::next_state($from, $action);
 
@@ -160,12 +160,31 @@ class review_manager {
     }
 
     /**
+     * Update the catalogue fields of a course (never its workflow state).
+     *
+     * @param int $courseid
+     * @param array $fields Catalogue fields only: languages, accesstype, modality, difficulty,
+     *     confidentiality, durationminutes, targetaudience.
+     */
+    public static function update_meta(int $courseid, array $fields): void {
+        global $DB, $USER;
+        $allowed = ['languages', 'accesstype', 'modality', 'difficulty', 'confidentiality', 'durationminutes',
+            'targetaudience'];
+        $meta = self::get_meta($courseid);
+        foreach (array_intersect_key($fields, array_flip($allowed)) as $field => $value) {
+            $meta->$field = $value;
+        }
+        $meta->usermodified = $USER->id;
+        $DB->update_record('local_ecousp_course_meta', $meta);
+    }
+
+    /**
      * Fetch the metadata row of a course, creating it in draft state if missing.
      *
      * @param int $courseid
      * @return \stdClass
      */
-    private static function get_or_create_meta(int $courseid): \stdClass {
+    public static function get_meta(int $courseid): \stdClass {
         global $DB, $USER;
         $meta = $DB->get_record('local_ecousp_course_meta', ['courseid' => $courseid]);
         if ($meta) {

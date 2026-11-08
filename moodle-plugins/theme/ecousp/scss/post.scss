@@ -1,0 +1,333 @@
+// e-COUSP styles, added after Boost.
+
+.navbar.fixed-top {
+    border-bottom: 3px solid $ecousp-yellow;
+}
+
+// Home page.
+.ecousp-home {
+    margin-bottom: 2rem;
+}
+
+.ecousp-hero {
+    background: $ecousp-navy;
+    color: #fff;
+    border-radius: $border-radius-lg;
+    padding: 3rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: center;
+
+    h1 {
+        color: #fff;
+        font-size: 2.4rem;
+        font-weight: 800;
+        line-height: 1.1;
+        margin: 1rem 0;
+    }
+
+    a:not(.btn) {
+        color: #fff;
+        font-weight: 600;
+        text-decoration: underline;
+    }
+}
+
+.ecousp-hero-text {
+    flex: 1 1 28rem;
+    min-width: 0;
+}
+
+.ecousp-hero-lead {
+    font-size: 1.15rem;
+    color: #D3DEEA;
+    max-width: 38rem;
+}
+
+.ecousp-eyebrow {
+    display: inline-block;
+    background: rgba(242, 194, 0, .16);
+    color: #F7D54A;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .03em;
+    padding: .3rem .8rem;
+    border-radius: 999px;
+}
+
+.ecousp-hero-search {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    background: #fff;
+    padding: .5rem;
+    border-radius: $border-radius-lg;
+    max-width: 38rem;
+    margin: 1.5rem 0 1rem;
+
+    input {
+        flex: 1 1 10rem;
+        min-width: 0;
+        border: 0;
+    }
+
+    .btn {
+        background: $ecousp-yellow;
+        border-color: $ecousp-yellow;
+        color: $ecousp-ink;
+        font-weight: 700;
+    }
+}
+
+.ecousp-hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+.ecousp-stats {
+    flex: 1 1 18rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.ecousp-stat {
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: $border-radius-lg;
+    padding: 1.25rem;
+
+    strong {
+        display: block;
+        font-size: 1.9rem;
+        color: #F7D54A;
+    }
+
+    span {
+        color: #D3DEEA;
+        font-size: .9rem;
+    }
+}
+
+.ecousp-section {
+    margin-top: 3rem;
+
+    h2 {
+        font-weight: 800;
+    }
+}
+
+.ecousp-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.ecousp-themes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 1rem;
+
+    a {
+        display: block;
+        background: #fff;
+        border: 1px solid $ecousp-line;
+        border-radius: $border-radius-lg;
+        padding: 1rem 1.25rem;
+        color: $ecousp-ink;
+        font-weight: 700;
+        text-decoration: none;
+
+        &:hover,
+        &:focus {
+            border-color: $primary;
+        }
+
+        span {
+            display: block;
+            font-weight: 400;
+            font-size: .85rem;
+            color: $ecousp-muted;
+        }
+    }
+}
+
+.ecousp-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 2rem;
+    background: #fff;
+    border: 1px solid $ecousp-line;
+    border-radius: $border-radius-lg;
+    padding: 2rem;
+
+    .ecousp-step-number {
+        font-size: .8rem;
+        font-weight: 800;
+        letter-spacing: .06em;
+        color: $primary;
+    }
+}
+
+.ecousp-disclaimer {
+    margin-top: 2rem;
+    font-size: .875rem;
+    color: $ecousp-muted;
+    border-left: 4px solid $ecousp-yellow;
+    padding: .75rem 1rem;
+    background: #fff;
+}
+
+// Catalogue and course cards (templates from local_ecousp).
+.ecousp-lead {
+    color: $ecousp-muted;
+    font-size: 1.05rem;
+}
+
+.ecousp-catalogue-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.ecousp-filters {
+    flex: 1 1 10rem;
+    max-width: 18rem;
+    background: #fff;
+    border: 1px solid $ecousp-line;
+    border-radius: $border-radius-lg;
+    padding: 1.25rem;
+}
+
+.ecousp-results {
+    flex: 999 1 30rem;
+    min-width: 0;
+}
+
+.ecousp-searchbar {
+    display: flex;
+    gap: .5rem;
+    margin-bottom: .75rem;
+}
+
+.ecousp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 1.25rem;
+}
+
+.ecousp-card {
+    background: #fff;
+    border: 1px solid $ecousp-line;
+    border-radius: $border-radius-lg;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+
+    &:focus-within,
+    &:hover {
+        border-color: $primary;
+    }
+}
+
+.ecousp-card-image {
+    height: 8rem;
+    background: $ecousp-tint;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.ecousp-card-body {
+    padding: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+    flex: 1;
+}
+
+.ecousp-card-title {
+    font-size: 1.05rem;
+    margin: 0;
+
+    a {
+        color: $ecousp-ink;
+        text-decoration: none;
+
+        // Whole card is clickable.
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+        }
+    }
+}
+
+.ecousp-card-summary {
+    font-size: .9rem;
+    color: $ecousp-muted;
+    margin: 0;
+}
+
+.ecousp-card-meta {
+    margin: auto 0 0;
+    padding-top: .6rem;
+    border-top: 1px solid #EEF1F5;
+    font-size: .85rem;
+    color: $ecousp-muted;
+}
+
+.ecousp-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+}
+
+.ecousp-badge {
+    font-size: .75rem;
+    font-weight: 700;
+    padding: .2rem .6rem;
+    border-radius: 999px;
+    background: #EEF1F5;
+    color: #34475C;
+}
+
+.ecousp-badge-free {
+    background: #E6F4EA;
+    color: #1C6B35;
+}
+
+.ecousp-badge-private {
+    background: #EEE8F8;
+    color: #4B2E83;
+}
+
+.ecousp-badge-paid,
+.ecousp-badge-mixed {
+    background: #FFF6D6;
+    color: #6B5300;
+}
+
+// The hero already names the site: no second page title on the site home.
+.ecousp-frontpage #page-header {
+    display: none;
+}
+
+// Institutional logo: nearly square, so give it the full height of the navigation bar.
+.navbar .navbar-brand .logo {
+    max-height: 48px;
+}
+
+#page-login-index .login-logo img {
+    max-height: 160px;
+}
