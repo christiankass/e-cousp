@@ -93,6 +93,62 @@ class review_manager {
     }
 
     /**
+     * Workflow actions the user may apply to a course right now.
+     *
+     * @param int $courseid
+     * @param int|null $userid Defaults to the current user.
+     * @return string[]
+     */
+    public static function get_available_actions(int $courseid, ?int $userid = null): array {
+        $context = \context_course::instance($courseid);
+        $state = self::get_state($courseid);
+        $actions = [];
+        foreach (workflow::get_actions($state) as $action) {
+            if (has_capability(workflow::required_capability($state, $action), $context, $userid)) {
+                $actions[] = $action;
+            }
+        }
+        return $actions;
+    }
+
+    /**
+     * Whether the user takes part in the workflow of a course (may see its validation page).
+     *
+     * @param int $courseid
+     * @param int|null $userid Defaults to the current user.
+     * @return bool
+     */
+    public static function can_view(int $courseid, ?int $userid = null): bool {
+        return has_any_capability(workflow::CAPABILITIES, \context_course::instance($courseid), $userid);
+    }
+
+    /**
+     * Courses waiting for a review step the user is allowed to perform, oldest first.
+     *
+     * Drafts are left out: they wait for their trainer, not for a reviewer.
+     *
+     * @param int|null $userid Defaults to the current user.
+     * @return \stdClass[] Records with courseid, fullname, state, timemodified and actions.
+     */
+    public static function get_queue(?int $userid = null): array {
+        global $DB;
+        [$insql, $params] = $DB->get_in_or_equal(workflow::PENDING_STATES, SQL_PARAMS_NAMED);
+        $sql = "SELECT m.courseid, c.fullname, m.state, m.timemodified
+                  FROM {local_ecousp_course_meta} m
+                  JOIN {course} c ON c.id = m.courseid
+                 WHERE m.state $insql
+              ORDER BY m.timemodified ASC, m.id ASC";
+        $queue = [];
+        foreach ($DB->get_records_sql($sql, $params) as $row) {
+            $row->actions = self::get_available_actions($row->courseid, $userid);
+            if ($row->actions) {
+                $queue[] = $row;
+            }
+        }
+        return $queue;
+    }
+
+    /**
      * Review history of a course, oldest first.
      *
      * @param int $courseid

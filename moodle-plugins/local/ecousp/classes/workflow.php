@@ -46,6 +46,22 @@ class workflow {
     /** @var string Withdrawn from the catalogue, history kept. */
     public const STATE_ARCHIVED = 'archived';
 
+    /** @var string[] States waiting for a reviewer, not for the trainer. */
+    public const PENDING_STATES = [
+        self::STATE_SUBMITTED,
+        self::STATE_REVIEWED,
+        self::STATE_VALIDATED,
+        self::STATE_APPROVED,
+    ];
+
+    /** @var string[] Every capability used by the workflow. */
+    public const CAPABILITIES = [
+        'local/ecousp:submitforreview',
+        'local/ecousp:review',
+        'local/ecousp:validate',
+        'local/ecousp:approve',
+    ];
+
     /**
      * Allowed transitions: state => action => [target state, capability, comment required].
      */
