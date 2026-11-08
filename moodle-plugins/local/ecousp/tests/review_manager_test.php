@@ -80,4 +80,56 @@ final class review_manager_test extends \advanced_testcase {
         $this->expectException(\required_capability_exception::class);
         review_manager::apply($course->id, 'acceptreview');
     }
+
+    /**
+     * The queue shows each reviewer only the courses waiting for their step.
+     */
+    public function test_queue_and_available_actions(): void {
+        $this->resetAfterTest();
+        $generator = $this->getDataGenerator();
+        $course = $generator->create_course();
+        $draft = $generator->create_course();
+        $trainer = $generator->create_and_enrol($course, 'editingteacher');
+        $reviewer = $generator->create_user();
+        $roleid = $this->get_role_id('ecousp_reviewer');
+        $generator->role_assign($roleid, $reviewer->id, \context_course::instance($course->id)->id);
+        $generator->role_assign($roleid, $reviewer->id, \context_course::instance($draft->id)->id);
+
+        $this->assertSame(['submit'], review_manager::get_available_actions($course->id, $trainer->id));
+        $this->assertSame([], review_manager::get_available_actions($course->id, $reviewer->id));
+        $this->assertTrue(review_manager::can_view($course->id, $reviewer->id));
+
+        $this->setUser($trainer);
+        review_manager::apply($course->id, 'submit');
+
+        $queue = review_manager::get_queue($reviewer->id);
+        $this->assertCount(1, $queue);
+        $this->assertEquals($course->id, $queue[0]->courseid);
+        $this->assertSame(['acceptreview', 'rejectreview'], $queue[0]->actions);
+
+        // The trainer cannot review, so nothing waits for them.
+        $this->assertSame([], review_manager::get_queue($trainer->id));
+    }
+
+    /**
+     * A learner takes no part in the workflow.
+     */
+    public function test_learner_cannot_view(): void {
+        $this->resetAfterTest();
+        $course = $this->getDataGenerator()->create_course();
+        $learner = $this->getDataGenerator()->create_and_enrol($course, 'student');
+        $this->assertFalse(review_manager::can_view($course->id, $learner->id));
+        $this->assertSame([], review_manager::get_available_actions($course->id, $learner->id));
+    }
+
+    /**
+     * Id of a role by short name.
+     *
+     * @param string $shortname
+     * @return int
+     */
+    private function get_role_id(string $shortname): int {
+        global $DB;
+        return (int) $DB->get_field('role', 'id', ['shortname' => $shortname], MUST_EXIST);
+    }
 }

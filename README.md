@@ -40,9 +40,10 @@ docs/                      Architecture et décisions
 
 ## Plugin `local_ecousp`
 
-Ce que contient la version 0.1.0 :
+Ce que contient la version 0.2.0 :
 
 - **Circuit de validation institutionnelle** (cahier des charges, § 7) : brouillon, relecture scientifique, validation pédagogique, approbation institutionnelle, publication, archivage. Chaque étape est protégée par une capacité, les refus exigent un commentaire, tout est historisé. La publication rend le cours visible, l'archivage le masque.
+- **Écrans de validation** : page « Validation institutionnelle » dans le menu de chaque cours (état, actions permises selon le rôle, commentaire, historique) et page `local/ecousp/queue.php` listant les formations qui attendent une action de l'utilisateur.
 - **Rôles COUSP** créés à l'installation : relecteur scientifique, coordonnateur provincial de formation, responsable pédagogique COUSP. Les autres profils utilisent les rôles Moodle standards (voir [docs/architecture.md](docs/architecture.md)).
 - **Référentiel des 26 provinces** de la RDC et table des organisations.
 - **Tables** des métadonnées de catalogue, affectations obligatoires par cohorte, commandes, coupons et journal d'audit.
@@ -61,9 +62,8 @@ moodle-plugin-ci phpunit
 ## Prochaines étapes
 
 1. Thème bilingue aux couleurs du COUSP et page catalogue avec les filtres du § 5.
-2. Écrans du circuit de validation (soumission, file de relecture, historique).
-3. Champs de profil province et organisation, cohortes provinciales, tableaux de bord.
-4. Certificats avec QR code et page publique de vérification.
-5. Passerelle de paiement manuel puis prestataire carte et mobile money (mode test).
-6. Chaîne vidéo multi-débit (HLS 240p à 720p) et piste audio.
-7. Configuration de production : TLS, sauvegardes chiffrées (restic), supervision.
+2. Champs de profil province et organisation, cohortes provinciales, tableaux de bord.
+3. Certificats avec QR code et page publique de vérification.
+4. Passerelle de paiement manuel puis prestataire carte et mobile money (mode test).
+5. Chaîne vidéo multi-débit (HLS 240p à 720p) et piste audio.
+6. Configuration de production : TLS, sauvegardes chiffrées (restic), supervision.
