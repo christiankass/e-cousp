@@ -1,0 +1,235 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+namespace local_ecousp\privacy;
+
+use core_privacy\local\metadata\collection;
+use core_privacy\local\request\approved_contextlist;
+use core_privacy\local\request\approved_userlist;
+use core_privacy\local\request\contextlist;
+use core_privacy\local\request\transform;
+use core_privacy\local\request\userlist;
+use core_privacy\local\request\writer;
+
+/**
+ * Privacy provider for local_ecousp.
+ *
+ * Review history and orders live in the course context, the audit log in the
+ * system context. On deletion, records are anonymised (userid set to 0, free
+ * text cleared) rather than removed, so that the validation history and the
+ * financial records required by the institution stay complete.
+ *
+ * @package    local_ecousp
+ * @copyright  2026 COUSP RDC
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+class provider implements
+    \core_privacy\local\metadata\provider,
+    \core_privacy\local\request\core_userlist_provider,
+    \core_privacy\local\request\plugin\provider {
+    /**
+     * Describe the personal data stored by this plugin.
+     *
+     * @param collection $collection
+     * @return collection
+     */
+    public static function get_metadata(collection $collection): collection {
+        $collection->add_database_table('local_ecousp_review', [
+            'courseid' => 'privacy:metadata:review:courseid',
+            'reviewcomment' => 'privacy:metadata:review:reviewcomment',
+            'userid' => 'privacy:metadata:review:userid',
+            'timecreated' => 'privacy:metadata:review:timecreated',
+        ], 'privacy:metadata:review');
+
+        $collection->add_database_table('local_ecousp_order', [
+            'userid' => 'privacy:metadata:order:userid',
+            'courseid' => 'privacy:metadata:order:courseid',
+            'amount' => 'privacy:metadata:order:amount',
+            'currency' => 'privacy:metadata:order:currency',
+            'status' => 'privacy:metadata:order:status',
+            'gatewayref' => 'privacy:metadata:order:gatewayref',
+            'timecreated' => 'privacy:metadata:order:timecreated',
+        ], 'privacy:metadata:order');
+
+        $collection->add_database_table('local_ecousp_audit', [
+            'userid' => 'privacy:metadata:audit:userid',
+            'action' => 'privacy:metadata:audit:action',
+            'timecreated' => 'privacy:metadata:audit:timecreated',
+        ], 'privacy:metadata:audit');
+
+        return $collection;
+    }
+
+    /**
+     * Contexts holding data of a user.
+     *
+     * @param int $userid
+     * @return contextlist
+     */
+    public static function get_contexts_for_userid(int $userid): contextlist {
+        $contextlist = new contextlist();
+        foreach (['local_ecousp_review', 'local_ecousp_order'] as $table) {
+            $sql = "SELECT ctx.id
+                      FROM {context} ctx
+                      JOIN {{$table}} t ON t.courseid = ctx.instanceid AND ctx.contextlevel = :contextlevel
+                     WHERE t.userid = :userid";
+            $contextlist->add_from_sql($sql, ['contextlevel' => CONTEXT_COURSE, 'userid' => $userid]);
+        }
+        $sql = "SELECT ctx.id
+                  FROM {context} ctx
+                 WHERE ctx.contextlevel = :contextlevel
+                   AND EXISTS (SELECT 1 FROM {local_ecousp_audit} a WHERE a.userid = :userid)";
+        $contextlist->add_from_sql($sql, ['contextlevel' => CONTEXT_SYSTEM, 'userid' => $userid]);
+        return $contextlist;
+    }
+
+    /**
+     * Users holding data in a context.
+     *
+     * @param userlist $userlist
+     */
+    public static function get_users_in_context(userlist $userlist): void {
+        $context = $userlist->get_context();
+        if ($context->contextlevel == CONTEXT_COURSE) {
+            $params = ['courseid' => $context->instanceid];
+            $userlist->add_from_sql(
+                'userid',
+                'SELECT userid FROM {local_ecousp_review} WHERE courseid = :courseid AND userid > 0',
+                $params
+            );
+            $userlist->add_from_sql(
+                'userid',
+                'SELECT userid FROM {local_ecousp_order} WHERE courseid = :courseid AND userid > 0',
+                $params
+            );
+        } else if ($context->contextlevel == CONTEXT_SYSTEM) {
+            $userlist->add_from_sql('userid', 'SELECT userid FROM {local_ecousp_audit} WHERE userid > 0', []);
+        }
+    }
+
+    /**
+     * Export the data of a user.
+     *
+     * @param approved_contextlist $contextlist
+     */
+    public static function export_user_data(approved_contextlist $contextlist): void {
+        global $DB;
+        $userid = $contextlist->get_user()->id;
+        foreach ($contextlist->get_contexts() as $context) {
+            if ($context->contextlevel == CONTEXT_COURSE) {
+                $params = ['courseid' => $context->instanceid, 'userid' => $userid];
+                $reviews = $DB->get_records('local_ecousp_review', $params, 'id');
+                if ($reviews) {
+                    writer::with_context($context)->export_data(
+                        [get_string('privacy:metadata:review', 'local_ecousp')],
+                        (object) ['steps' => array_values(array_map(fn($r) => (object) [
+                            'action' => $r->action,
+                            'fromstate' => $r->fromstate,
+                            'tostate' => $r->tostate,
+                            'comment' => $r->reviewcomment,
+                            'time' => transform::datetime($r->timecreated),
+                        ], $reviews))]
+                    );
+                }
+                $orders = $DB->get_records('local_ecousp_order', $params, 'id');
+                if ($orders) {
+                    writer::with_context($context)->export_data(
+                        [get_string('privacy:metadata:order', 'local_ecousp')],
+                        (object) ['orders' => array_values(array_map(fn($o) => (object) [
+                            'amount' => $o->amount,
+                            'currency' => $o->currency,
+                            'status' => $o->status,
+                            'gatewayref' => $o->gatewayref,
+                            'receiptnumber' => $o->receiptnumber,
+                            'time' => transform::datetime($o->timecreated),
+                        ], $orders))]
+                    );
+                }
+            } else if ($context->contextlevel == CONTEXT_SYSTEM) {
+                $entries = $DB->get_records('local_ecousp_audit', ['userid' => $userid], 'id');
+                if ($entries) {
+                    writer::with_context($context)->export_data(
+                        [get_string('privacy:metadata:audit', 'local_ecousp')],
+                        (object) ['entries' => array_values(array_map(fn($a) => (object) [
+                            'area' => $a->area,
+                            'action' => $a->action,
+                            'time' => transform::datetime($a->timecreated),
+                        ], $entries))]
+                    );
+                }
+            }
+        }
+    }
+
+    /**
+     * Anonymise the data of every user in a context.
+     *
+     * @param \context $context
+     */
+    public static function delete_data_for_all_users_in_context(\context $context): void {
+        self::anonymise($context, null);
+    }
+
+    /**
+     * Anonymise the data of one user in the approved contexts.
+     *
+     * @param approved_contextlist $contextlist
+     */
+    public static function delete_data_for_user(approved_contextlist $contextlist): void {
+        $userid = $contextlist->get_user()->id;
+        foreach ($contextlist->get_contexts() as $context) {
+            self::anonymise($context, [$userid]);
+        }
+    }
+
+    /**
+     * Anonymise the data of several users in one context.
+     *
+     * @param approved_userlist $userlist
+     */
+    public static function delete_data_for_users(approved_userlist $userlist): void {
+        self::anonymise($userlist->get_context(), $userlist->get_userids());
+    }
+
+    /**
+     * Replace user references by 0 and clear free text.
+     *
+     * @param \context $context
+     * @param int[]|null $userids Null means every user.
+     */
+    private static function anonymise(\context $context, ?array $userids): void {
+        global $DB;
+        if ($userids === []) {
+            return;
+        }
+        $usersql = '';
+        $params = [];
+        if ($userids !== null) {
+            [$insql, $params] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED);
+            $usersql = " AND userid $insql";
+        }
+        if ($context->contextlevel == CONTEXT_COURSE) {
+            $params['courseid'] = $context->instanceid;
+            $DB->execute("UPDATE {local_ecousp_review} SET userid = 0, reviewcomment = ''
+                           WHERE courseid = :courseid $usersql", $params);
+            $DB->execute("UPDATE {local_ecousp_order} SET userid = 0
+                           WHERE courseid = :courseid $usersql", $params);
+        } else if ($context->contextlevel == CONTEXT_SYSTEM) {
+            $DB->execute("UPDATE {local_ecousp_audit} SET userid = 0, info = ''
+                           WHERE 1 = 1 $usersql", $params);
+        }
+    }
+}
