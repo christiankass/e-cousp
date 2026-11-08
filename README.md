@@ -18,6 +18,8 @@ docker compose up -d --build  # premier build : environ 10 minutes
 
 La plateforme répond ensuite sur http://localhost:8080 (port réglable dans `.env`).
 
+Sous Windows, lancer le script depuis Git Bash avec `MSYS_NO_PATHCONV=1 ./scripts/install.sh`, sinon Git Bash réécrit les chemins des conteneurs. Si le port 8080 est déjà pris, changer `MOODLE_HTTP_PORT` et `MOODLE_WWWROOT` dans `.env`.
+
 | Service | Rôle |
 | --- | --- |
 | `web` | Nginx : fichiers statiques, transmission à PHP-FPM |
