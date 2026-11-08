@@ -322,3 +322,12 @@
 .ecousp-frontpage #page-header {
     display: none;
 }
+
+// Institutional logo: nearly square, so give it the full height of the navigation bar.
+.navbar .navbar-brand .logo {
+    max-height: 48px;
+}
+
+#page-login-index .login-logo img {
+    max-height: 160px;
+}
