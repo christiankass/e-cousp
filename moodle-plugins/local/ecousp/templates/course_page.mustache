@@ -1,0 +1,115 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ecousp/course_page
+
+    Presentation page of a catalogue course.
+
+    Example context (json):
+    {
+        "title": "Surveillance intégrée des maladies et riposte",
+        "theme": "Surveillance",
+        "catalogueurl": "#",
+        "summary": "Collecte, analyse et transmission des données.",
+        "description": "<p>Collecte, analyse et transmission des données.</p>",
+        "image": false,
+        "cover": 3,
+        "badges": [{"text": "Gratuite", "kind": "free"}],
+        "meta": "Intermédiaire · 8 heures",
+        "learners": "12 apprenants",
+        "updated": "Mis à jour le 8 novembre 2026",
+        "action": {"label": "S'inscrire gratuitement", "url": "#"},
+        "privatemessage": false,
+        "modulecount": "5 modules",
+        "hasprogramme": true,
+        "programme": [{"number": 1, "name": "Introduction", "activities": "3 activités"}],
+        "targetaudience": "Équipes provinciales",
+        "hastrainers": true,
+        "trainers": [{"name": "Dr Mbuyi", "role": "Formateur"}]
+    }
+}}
+<div class="ecousp-course-page">
+    <section class="ecousp-course-hero">
+        <div class="ecousp-course-hero-text">
+            {{#theme}}<a class="ecousp-eyebrow" href="{{catalogueurl}}">{{theme}}</a>{{/theme}}
+            <h1>{{title}}</h1>
+            {{#summary}}<p class="ecousp-hero-lead">{{summary}}</p>{{/summary}}
+            <div class="ecousp-badges">
+                {{#badges}}<span class="ecousp-badge ecousp-badge-{{kind}}">{{text}}</span>{{/badges}}
+            </div>
+            <p class="ecousp-course-facts">
+                {{#meta}}<span>{{meta}}</span>{{/meta}}
+                {{#learners}}<span>{{learners}}</span>{{/learners}}
+                <span>{{updated}}</span>
+            </p>
+        </div>
+        <aside class="ecousp-course-buy">
+            <div class="ecousp-card-image ecousp-cover-{{cover}}" aria-hidden="true">
+                {{#image}}<img src="{{image}}" alt="">{{/image}}
+                {{^image}}<span class="ecousp-cover-icon"><svg viewBox="0 0 24 24" fill="#fff" focusable="false"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span>{{/image}}
+            </div>
+            <div class="ecousp-course-buy-body">
+                {{#action}}<a class="btn btn-primary btn-lg w-100" href="{{url}}">{{label}}</a>{{/action}}
+                {{#privatemessage}}<p class="alert alert-info mb-0">{{#str}}privatecourse, local_ecousp{{/str}}</p>{{/privatemessage}}
+                <h2 class="h6 mt-3">{{#str}}courseincludes, local_ecousp{{/str}}</h2>
+                <ul class="ecousp-includes">
+                    <li>{{modulecount}}</li>
+                    {{#meta}}<li>{{meta}}</li>{{/meta}}
+                    <li>{{#str}}includes_mobile, local_ecousp{{/str}}</li>
+                    <li>{{#str}}includes_certificate, local_ecousp{{/str}}</li>
+                </ul>
+            </div>
+        </aside>
+    </section>
+
+    <div class="ecousp-course-content">
+        {{#description}}
+        <section class="ecousp-panel">
+            <h2>{{#str}}description, local_ecousp{{/str}}</h2>
+            <div class="ecousp-description">{{{description}}}</div>
+        </section>
+        {{/description}}
+
+        {{#hasprogramme}}
+        <section class="ecousp-panel">
+            <h2>{{#str}}programme, local_ecousp{{/str}}</h2>
+            <p class="text-muted">{{modulecount}}</p>
+            <ol class="ecousp-programme">
+                {{#programme}}
+                <li><span class="ecousp-programme-number">{{number}}</span><span class="ecousp-programme-name">{{name}}</span><span class="ecousp-programme-count">{{activities}}</span></li>
+                {{/programme}}
+            </ol>
+        </section>
+        {{/hasprogramme}}
+
+        {{#targetaudience}}
+        <section class="ecousp-panel">
+            <h2>{{#str}}targetaudience, local_ecousp{{/str}}</h2>
+            <div>{{{targetaudience}}}</div>
+        </section>
+        {{/targetaudience}}
+
+        {{#hastrainers}}
+        <section class="ecousp-panel">
+            <h2>{{#str}}trainers, local_ecousp{{/str}}</h2>
+            <ul class="ecousp-trainers">
+                {{#trainers}}<li><span class="ecousp-avatar" aria-hidden="true"></span><span><strong>{{name}}</strong><br>{{role}}</span></li>{{/trainers}}
+            </ul>
+        </section>
+        {{/hastrainers}}
+    </div>
+</div>

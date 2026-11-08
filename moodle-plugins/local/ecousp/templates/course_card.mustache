@@ -22,23 +22,35 @@
     Example context (json):
     {
         "title": "Système de Gestion des Incidents",
+        "theme": "Gestion des incidents",
         "summary": "Fonctions, rôles et chaîne de commandement.",
         "url": "#",
         "image": false,
+        "cover": 2,
+        "isnew": true,
         "badges": [{"text": "Gratuite", "kind": "free"}, {"text": "Français", "kind": "neutral"}],
         "meta": "Débutant · 6 heures"
     }
 }}
 <article class="ecousp-card">
-    <div class="ecousp-card-image" aria-hidden="true">
+    <div class="ecousp-card-image ecousp-cover-{{cover}}" aria-hidden="true">
         {{#image}}<img src="{{image}}" alt="" loading="lazy">{{/image}}
+        {{^image}}<span class="ecousp-cover-icon"><svg viewBox="0 0 24 24" fill="#fff" focusable="false"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span>{{/image}}
+        {{#isnew}}<span class="ecousp-card-flag">{{#str}}new, local_ecousp{{/str}}</span>{{/isnew}}
     </div>
     <div class="ecousp-card-body">
-        <div class="ecousp-badges">
-            {{#badges}}<span class="ecousp-badge ecousp-badge-{{kind}}">{{text}}</span>{{/badges}}
-        </div>
+        {{#theme}}<p class="ecousp-card-theme">{{theme}}</p>{{/theme}}
         <h3 class="ecousp-card-title"><a href="{{url}}">{{title}}</a></h3>
         {{#summary}}<p class="ecousp-card-summary">{{summary}}</p>{{/summary}}
         {{#meta}}<p class="ecousp-card-meta">{{meta}}</p>{{/meta}}
+        {{#hasprogress}}
+        <div class="ecousp-progress" role="progressbar" aria-valuenow="{{progress}}" aria-valuemin="0" aria-valuemax="100">
+            <span style="width: {{progress}}%"></span>
+        </div>
+        <p class="ecousp-card-meta">{{#str}} progresspercent, local_ecousp, {{progress}} {{/str}}</p>
+        {{/hasprogress}}
+        <div class="ecousp-badges">
+            {{#badges}}<span class="ecousp-badge ecousp-badge-{{kind}}">{{text}}</span>{{/badges}}
+        </div>
     </div>
 </article>

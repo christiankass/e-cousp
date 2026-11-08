@@ -43,7 +43,7 @@ class catalogue {
     /**
      * Published courses the user may see in the catalogue, matching the filters.
      *
-     * @param array $filters Keys: q (text), category (int), language (fr|en), difficulty, accesstype, modality.
+     * @param array $filters Keys: q (text), courseid (int), category (int), language (fr|en), difficulty, accesstype, modality.
      * @param int|null $userid Defaults to the current user.
      * @param int $limit 0 means no limit.
      * @return \stdClass[] Course records joined with their catalogue metadata.
@@ -70,6 +70,10 @@ class catalogue {
                 . $DB->sql_like('c.summary', ':q2', false, false) . ')';
             $params['q1'] = $params['q2'] = '%' . $DB->sql_like_escape($q) . '%';
         }
+        if (!empty($filters['courseid'])) {
+            $where[] = 'c.id = :courseid';
+            $params['courseid'] = (int) $filters['courseid'];
+        }
         if (!empty($filters['category'])) {
             $where[] = 'c.category = :category';
             $params['category'] = (int) $filters['category'];
@@ -86,12 +90,24 @@ class catalogue {
         }
 
         $sql = "SELECT c.id, c.fullname, c.shortname, c.summary, c.summaryformat, c.category,
-                       m.modality, m.difficulty, m.durationminutes, m.languages, m.accesstype, m.timemodified
+                       m.modality, m.difficulty, m.durationminutes, m.languages, m.accesstype, m.targetaudience,
+                       m.timemodified
                   FROM {course} c
                   JOIN {local_ecousp_course_meta} m ON m.courseid = c.id
                  WHERE " . implode(' AND ', $where) . "
               ORDER BY m.timemodified DESC, c.id DESC";
         return array_values($DB->get_records_sql($sql, $params, 0, $limit));
+    }
+
+    /**
+     * A course as listed in the catalogue for this user, or null when it is not listed.
+     *
+     * @param int $courseid
+     * @param int|null $userid Defaults to the current user.
+     * @return \stdClass|null
+     */
+    public static function get_listed(int $courseid, ?int $userid = null): ?\stdClass {
+        return self::search(['courseid' => $courseid], $userid)[0] ?? null;
     }
 
     /**
@@ -145,14 +161,32 @@ class catalogue {
         if ($course->durationminutes) {
             $meta[] = format_time($course->durationminutes * MINSECS);
         }
+        $category = \core_course_category::get($course->category, IGNORE_MISSING, true);
+        $title = format_string($course->fullname, true, ['context' => $context]);
         return [
             'id' => $course->id,
-            'title' => format_string($course->fullname, true, ['context' => $context]),
+            'title' => $title,
+            'theme' => $category ? $category->get_formatted_name() : '',
             'summary' => \core_text::strlen($summary) > 160 ? \core_text::substr($summary, 0, 157) . '…' : $summary,
-            'url' => (new \moodle_url('/course/view.php', ['id' => $course->id]))->out(false),
+            'url' => (new \moodle_url('/local/ecousp/course.php', ['id' => $course->id]))->out(false),
             'image' => $image ?: false,
+            'cover' => self::cover_style((int) $course->category),
+            'isnew' => !empty($course->timemodified) && $course->timemodified > time() - 30 * DAYSECS,
             'badges' => $badges,
             'meta' => implode(' · ', $meta),
         ];
+    }
+
+    /** @var int Number of generated cover styles, see theme_ecousp scss. */
+    public const COVER_STYLES = 6;
+
+    /**
+     * Generated cover used when a course has no image: one colour per theme.
+     *
+     * @param int $categoryid
+     * @return int Style number, from 1 to COVER_STYLES.
+     */
+    public static function cover_style(int $categoryid): int {
+        return ($categoryid % self::COVER_STYLES) + 1;
     }
 }

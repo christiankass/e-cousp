@@ -26,6 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['browsecatalogue'] = 'Parcourir le catalogue';
 $string['choosereadme'] = 'e-COUSP RDC : thème de formation du Centre des opérations d\'urgence de santé publique de la RDC, basé sur Boost.';
+$string['continuelearning'] = 'Reprendre ma formation';
 $string['disclaimer'] = 'e-COUSP RDC est la plateforme de formation du Centre des opérations d\'urgence de santé publique. Certaines formations sont réservées aux équipes autorisées et leur contenu ne doit pas être diffusé hors de la plateforme.';
 $string['eyebrow'] = 'Centre des opérations d\'urgence de santé publique · RDC';
 $string['featured'] = 'Dernières formations';
@@ -47,5 +48,4 @@ $string['step2_desc'] = 'Leçons en ligne, classes virtuelles et exercices, pens
 $string['step3'] = 'Obtenir son certificat';
 $string['step3_desc'] = 'Réussissez les évaluations et téléchargez un certificat vérifiable.';
 $string['steps'] = 'Comment ça marche';
-$string['stepnumber'] = 'Étape {$a}';
 $string['themes'] = 'Thématiques';

@@ -41,6 +41,7 @@ $PAGE->set_url($url);
 $PAGE->set_context(context_system::instance());
 $PAGE->set_pagelayout('standard');
 $PAGE->add_body_class('mediumwidth');
+$PAGE->add_body_class('ecousp-wide');
 $PAGE->set_title(get_string('catalogue', 'local_ecousp'));
 $PAGE->set_heading(get_string('catalogue', 'local_ecousp'));
 

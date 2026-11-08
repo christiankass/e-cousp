@@ -52,14 +52,29 @@ docker compose exec --user www-data php php admin/cli/purge_caches.php
 
 L'installation du thème le met en thème du site et ajoute « Catalogue » au menu principal.
 
+### Formations de démonstration
+
+Pour voir la plateforme avec du contenu sur un poste de test (jamais en production) :
+
+```bash
+docker compose exec --user www-data php php local/ecousp/cli/demo.php
+```
+
+Le script crée une quinzaine de formations fictives réparties en cinq thématiques, publiées dans le catalogue, avec leur programme. Il peut être relancé sans créer de doublons.
+
 ## Thème `theme_ecousp`
 
-Thème enfant de Boost : bleu institutionnel, jaune du drapeau de la RDC en accent, polices système (aucun téléchargement de police, adapté aux connexions faibles). La page d'accueil présente une recherche, les chiffres clés, les thématiques (catégories de cours), les dernières formations publiées et les étapes du parcours. Le logo officiel du COUSP reste à fournir.
+Thème enfant de Boost, dans l'esprit des grandes plateformes de cours en ligne : bleu institutionnel, jaune du drapeau de la RDC en accent, polices système (aucun téléchargement de police, adapté aux connexions faibles), logo de l'INSP.
+
+- **Barre du haut** avec le nom de la plateforme et une recherche dans le catalogue.
+- **Accueil** : recherche, chiffres clés, thématiques, rangée « Reprendre ma formation » avec la progression de l'apprenant connecté, dernières formations, puis une rangée par thématique.
+- **Couvertures générées** d'une couleur par thématique quand un cours n'a pas d'image.
 
 ## Plugin `local_ecousp`
 
-Ce que contient la version 0.3.0 :
+Ce que contient la version 0.4.0 :
 
+- **Page de présentation** `local/ecousp/course.php` de chaque formation du catalogue : description, programme (sections et activités), public cible, formateurs, et bouton adapté (s'inscrire, continuer, ou formation réservée).
 - **Catalogue public** `local/ecousp/catalogue.php` : formations publiées, filtres par thématique, langue, niveau, format et type d'accès, recherche par mot-clé. Les formations réservées n'apparaissent qu'aux personnes inscrites.
 - **Fiche catalogue** dans le menu de chaque cours : langues, type d'accès, format, niveau, durée, public cible, confidentialité.
 

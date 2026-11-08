@@ -33,8 +33,11 @@ class home implements renderable, templatable {
     /** @var int Number of themes shown. */
     public const MAX_THEMES = 8;
 
-    /** @var int Number of featured courses. */
-    public const MAX_FEATURED = 3;
+    /** @var int Number of courses in a row. */
+    public const ROW_SIZE = 8;
+
+    /** @var int Number of theme rows under the latest courses. */
+    public const MAX_ROWS = 4;
 
     /**
      * Data for theme_ecousp/home.
@@ -51,7 +54,35 @@ class home implements renderable, templatable {
             $theme['countlabel'] = get_string('coursecount', 'local_ecousp', $theme['count']);
             $themes[] = $theme;
         }
-        $featured = array_map([catalogue::class, 'export_card'], array_slice($courses, 0, self::MAX_FEATURED));
+        $cards = [];
+        foreach ($courses as $course) {
+            $cards[$course->id] = catalogue::export_card($course);
+        }
+        $rows = [];
+        $mine = $this->my_courses();
+        if ($mine) {
+            $rows[] = [
+                'title' => get_string('continuelearning', 'theme_ecousp'),
+                'url' => (new moodle_url('/my/courses.php'))->out(false),
+                'courses' => $mine,
+            ];
+        }
+        if ($cards) {
+            $rows[] = [
+                'title' => get_string('featured', 'theme_ecousp'),
+                'url' => (new moodle_url('/local/ecousp/catalogue.php'))->out(false),
+                'courses' => array_values(array_slice($cards, 0, self::ROW_SIZE)),
+            ];
+        }
+        foreach (array_slice($themes, 0, self::MAX_ROWS) as $theme) {
+            $incategory = array_filter($courses, fn($course) => (int) $course->category === (int) $theme['id']);
+            $ids = array_slice(array_column($incategory, 'id'), 0, self::ROW_SIZE);
+            $rows[] = [
+                'title' => $theme['name'],
+                'url' => $theme['url'],
+                'courses' => array_map(fn($id) => $cards[$id], $ids),
+            ];
+        }
         return [
             'catalogueurl' => (new moodle_url('/local/ecousp/catalogue.php'))->out(false),
             'loginurl' => isloggedin() && !isguestuser() ? false : (new moodle_url('/login/index.php'))->out(false),
@@ -63,8 +94,39 @@ class home implements renderable, templatable {
             ],
             'hasthemes' => !empty($themes),
             'themes' => $themes,
-            'hasfeatured' => !empty($featured),
-            'featured' => $featured,
+            'hasrows' => !empty($rows),
+            'rows' => $rows,
         ];
+    }
+
+    /**
+     * Cards of the courses the current user follows, with their progress, most recently accessed first.
+     *
+     * @return array[]
+     */
+    protected function my_courses(): array {
+        global $USER;
+        if (!isloggedin() || isguestuser()) {
+            return [];
+        }
+        $cards = [];
+        $courses = enrol_get_my_courses(['summary', 'summaryformat'], 'ul.timeaccess DESC, c.sortorder ASC', self::ROW_SIZE);
+        foreach ($courses as $course) {
+            $listed = catalogue::get_listed($course->id);
+            $card = $listed ? catalogue::export_card($listed) : [
+                'id' => $course->id,
+                'title' => format_string($course->fullname),
+                'cover' => catalogue::cover_style((int) $course->category),
+                'image' => false,
+                'badges' => [],
+            ];
+            $card['url'] = (new moodle_url('/course/view.php', ['id' => $course->id]))->out(false);
+            $card['isnew'] = false;
+            $progress = \core_completion\progress::get_course_progress_percentage($course, $USER->id);
+            $card['progress'] = $progress === null ? false : (int) round($progress);
+            $card['hasprogress'] = $progress !== null;
+            $cards[] = $card;
+        }
+        return $cards;
     }
 }

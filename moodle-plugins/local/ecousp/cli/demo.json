@@ -1,0 +1,43 @@
+{
+    "themes": [
+        {
+            "name": "Gestion des incidents",
+            "courses": [
+                {"shortname": "DEMO-SGI", "title": "Système de Gestion des Incidents : les fondamentaux", "summary": "<p>Comprendre les fonctions, les rôles et la chaîne de commandement du Système de Gestion des Incidents dans un centre des opérations d'urgence de santé publique.</p>", "access": "free", "languages": "fr,en", "modality": "online", "difficulty": "beginner", "hours": 6, "audience": "Personnel des COUSP national et provinciaux, nouveaux membres des équipes de riposte.", "sections": ["Pourquoi un système de gestion des incidents", "Les fonctions clés", "La chaîne de commandement", "Le plan d'action de l'incident", "Évaluation finale"]},
+                {"shortname": "DEMO-ACT", "title": "Activation et fonctionnement d'un COUSP", "summary": "<p>Niveaux d'alerte, critères d'activation, organisation des salles de crise et rythme des opérations.</p>", "access": "free", "languages": "fr", "modality": "blended", "difficulty": "intermediate", "hours": 8, "audience": "Responsables et points focaux des COUSP provinciaux.", "sections": ["Niveaux d'alerte", "Décider de l'activation", "Organiser la salle des opérations", "Le rythme de la réponse"]},
+                {"shortname": "DEMO-LOG", "title": "Logistique et chaîne d'approvisionnement en situation d'urgence", "summary": "<p>Planifier, stocker et acheminer les intrants de la riposte jusqu'au dernier kilomètre.</p>", "access": "paid", "languages": "fr", "modality": "virtualclass", "difficulty": "advanced", "hours": 10, "audience": "Logisticiens de santé publique et partenaires de mise en œuvre.", "sections": ["Évaluer les besoins", "Stockage et pré-positionnement", "Transport vers les zones isolées", "Suivi et redevabilité"]}
+            ]
+        },
+        {
+            "name": "Surveillance",
+            "courses": [
+                {"shortname": "DEMO-SIMR", "title": "Surveillance intégrée des maladies et riposte (SIMR)", "summary": "<p>Collecte, analyse et transmission des données de surveillance selon la stratégie SIMR, du centre de santé à la zone de santé.</p>", "access": "free", "languages": "fr,en", "modality": "online", "difficulty": "intermediate", "hours": 8, "audience": "Infirmiers titulaires, agents de surveillance et équipes cadres de zone de santé.", "sections": ["Les maladies prioritaires", "Définitions de cas", "Notification et transmission", "Analyse et seuils d'alerte", "Riposte"]},
+                {"shortname": "DEMO-INV", "title": "Investigation des flambées épidémiques", "summary": "<p>Méthodes d'investigation sur le terrain : définition de cas, liste linéaire, courbe épidémique et hypothèses.</p>", "access": "private", "languages": "fr", "modality": "blended", "difficulty": "advanced", "hours": 12, "audience": "Épidémiologistes et équipes d'intervention rapide.", "sections": ["Confirmer la flambée", "Liste linéaire et courbe épidémique", "Formuler des hypothèses", "Rapport d'investigation"]},
+                {"shortname": "DEMO-DHIS2", "title": "Gestion des données d'urgence avec DHIS2", "summary": "<p>Saisie, tableaux de bord et qualité des données dans DHIS2 pendant une épidémie.</p>", "access": "mixed", "languages": "en", "modality": "online", "difficulty": "intermediate", "hours": 7, "audience": "Data managers et chargés de l'information sanitaire.", "sections": ["Prise en main de DHIS2", "Saisie des données d'urgence", "Tableaux de bord", "Qualité des données"]}
+            ]
+        },
+        {
+            "name": "PCI et biosécurité",
+            "courses": [
+                {"shortname": "DEMO-PCI", "title": "Prévention et contrôle des infections", "summary": "<p>Précautions standard, hygiène des mains, gestion des déchets et des patients suspects.</p>", "access": "free", "languages": "fr,en", "modality": "online", "difficulty": "beginner", "hours": 4, "audience": "Tout le personnel des formations sanitaires.", "sections": ["Précautions standard", "Hygiène des mains", "Triage et isolement", "Gestion des déchets"]},
+                {"shortname": "DEMO-EPI", "title": "Équipements de protection individuelle : mise et retrait", "summary": "<p>Choisir, mettre et retirer les EPI en toute sécurité, étape par étape, avec vidéos courtes.</p>", "access": "free", "languages": "fr", "modality": "online", "difficulty": "beginner", "hours": 2, "audience": "Soignants, hygiénistes et équipes d'inhumation.", "sections": ["Choisir le bon équipement", "Mise des EPI", "Retrait des EPI", "Erreurs fréquentes"]},
+                {"shortname": "DEMO-BIO", "title": "Biosécurité au laboratoire", "summary": "<p>Prélèvement, emballage et transport des échantillons à haut risque.</p>", "access": "private", "languages": "fr", "modality": "inperson", "difficulty": "advanced", "hours": 6, "audience": "Techniciens de laboratoire du réseau national.", "sections": ["Niveaux de biosécurité", "Prélèvements", "Triple emballage", "Transport des échantillons"]}
+            ]
+        },
+        {
+            "name": "Communication des risques",
+            "courses": [
+                {"shortname": "DEMO-CREC", "title": "Communication des risques et engagement communautaire", "summary": "<p>Messages clés, dialogue avec les communautés et relais communautaires pendant une urgence.</p>", "access": "paid", "languages": "fr", "modality": "virtualclass", "difficulty": "intermediate", "hours": 5, "audience": "Chargés de communication et mobilisateurs communautaires.", "sections": ["Principes de la CREC", "Construire les messages", "Travailler avec les leaders communautaires", "Mesurer l'effet"]},
+                {"shortname": "DEMO-RUM", "title": "Gestion des rumeurs et de l'infodémie", "summary": "<p>Détecter, analyser et répondre aux rumeurs sur les réseaux sociaux et dans les communautés.</p>", "access": "free", "languages": "fr,en", "modality": "online", "difficulty": "beginner", "hours": 3, "audience": "Équipes de communication et de veille médiatique.", "sections": ["Qu'est-ce qu'une infodémie", "Écoute sociale", "Répondre aux rumeurs"]}
+            ]
+        },
+        {
+            "name": "Préparation aux urgences",
+            "courses": [
+                {"shortname": "DEMO-SIM", "title": "Exercices de simulation et retour d'expérience", "summary": "<p>Concevoir et animer un exercice de simulation, puis conduire une revue après action.</p>", "access": "private", "languages": "fr", "modality": "blended", "difficulty": "advanced", "hours": 9, "audience": "Coordonnateurs de formation et responsables de la préparation.", "sections": ["Types d'exercices", "Concevoir un scénario", "Animer l'exercice", "Revue après action"]},
+                {"shortname": "DEMO-CHOL", "title": "Préparation et riposte au choléra", "summary": "<p>Plan de contingence, centres de traitement et vaccination réactive contre le choléra.</p>", "access": "free", "languages": "fr", "modality": "online", "difficulty": "intermediate", "hours": 5, "audience": "Équipes cadres de zone de santé et partenaires WASH.", "sections": ["Épidémiologie du choléra", "Plan de contingence", "Prise en charge", "Vaccination réactive"]},
+                {"shortname": "DEMO-EBO", "title": "Riposte à la maladie à virus Ebola : leçons apprises", "summary": "<p>Ce que les épidémies d'Ebola en RDC ont appris sur la coordination, la vaccination et l'engagement communautaire.</p>", "access": "free", "languages": "fr,en", "modality": "online", "difficulty": "intermediate", "hours": 6, "audience": "Tous les acteurs de la riposte.", "sections": ["Chronologie des épidémies", "Coordination", "Vaccination en anneau", "Engagement communautaire", "Leçons pour demain"]}
+            ]
+        }
+    ]
+}
