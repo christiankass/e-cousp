@@ -36,6 +36,8 @@ function xmldb_theme_ecousp_install() {
     // The home page template shows its own sections; keep Moodle's lists off the site home.
     set_config('frontpage', '');
     set_config('frontpageloggedin', '');
+    // Visitors land on the e-COUSP home, not on the dashboard.
+    set_config('defaulthomepage', HOMEPAGE_SITE);
     set_config('theme', 'ecousp');
     theme_reset_all_caches();
     return true;
