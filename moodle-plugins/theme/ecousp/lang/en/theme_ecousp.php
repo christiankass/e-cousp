@@ -26,6 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['browsecatalogue'] = 'Browse the catalogue';
 $string['choosereadme'] = 'e-COUSP RDC: the training theme of the DRC public health emergency operations centre, based on Boost.';
+$string['continuelearning'] = 'Continue learning';
 $string['disclaimer'] = 'e-COUSP RDC is the training platform of the public health emergency operations centre. Some courses are reserved for authorised teams and their content may not be shared outside the platform.';
 $string['eyebrow'] = 'Public health emergency operations centre · DRC';
 $string['featured'] = 'Latest courses';
@@ -47,5 +48,4 @@ $string['step2_desc'] = 'Online lessons, virtual classes and exercises, designed
 $string['step3'] = 'Get certified';
 $string['step3_desc'] = 'Pass the assessments and download a verifiable certificate.';
 $string['steps'] = 'How it works';
-$string['stepnumber'] = 'Step {$a}';
 $string['themes'] = 'Themes';

@@ -106,7 +106,9 @@ final class catalogue_test extends \advanced_testcase {
         $this->assertSame('free', $card['badges'][0]['kind']);
         $this->assertSame(get_string('languages_fren', 'local_ecousp'), $card['badges'][1]['text']);
         $this->assertStringContainsString(get_string('difficulty_beginner', 'local_ecousp'), $card['meta']);
-        $this->assertStringContainsString('course/view.php', $card['url']);
+        $this->assertStringContainsString('local/ecousp/course.php', $card['url']);
+        $this->assertSame('Surveillance', $card['theme']);
+        $this->assertSame(catalogue::cover_style((int) $category->id), $card['cover']);
     }
 
     /**

@@ -49,11 +49,33 @@ final class home_test extends \advanced_testcase {
         $this->assertSame(1, $data['stats'][0]['value']);
         $this->assertSame(26, $data['stats'][1]['value']);
         $this->assertSame('Surveillance', $data['themes'][0]['name']);
-        $this->assertSame('SIMR', $data['featured'][0]['title']);
+        // Latest courses, then one row per theme.
+        $this->assertCount(2, $data['rows']);
+        $this->assertSame('SIMR', $data['rows'][0]['courses'][0]['title']);
+        $this->assertSame('Surveillance', $data['rows'][1]['title']);
         $this->assertNotEmpty($data['loginurl']);
 
         $html = $output->render_from_template('theme_ecousp/home', $data);
         $this->assertStringContainsString('ecousp-hero', $html);
         $this->assertStringContainsString('SIMR', $html);
+    }
+
+    /**
+     * A signed-in learner gets a first row with the courses they follow and their progress.
+     */
+    public function test_continue_learning(): void {
+        global $PAGE;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $course = $this->getDataGenerator()->create_course(['fullname' => 'PCI', 'enablecompletion' => 1]);
+        $this->getDataGenerator()->create_module('page', ['course' => $course->id, 'completion' => COMPLETION_TRACKING_MANUAL]);
+        $user = $this->getDataGenerator()->create_and_enrol($course, 'student');
+        $this->setUser($user);
+
+        $data = (new home())->export_for_template($PAGE->get_renderer('core'));
+        $this->assertSame(get_string('continuelearning', 'theme_ecousp'), $data['rows'][0]['title']);
+        $this->assertSame('PCI', $data['rows'][0]['courses'][0]['title']);
+        $this->assertSame(0, $data['rows'][0]['courses'][0]['progress']);
+        $this->assertFalse($data['loginurl']);
     }
 }
