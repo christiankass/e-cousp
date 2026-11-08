@@ -1,0 +1,90 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_ecousp/home
+
+    Sections of the e-COUSP site home, above Moodle's own content.
+
+    Example context (json):
+    {
+        "catalogueurl": "#",
+        "loginurl": "#",
+        "stats": [{"value": 12, "label": "formations au catalogue"}],
+        "hasthemes": true,
+        "themes": [{"name": "Surveillance", "url": "#", "countlabel": "4 formations"}],
+        "hasfeatured": false,
+        "featured": []
+    }
+}}
+<div class="ecousp-home">
+    <section class="ecousp-hero" aria-labelledby="ecousp-hero-title">
+        <div class="ecousp-hero-text">
+            <span class="ecousp-eyebrow">{{#str}} eyebrow, theme_ecousp {{/str}}</span>
+            <h1 id="ecousp-hero-title">{{#str}} herotitle, theme_ecousp {{/str}}</h1>
+            <p class="ecousp-hero-lead">{{#str}} herolead, theme_ecousp {{/str}}</p>
+            <form class="ecousp-hero-search" action="{{catalogueurl}}" method="get" role="search">
+                <label for="ecousp-hero-q" class="sr-only">{{#str}} searchcatalogue, local_ecousp {{/str}}</label>
+                <input type="search" id="ecousp-hero-q" name="q" class="form-control" placeholder="{{#str}} searchplaceholder, local_ecousp {{/str}}">
+                <button type="submit" class="btn">{{#str}} search {{/str}}</button>
+            </form>
+            <div class="ecousp-hero-links">
+                <a href="{{catalogueurl}}">{{#str}} browsecatalogue, theme_ecousp {{/str}}</a>
+                {{#loginurl}}<a href="{{loginurl}}">{{#str}} login, theme_ecousp {{/str}}</a>{{/loginurl}}
+            </div>
+        </div>
+        <div class="ecousp-stats">
+            {{#stats}}
+            <div class="ecousp-stat"><strong>{{value}}</strong><span>{{label}}</span></div>
+            {{/stats}}
+        </div>
+    </section>
+
+    {{#hasthemes}}
+    <section class="ecousp-section" aria-labelledby="ecousp-themes-title">
+        <div class="ecousp-section-head">
+            <h2 id="ecousp-themes-title">{{#str}} themes, theme_ecousp {{/str}}</h2>
+            <a href="{{catalogueurl}}">{{#str}} seeall, theme_ecousp {{/str}}</a>
+        </div>
+        <div class="ecousp-themes">
+            {{#themes}}<a href="{{url}}">{{name}}<span>{{countlabel}}</span></a>{{/themes}}
+        </div>
+    </section>
+    {{/hasthemes}}
+
+    {{#hasfeatured}}
+    <section class="ecousp-section" aria-labelledby="ecousp-featured-title">
+        <div class="ecousp-section-head">
+            <h2 id="ecousp-featured-title">{{#str}} featured, theme_ecousp {{/str}}</h2>
+            <a href="{{catalogueurl}}">{{#str}} seeall, theme_ecousp {{/str}}</a>
+        </div>
+        <div class="ecousp-grid">
+            {{#featured}}{{> local_ecousp/course_card }}{{/featured}}
+        </div>
+    </section>
+    {{/hasfeatured}}
+
+    <section class="ecousp-section" aria-labelledby="ecousp-steps-title">
+        <h2 id="ecousp-steps-title">{{#str}} steps, theme_ecousp {{/str}}</h2>
+        <ol class="ecousp-steps list-unstyled">
+            <li><div class="ecousp-step-number">{{#str}} stepnumber, theme_ecousp, 1 {{/str}}</div><h3 class="h5">{{#str}} step1, theme_ecousp {{/str}}</h3><p>{{#str}} step1_desc, theme_ecousp {{/str}}</p></li>
+            <li><div class="ecousp-step-number">{{#str}} stepnumber, theme_ecousp, 2 {{/str}}</div><h3 class="h5">{{#str}} step2, theme_ecousp {{/str}}</h3><p>{{#str}} step2_desc, theme_ecousp {{/str}}</p></li>
+            <li><div class="ecousp-step-number">{{#str}} stepnumber, theme_ecousp, 3 {{/str}}</div><h3 class="h5">{{#str}} step3, theme_ecousp {{/str}}</h3><p>{{#str}} step3_desc, theme_ecousp {{/str}}</p></li>
+        </ol>
+    </section>
+
+    <p class="ecousp-disclaimer">{{#str}} disclaimer, theme_ecousp {{/str}}</p>
+</div>

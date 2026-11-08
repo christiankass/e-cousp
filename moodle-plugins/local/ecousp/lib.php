@@ -23,14 +23,27 @@
  */
 
 /**
- * Add the validation page to the course "More" menu for workflow participants.
+ * Add the catalogue sheet and the validation page to the course "More" menu.
  *
  * @param navigation_node $navigation
  * @param stdClass $course
  * @param context_course $context
  */
 function local_ecousp_extend_navigation_course(navigation_node $navigation, stdClass $course, context_course $context): void {
-    if ($course->id == SITEID || !has_any_capability(\local_ecousp\workflow::CAPABILITIES, $context)) {
+    if ($course->id == SITEID) {
+        return;
+    }
+    if (has_capability('moodle/course:update', $context)) {
+        $navigation->add(
+            get_string('cataloguesheet', 'local_ecousp'),
+            new moodle_url('/local/ecousp/meta.php', ['id' => $course->id]),
+            navigation_node::TYPE_SETTING,
+            null,
+            'local_ecousp_meta',
+            new pix_icon('i/settings', '')
+        );
+    }
+    if (!has_any_capability(\local_ecousp\workflow::CAPABILITIES, $context)) {
         return;
     }
     $navigation->add(

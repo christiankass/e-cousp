@@ -50,6 +50,7 @@ services:
       - moodledata:/var/www/moodledata
       # Développement : le plugin COUSP est monté pour être modifié à chaud.
       - ./moodle-plugins/local/ecousp:/var/www/moodle/local/ecousp
+      - ./moodle-plugins/theme/ecousp:/var/www/moodle/theme/ecousp
 
   cron:
     image: ecousp/moodle-php:dev
@@ -62,6 +63,7 @@ services:
     volumes:
       - moodledata:/var/www/moodledata
       - ./moodle-plugins/local/ecousp:/var/www/moodle/local/ecousp
+      - ./moodle-plugins/theme/ecousp:/var/www/moodle/theme/ecousp
 
   web:
     build:
@@ -79,6 +81,7 @@ services:
     volumes:
       - moodledata:/var/www/moodledata:ro
       - ./moodle-plugins/local/ecousp:/var/www/moodle/local/ecousp:ro
+      - ./moodle-plugins/theme/ecousp:/var/www/moodle/theme/ecousp:ro
 
 volumes:
   dbdata:

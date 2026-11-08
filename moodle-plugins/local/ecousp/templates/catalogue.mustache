@@ -1,0 +1,69 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ecousp/catalogue
+
+    Catalogue page: search, filters and course cards. Filters are a plain GET
+    form so the page works without JavaScript on slow connections.
+
+    Example context (json):
+    {
+        "actionurl": "#",
+        "q": "",
+        "filters": [{"name": "language", "label": "Langue", "options": [{"value": "", "label": "Toutes", "selected": true}]}],
+        "courses": [],
+        "count": 0,
+        "hascourses": false,
+        "hasfilters": false,
+        "reseturl": "#"
+    }
+}}
+<div class="ecousp-catalogue">
+    <p class="ecousp-lead">{{#str}}catalogue_intro, local_ecousp{{/str}}</p>
+    <form method="get" action="{{actionurl}}" class="ecousp-catalogue-layout" role="search">
+        <aside class="ecousp-filters" aria-label="{{#str}}filters, local_ecousp{{/str}}">
+            <h2 class="h5">{{#str}}filters, local_ecousp{{/str}}</h2>
+            {{#filters}}
+                <div class="mb-3">
+                    <label for="ecousp-filter-{{name}}" class="d-block font-weight-bold mb-1">{{label}}</label>
+                    <select id="ecousp-filter-{{name}}" name="{{name}}" class="custom-select w-100">
+                        {{#options}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/options}}
+                    </select>
+                </div>
+            {{/filters}}
+            <button type="submit" class="btn btn-primary w-100">{{#str}}applyfilters, local_ecousp{{/str}}</button>
+            {{#hasfilters}}<a href="{{reseturl}}" class="d-block text-center mt-2">{{#str}}resetfilters, local_ecousp{{/str}}</a>{{/hasfilters}}
+        </aside>
+        <section class="ecousp-results" aria-label="{{#str}}results, local_ecousp{{/str}}">
+            <div class="ecousp-searchbar">
+                <label for="ecousp-q" class="sr-only">{{#str}}searchcatalogue, local_ecousp{{/str}}</label>
+                <input id="ecousp-q" type="search" name="q" value="{{q}}" class="form-control"
+                    placeholder="{{#str}}searchplaceholder, local_ecousp{{/str}}">
+                <button type="submit" class="btn btn-primary">{{#str}}search{{/str}}</button>
+            </div>
+            <p class="text-muted">{{#str}}coursecount, local_ecousp, {{count}}{{/str}}</p>
+            {{#hascourses}}
+                <div class="ecousp-grid">
+                    {{#courses}}{{> local_ecousp/course_card }}{{/courses}}
+                </div>
+            {{/hascourses}}
+            {{^hascourses}}
+                <div class="alert alert-info">{{#str}}nocourses, local_ecousp{{/str}}</div>
+            {{/hascourses}}
+        </section>
+    </form>
+</div>
