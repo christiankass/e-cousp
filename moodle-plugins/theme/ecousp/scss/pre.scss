@@ -1,23 +1,31 @@
-// COUSP palette: institutional blue, DRC flag yellow as accent, red kept for alerts.
-// System fonts on purpose: no web font download on slow connections.
-$primary: #0B5CAD;
-$secondary: #4A5B6E;
-$success: #1C6B35;
-$info: #0B5CAD;
+// e-COUSP palette, "institutionnel clair": white pages, one clear blue, neutral greys.
+// Inter is served by the theme itself (48 KB), with system fonts as fallback.
+$primary: #0A58CA;
+$secondary: #475467;
+$success: #067647;
+$info: #0A58CA;
 $warning: #F2C200;
 $danger: #B42318;
-$dark: #0F2238;
-$body-color: #0F2238;
-$link-color: #0B5CAD;
-$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+$dark: #101828;
+$body-bg: #FFFFFF;
+$body-color: #101828;
+$link-color: #0A58CA;
+$border-color: #EAECF0;
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
 $headings-font-weight: 700;
+$btn-font-weight: 600;
 $border-radius: .5rem;
-$border-radius-lg: .75rem;
+$border-radius-lg: .625rem;
+$input-border-color: #D0D5DD;
 
-$ecousp-navy: #0B3A6E;
-$ecousp-ink: #0F2238;
-$ecousp-muted: #4A5B6E;
-$ecousp-line: #DDE3EA;
-$ecousp-tint: #E7F0FA;
+$ecousp-blue: #0A58CA;
+$ecousp-blue-dark: #08468F;
+$ecousp-ink: #101828;
+$ecousp-text: #344054;
+$ecousp-muted: #475467;
+$ecousp-line: #EAECF0;
+$ecousp-field: #D0D5DD;
+$ecousp-soft: #F9FAFB;
+$ecousp-tint: #EEF4FF;
+$ecousp-green: #067647;
 $ecousp-yellow: #F2C200;
-$ecousp-page: #F6F8FB;

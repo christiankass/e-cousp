@@ -23,92 +23,153 @@
     {
         "catalogueurl": "#",
         "loginurl": "#",
-        "stats": [{"value": 12, "label": "formations au catalogue"}],
+        "signupurl": "#",
+        "mycoursesurl": false,
+        "heroimage": false,
+        "stats": [{"value": 12, "label": "formations"}],
+        "haspartners": true,
+        "partners": [{"name": "INSP"}],
+        "hasmine": false,
+        "mine": [],
         "hasthemes": true,
-        "themes": [{"name": "Surveillance", "url": "#", "countlabel": "4 formations"}],
-        "hasrows": false,
-        "rows": []
+        "themes": [{"name": "Surveillance", "url": "#"}],
+        "hascourses": false,
+        "courses": []
     }
 }}
-<div class="ecousp-home">
+<div class="ecousp-home" id="ecousp-home">
     <section class="ecousp-hero" aria-labelledby="ecousp-hero-title">
-        <div class="ecousp-hero-text">
-            <span class="ecousp-eyebrow">{{#str}} eyebrow, theme_ecousp {{/str}}</span>
-            <h1 id="ecousp-hero-title">{{#str}} herotitle, theme_ecousp {{/str}}</h1>
-            <p class="ecousp-hero-lead">{{#str}} herolead, theme_ecousp {{/str}}</p>
-            <form class="ecousp-hero-search" action="{{catalogueurl}}" method="get" role="search">
-                <label for="ecousp-hero-q" class="sr-only">{{#str}} searchcatalogue, local_ecousp {{/str}}</label>
-                <input type="search" id="ecousp-hero-q" name="q" class="form-control" placeholder="{{#str}} searchplaceholder, local_ecousp {{/str}}">
-                <button type="submit" class="btn">{{#str}} search {{/str}}</button>
-            </form>
-            <div class="ecousp-hero-links">
-                <a href="{{catalogueurl}}">{{#str}} browsecatalogue, theme_ecousp {{/str}}</a>
-                {{#loginurl}}<a href="{{loginurl}}">{{#str}} login, theme_ecousp {{/str}}</a>{{/loginurl}}
+        <div class="ecousp-container ecousp-hero-inner">
+            <div class="ecousp-hero-text">
+                <p class="ecousp-eyebrow">{{#str}} eyebrow, theme_ecousp {{/str}}</p>
+                <h1 id="ecousp-hero-title">{{#str}} herotitle, theme_ecousp {{/str}}</h1>
+                <p class="ecousp-hero-lead">{{#str}} herolead, theme_ecousp {{/str}}</p>
+                <div class="ecousp-hero-actions">
+                    <a class="btn btn-primary btn-lg" href="{{catalogueurl}}">{{#str}} browsecatalogue, theme_ecousp {{/str}}</a>
+                    {{#mycoursesurl}}<a class="btn btn-outline-secondary btn-lg" href="{{mycoursesurl}}">{{#str}} mycourses, theme_ecousp {{/str}}</a>{{/mycoursesurl}}
+                    {{#signupurl}}<a class="btn btn-outline-secondary btn-lg" href="{{signupurl}}">{{#str}} signup, theme_ecousp {{/str}}</a>{{/signupurl}}
+                    {{^signupurl}}{{#loginurl}}<a class="btn btn-outline-secondary btn-lg" href="{{loginurl}}">{{#str}} login, theme_ecousp {{/str}}</a>{{/loginurl}}{{/signupurl}}
+                </div>
+                <ul class="ecousp-stats">
+                    {{#stats}}<li><strong>{{value}}</strong><span>{{label}}</span></li>{{/stats}}
+                </ul>
+            </div>
+            <div class="ecousp-hero-media">
+                {{#heroimage}}<img class="ecousp-hero-photo" src="{{heroimage}}" alt="">{{/heroimage}}
+                {{^heroimage}}
+                <div class="ecousp-hero-visual" aria-hidden="true">
+                    <div class="ecousp-hv-window">
+                        <div class="ecousp-hv-bar"><i></i><i></i><i></i></div>
+                        <div class="ecousp-hv-video"><span class="ecousp-hv-play"></span></div>
+                        <div class="ecousp-hv-lines"><i></i><i></i><i></i></div>
+                    </div>
+                </div>
+                {{/heroimage}}
+                <div class="ecousp-hv-chip ecousp-hv-cert" aria-hidden="true">
+                    <span class="ecousp-hv-icon"></span>
+                    <span><strong>{{#str}} visual_certificate, theme_ecousp {{/str}}</strong><small>{{#str}} visual_qr, theme_ecousp {{/str}}</small></span>
+                </div>
+                <div class="ecousp-hv-chip ecousp-hv-progress" aria-hidden="true">
+                    <strong>{{#str}} visual_progress, theme_ecousp {{/str}}</strong>
+                    <span class="ecousp-progress"><span style="width: 62%"></span></span>
+                </div>
             </div>
         </div>
-        <div class="ecousp-hero-art" aria-hidden="true">
-            <svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg" focusable="false">
-                <circle cx="330" cy="70" r="56" fill="#F2C200" opacity=".9"/>
-                <rect x="40" y="40" width="300" height="200" rx="18" fill="#FFFFFF"/>
-                <rect x="40" y="40" width="300" height="34" rx="18" fill="#E7F0FA"/>
-                <circle cx="62" cy="57" r="6" fill="#B42318"/><circle cx="82" cy="57" r="6" fill="#F2C200"/><circle cx="102" cy="57" r="6" fill="#1C6B35"/>
-                <rect x="62" y="92" width="150" height="96" rx="10" fill="#0B5CAD"/>
-                <path d="M127 120 L127 160 L160 140 Z" fill="#FFFFFF"/>
-                <rect x="228" y="94" width="92" height="10" rx="5" fill="#DDE3EA"/>
-                <rect x="228" y="114" width="70" height="10" rx="5" fill="#DDE3EA"/>
-                <rect x="228" y="134" width="84" height="10" rx="5" fill="#DDE3EA"/>
-                <rect x="62" y="204" width="258" height="12" rx="6" fill="#EEF1F5"/>
-                <rect x="62" y="204" width="170" height="12" rx="6" fill="#1C6B35"/>
-                <rect x="250" y="190" width="140" height="96" rx="14" fill="#0F2238"/>
-                <circle cx="290" cy="228" r="20" fill="#F2C200"/>
-                <path d="M281 228 l7 7 l12 -14" stroke="#0F2238" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                <rect x="320" y="216" width="52" height="8" rx="4" fill="#FFFFFF" opacity=".8"/>
-                <rect x="320" y="232" width="38" height="8" rx="4" fill="#FFFFFF" opacity=".5"/>
-                <rect x="270" y="258" width="100" height="8" rx="4" fill="#FFFFFF" opacity=".3"/>
-                <rect x="10" y="230" width="120" height="70" rx="14" fill="#FFFFFF"/>
-                <circle cx="40" cy="265" r="16" fill="#E6F4EA"/>
-                <path d="M33 265 h14 M40 258 v14" stroke="#1C6B35" stroke-width="4" stroke-linecap="round"/>
-                <rect x="64" y="254" width="52" height="8" rx="4" fill="#0F2238" opacity=".7"/>
-                <rect x="64" y="270" width="38" height="8" rx="4" fill="#4A5B6E" opacity=".4"/>
-            </svg>
-        </div>
     </section>
 
-    <ul class="ecousp-stats">
-        {{#stats}}
-        <li class="ecousp-stat"><strong>{{value}}</strong><span>{{label}}</span></li>
-        {{/stats}}
-    </ul>
-
-    {{#hasthemes}}
-    <section class="ecousp-section" aria-labelledby="ecousp-themes-title">
-        <h2 id="ecousp-themes-title">{{#str}} browsethemes, local_ecousp {{/str}}</h2>
-        <ul class="ecousp-pills">
-            {{#themes}}<li><a href="{{url}}">{{name}} <span>{{count}}</span></a></li>{{/themes}}
-        </ul>
-    </section>
-    {{/hasthemes}}
-
-    {{#rows}}
-    <section class="ecousp-section">
-        <div class="ecousp-section-head">
-            <h2>{{title}}</h2>
-            <a href="{{url}}">{{#str}} seeall, theme_ecousp {{/str}}</a>
-        </div>
-        <div class="ecousp-row" tabindex="0" aria-label="{{title}}">
-            {{#courses}}{{> local_ecousp/course_card }}{{/courses}}
+    {{#haspartners}}
+    <section class="ecousp-partners" aria-label="{{#str}} partnerswith, theme_ecousp {{/str}}">
+        <div class="ecousp-container ecousp-partners-inner">
+            <span class="ecousp-partners-label">{{#str}} partnerswith, theme_ecousp {{/str}}</span>
+            <ul>{{#partners}}<li>{{name}}</li>{{/partners}}</ul>
         </div>
     </section>
-    {{/rows}}
+    {{/haspartners}}
+
+    {{#hasmine}}
+    <section class="ecousp-section" aria-labelledby="ecousp-mine-title">
+        <div class="ecousp-container">
+            <div class="ecousp-section-head">
+                <h2 id="ecousp-mine-title">{{#str}} continuelearning, theme_ecousp {{/str}}</h2>
+                <a href="{{mycoursesurl}}">{{#str}} mycourses, theme_ecousp {{/str}}</a>
+            </div>
+            <div class="ecousp-grid">
+                {{#mine}}{{> local_ecousp/course_card }}{{/mine}}
+            </div>
+        </div>
+    </section>
+    {{/hasmine}}
+
+    {{#hascourses}}
+    <section class="ecousp-section" aria-labelledby="ecousp-courses-title">
+        <div class="ecousp-container">
+            <div class="ecousp-section-head">
+                <h2 id="ecousp-courses-title">{{#str}} featured, theme_ecousp {{/str}}</h2>
+                {{#hasthemes}}
+                <div class="ecousp-tabs" role="group" aria-label="{{#str}} themes, theme_ecousp {{/str}}">
+                    <button type="button" class="ecousp-tab" data-ecousp-theme="" data-ecousp-url="{{catalogueurl}}" aria-pressed="true">{{#str}} allthemes, theme_ecousp {{/str}}</button>
+                    {{#themes}}<button type="button" class="ecousp-tab" data-ecousp-theme="{{name}}" data-ecousp-url="{{url}}" aria-pressed="false">{{name}}</button>{{/themes}}
+                </div>
+                {{/hasthemes}}
+            </div>
+            <div class="ecousp-grid" data-region="ecousp-courses">
+                {{#courses}}<div class="ecousp-grid-item" data-ecousp-theme="{{theme}}" {{#hidden}}hidden{{/hidden}}>{{> local_ecousp/course_card }}</div>{{/courses}}
+            </div>
+            <p class="ecousp-more"><a class="btn btn-outline-secondary" href="{{catalogueurl}}" data-region="ecousp-more">{{#str}} seeall, theme_ecousp {{/str}}</a></p>
+        </div>
+    </section>
+    {{/hascourses}}
+
+    <section class="ecousp-section" aria-labelledby="ecousp-cert-title">
+        <div class="ecousp-container">
+            <div class="ecousp-banner">
+                <div>
+                    <h2 id="ecousp-cert-title">{{#str}} certtitle, theme_ecousp {{/str}}</h2>
+                    <p>{{#str}} certlead, theme_ecousp {{/str}}</p>
+                </div>
+                <a class="btn btn-light btn-lg" href="{{catalogueurl}}">{{#str}} browsecatalogue, theme_ecousp {{/str}}</a>
+            </div>
+        </div>
+    </section>
 
     <section class="ecousp-section" aria-labelledby="ecousp-steps-title">
-        <h2 id="ecousp-steps-title">{{#str}} steps, theme_ecousp {{/str}}</h2>
-        <ol class="ecousp-steps list-unstyled">
-            <li><div class="ecousp-step-number">1</div><h3 class="h5">{{#str}} step1, theme_ecousp {{/str}}</h3><p>{{#str}} step1_desc, theme_ecousp {{/str}}</p></li>
-            <li><div class="ecousp-step-number">2</div><h3 class="h5">{{#str}} step2, theme_ecousp {{/str}}</h3><p>{{#str}} step2_desc, theme_ecousp {{/str}}</p></li>
-            <li><div class="ecousp-step-number">3</div><h3 class="h5">{{#str}} step3, theme_ecousp {{/str}}</h3><p>{{#str}} step3_desc, theme_ecousp {{/str}}</p></li>
-        </ol>
+        <div class="ecousp-container">
+            <h2 id="ecousp-steps-title">{{#str}} steps, theme_ecousp {{/str}}</h2>
+            <ol class="ecousp-steps">
+                <li><span class="ecousp-step-number" aria-hidden="true">1</span><h3>{{#str}} step1, theme_ecousp {{/str}}</h3><p>{{#str}} step1_desc, theme_ecousp {{/str}}</p></li>
+                <li><span class="ecousp-step-number" aria-hidden="true">2</span><h3>{{#str}} step2, theme_ecousp {{/str}}</h3><p>{{#str}} step2_desc, theme_ecousp {{/str}}</p></li>
+                <li><span class="ecousp-step-number" aria-hidden="true">3</span><h3>{{#str}} step3, theme_ecousp {{/str}}</h3><p>{{#str}} step3_desc, theme_ecousp {{/str}}</p></li>
+            </ol>
+        </div>
     </section>
-
-    <p class="ecousp-disclaimer">{{#str}} disclaimer, theme_ecousp {{/str}}</p>
 </div>
+{{#js}}
+(function() {
+    var root = document.getElementById('ecousp-home');
+    if (!root) {
+        return;
+    }
+    var tabs = root.querySelectorAll('.ecousp-tab');
+    var items = root.querySelectorAll('[data-region="ecousp-courses"] .ecousp-grid-item');
+    var more = root.querySelector('[data-region="ecousp-more"]');
+    tabs.forEach(function(tab) {
+        tab.addEventListener('click', function() {
+            var theme = tab.getAttribute('data-ecousp-theme');
+            var shown = 0;
+            tabs.forEach(function(other) {
+                other.setAttribute('aria-pressed', other === tab ? 'true' : 'false');
+            });
+            items.forEach(function(item) {
+                var match = theme === '' || item.getAttribute('data-ecousp-theme') === theme;
+                item.hidden = !match || shown >= 8;
+                if (!item.hidden) {
+                    shown++;
+                }
+            });
+            if (more) {
+                more.href = tab.getAttribute('data-ecousp-url');
+            }
+        });
+    });
+})();
+{{/js}}

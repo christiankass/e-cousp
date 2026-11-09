@@ -1,11 +1,21 @@
-// e-COUSP styles, added after Boost.
-// A course-marketplace look: light page, white cards, strong titles, generated covers.
+// e-COUSP styles, added after Boost. Direction "institutionnel clair":
+// white pages, generous spacing, one blue, large confident headings, flat cards.
 
-$ecousp-shadow: 0 1px 2px rgba(15, 34, 56, .06), 0 4px 12px rgba(15, 34, 56, .06);
-$ecousp-shadow-hover: 0 6px 24px rgba(15, 34, 56, .14);
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("[[font:theme_ecousp|inter-latin-wght-normal.woff2]]") format("woff2");
+}
+
+$ecousp-shadow: 0 1px 2px rgba(16, 24, 40, .05);
+$ecousp-shadow-lg: 0 12px 32px -4px rgba(16, 24, 40, .12), 0 4px 8px -2px rgba(16, 24, 40, .06);
+$ecousp-container: 1240px;
 
 body {
-    background: $ecousp-page;
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
 }
 
 #page.drawers,
@@ -14,18 +24,56 @@ body {
 }
 
 h1, h2, h3, .h1, .h2, .h3 {
-    letter-spacing: -.01em;
+    letter-spacing: -.02em;
+    color: $ecousp-ink;
+}
+
+a:focus-visible,
+.btn:focus-visible,
+button:focus-visible {
+    outline: 3px solid rgba(10, 88, 202, .35);
+    outline-offset: 2px;
+}
+
+.btn {
+    border-radius: .625rem;
+}
+
+.btn-lg {
+    padding: .8rem 1.4rem;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.btn-outline-secondary {
+    color: $ecousp-ink;
+    border-color: $ecousp-field;
+    background: #fff;
+
+    &:hover,
+    &:focus {
+        color: $ecousp-ink;
+        background: $ecousp-soft;
+        border-color: $ecousp-field;
+    }
+}
+
+.ecousp-container {
+    max-width: $ecousp-container;
+    margin: 0 auto;
+    padding: 0 1.5rem;
 }
 
 // Top bar.
 .navbar.fixed-top {
-    border-bottom: 3px solid $ecousp-yellow;
-    box-shadow: 0 1px 6px rgba(15, 34, 56, .06);
+    border-bottom: 1px solid $ecousp-line;
+    box-shadow: none;
 }
 
 .ecousp-brand {
     font-weight: 800;
     font-size: 1.15rem;
+    letter-spacing: -.02em;
     color: $ecousp-ink;
     white-space: nowrap;
 
@@ -35,35 +83,64 @@ h1, h2, h3, .h1, .h2, .h3 {
 }
 
 .navbar .navbar-brand .logo {
-    max-height: 44px;
+    max-height: 40px;
+    border-radius: .5rem;
+}
+
+.navbar .primary-navigation .navigation .nav-link {
+    color: $ecousp-text;
+    font-weight: 500;
+
+    &.active,
+    &:hover {
+        color: $ecousp-ink;
+    }
 }
 
 .ecousp-navsearch {
-    flex: 0 1 22rem;
-    margin: 0 1rem;
+    flex: 1 1 18rem;
+    max-width: 30rem;
+    margin: 0 1.25rem;
     align-items: center;
 
     input {
         width: 100%;
-        border: 1px solid $ecousp-line;
-        background: $ecousp-page;
+        border: 1px solid $ecousp-field;
+        background: #fff;
         border-radius: 999px;
-        padding: .45rem 1rem .45rem 2.4rem;
-        font-size: .9rem;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%234A5B6E' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E");
+        padding: .55rem 1rem .55rem 2.6rem;
+        font-size: .9375rem;
+        color: $ecousp-ink;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23475467' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M13 13l4 4'/%3E%3C/svg%3E");
         background-repeat: no-repeat;
-        background-position: .9rem center;
+        background-position: 1rem center;
+
+        &::placeholder {
+            color: #667085;
+        }
 
         &:focus {
             outline: none;
             border-color: $primary;
-            background-color: #fff;
-            box-shadow: 0 0 0 3px rgba(11, 92, 173, .2);
+            box-shadow: 0 0 0 4px rgba(10, 88, 202, .15);
         }
     }
 }
 
-// e-COUSP pages sit directly on the light page background, like a course marketplace.
+.usermenu .login {
+    font-weight: 600;
+
+    a {
+        color: $ecousp-text;
+    }
+}
+
+.ecousp-signup {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+// e-COUSP pages sit directly on the white page.
 .ecousp-frontpage,
 .ecousp-wide {
     #page.drawers .main-inner {
@@ -72,263 +149,491 @@ h1, h2, h3, .h1, .h2, .h3 {
     }
 }
 
-// Pages with their own big title: no second Moodle heading.
 .ecousp-frontpage #page-header,
 .ecousp-landing #page-header {
     display: none;
 }
 
-// Home page.
-.ecousp-home {
-    margin-bottom: 2rem;
+// Site home: full-width bands, content in a centred container.
+.ecousp-frontpage {
+    #page.drawers {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    #page.drawers .main-inner {
+        margin-top: 0;
+        margin-bottom: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        min-height: 0;
+    }
+
+    #page-content {
+        padding-bottom: 0 !important;
+    }
 }
 
 .ecousp-hero {
-    background: radial-gradient(circle at 85% 20%, #1E6FC2 0, transparent 45%), $ecousp-navy;
-    color: #fff;
-    border-radius: 1.25rem;
-    padding: 3rem 2.5rem 4.5rem;
+    padding: 4rem 0 3.5rem;
+}
+
+.ecousp-hero-inner {
     display: flex;
     flex-wrap: wrap;
-    gap: 2rem;
+    gap: 3rem;
     align-items: center;
-    overflow: hidden;
-
-    h1 {
-        color: #fff;
-        font-size: clamp(2rem, 4vw, 2.9rem);
-        font-weight: 800;
-        line-height: 1.08;
-        margin: 1rem 0;
-    }
-
-    a:not(.btn) {
-        color: #fff;
-        font-weight: 600;
-        text-decoration: underline;
-    }
 }
 
 .ecousp-hero-text {
-    flex: 1 1 28rem;
+    flex: 1 1 30rem;
     min-width: 0;
-}
 
-.ecousp-hero-art {
-    flex: 1 1 18rem;
-    max-width: 26rem;
-    margin-left: auto;
-
-    svg {
-        width: 100%;
-        height: auto;
-        filter: drop-shadow(0 16px 32px rgba(0, 0, 0, .25));
+    h1 {
+        font-size: clamp(2.2rem, 4.6vw, 3.4rem);
+        font-weight: 800;
+        line-height: 1.06;
+        letter-spacing: -.035em;
+        margin: 0 0 1.25rem;
     }
-
-    @include media-breakpoint-down(md) {
-        display: none;
-    }
-}
-
-.ecousp-hero-lead {
-    font-size: 1.15rem;
-    color: #D3DEEA;
-    max-width: 38rem;
 }
 
 .ecousp-eyebrow {
     display: inline-block;
-    background: rgba(242, 194, 0, .16);
-    color: #F7D54A;
-    font-size: .8rem;
-    font-weight: 700;
-    letter-spacing: .03em;
-    padding: .3rem .8rem;
-    border-radius: 999px;
-    text-decoration: none !important;
+    margin: 0 0 1rem;
+    font-size: .875rem;
+    font-weight: 600;
+    color: $primary;
+    text-decoration: none;
 }
 
-.ecousp-hero-search {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .5rem;
-    background: #fff;
-    padding: .5rem;
-    border-radius: .9rem;
+.ecousp-hero-lead {
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    color: $ecousp-muted;
     max-width: 38rem;
-    margin: 1.5rem 0 1rem;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
-
-    input {
-        flex: 1 1 10rem;
-        min-width: 0;
-        border: 0;
-        font-size: 1.05rem;
-
-        &:focus {
-            box-shadow: none;
-        }
-    }
-
-    .btn {
-        background: $ecousp-yellow;
-        border-color: $ecousp-yellow;
-        color: $ecousp-ink;
-        font-weight: 800;
-        padding: .6rem 1.4rem;
-        border-radius: .6rem;
-    }
+    margin: 0 0 2rem;
 }
 
-.ecousp-hero-links {
+.ecousp-hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.25rem;
+    gap: .75rem;
 }
 
 .ecousp-stats {
     list-style: none;
-    margin: -2.5rem 1.5rem 0;
-    padding: 1.25rem;
-    background: #fff;
-    border-radius: 1rem;
-    box-shadow: $ecousp-shadow-hover;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-    gap: 1rem;
-    position: relative;
-}
-
-.ecousp-stat {
-    padding: .25rem 1rem;
-    border-left: 3px solid $ecousp-yellow;
+    padding: 0;
+    margin: 2.5rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
 
     strong {
         display: block;
-        font-size: 1.6rem;
+        font-size: 1.75rem;
         font-weight: 800;
-        color: $ecousp-navy;
         line-height: 1.2;
+        letter-spacing: -.02em;
+        color: $ecousp-ink;
     }
 
     span {
+        font-size: .875rem;
         color: $ecousp-muted;
-        font-size: .9rem;
     }
 }
 
+.ecousp-hero-media {
+    flex: 1 1 24rem;
+    min-width: 0;
+    position: relative;
+    padding: 0 0 1.5rem 1.5rem;
+}
+
+.ecousp-hero-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    border-radius: 1.5rem;
+}
+
+// Illustration shown until a photo is uploaded in the theme settings.
+.ecousp-hero-visual {
+    aspect-ratio: 5 / 4;
+    border-radius: 1.5rem;
+    background:
+        radial-gradient(circle at 88% 12%, #D1E0FF 0 14%, transparent 14.5%),
+        radial-gradient(circle at 6% 96%, #D1E0FF 0 20%, transparent 20.5%),
+        $ecousp-tint;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9%;
+}
+
+.ecousp-hv-window {
+    width: 100%;
+    background: #fff;
+    border-radius: 1rem;
+    box-shadow: $ecousp-shadow-lg;
+    overflow: hidden;
+}
+
+.ecousp-hv-bar {
+    display: flex;
+    gap: .4rem;
+    padding: .75rem 1rem;
+    border-bottom: 1px solid $ecousp-line;
+
+    i {
+        width: .6rem;
+        height: .6rem;
+        border-radius: 50%;
+        background: $ecousp-line;
+    }
+}
+
+.ecousp-hv-video {
+    margin: 1rem;
+    aspect-ratio: 16 / 8;
+    border-radius: .75rem;
+    background: linear-gradient(135deg, #0A58CA, #08468F);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ecousp-hv-play {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .95);
+    position: relative;
+
+    &::after {
+        content: "";
+        position: absolute;
+        left: 1.35rem;
+        top: 1.05rem;
+        border-style: solid;
+        border-width: .7rem 0 .7rem 1.1rem;
+        border-color: transparent transparent transparent $primary;
+    }
+}
+
+.ecousp-hv-lines {
+    padding: 0 1rem 1.25rem;
+
+    i {
+        display: block;
+        height: .55rem;
+        border-radius: 999px;
+        background: $ecousp-line;
+        margin-top: .6rem;
+
+        &:nth-child(1) {
+            width: 70%;
+            background: #D0D5DD;
+        }
+
+        &:nth-child(2) {
+            width: 90%;
+        }
+
+        &:nth-child(3) {
+            width: 55%;
+        }
+    }
+}
+
+.ecousp-hv-chip {
+    position: absolute;
+    background: #fff;
+    border-radius: .875rem;
+    box-shadow: $ecousp-shadow-lg;
+    padding: .8rem 1rem;
+    font-size: .8125rem;
+    color: $ecousp-muted;
+
+    strong {
+        display: block;
+        color: $ecousp-ink;
+        font-size: .875rem;
+    }
+
+    small {
+        font-size: .75rem;
+    }
+}
+
+.ecousp-hv-cert {
+    left: 0;
+    bottom: 0;
+    display: flex;
+    gap: .75rem;
+    align-items: center;
+}
+
+.ecousp-hv-icon {
+    flex: 0 0 2.25rem;
+    height: 2.25rem;
+    border-radius: .6rem;
+    background: #ECFDF3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23067647' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / 55% no-repeat;
+}
+
+.ecousp-hv-progress {
+    right: -.5rem;
+    top: 1.5rem;
+    width: 12rem;
+
+    .ecousp-progress {
+        margin-top: .5rem;
+    }
+}
+
+// Partners.
+.ecousp-partners {
+    background: $ecousp-soft;
+    border-top: 1px solid $ecousp-line;
+    border-bottom: 1px solid $ecousp-line;
+}
+
+.ecousp-partners-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+    align-items: center;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem 2.5rem;
+    }
+
+    li {
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: #667085;
+        letter-spacing: -.01em;
+    }
+}
+
+.ecousp-partners-label {
+    font-size: .875rem;
+    font-weight: 600;
+    color: $ecousp-muted;
+}
+
+// Sections.
 .ecousp-section {
-    margin-top: 3rem;
+    padding: 3.5rem 0 0;
 
     h2 {
         font-weight: 800;
-        font-size: 1.6rem;
+        font-size: clamp(1.5rem, 2.6vw, 2rem);
+        margin: 0;
     }
+}
+
+.ecousp-section:last-child {
+    padding-bottom: 4.5rem;
 }
 
 .ecousp-section-head {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: flex-end;
     gap: 1rem;
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
 
-    a {
-        font-weight: 700;
+    > a {
+        font-weight: 600;
     }
 }
 
-.ecousp-pills {
-    list-style: none;
-    padding: 0;
-    margin: 1rem 0 0;
+.ecousp-tabs {
     display: flex;
     flex-wrap: wrap;
-    gap: .6rem;
+    gap: .5rem;
+}
 
-    a {
-        display: inline-flex;
-        align-items: center;
-        gap: .5rem;
-        padding: .55rem 1.1rem;
-        border: 1px solid $ecousp-line;
-        border-radius: 999px;
-        background: #fff;
-        color: $ecousp-ink;
-        font-weight: 700;
-        text-decoration: none;
+.ecousp-tab {
+    border: 0;
+    border-radius: 999px;
+    padding: .55rem 1rem;
+    font-size: .875rem;
+    font-weight: 600;
+    background: #F2F4F7;
+    color: $ecousp-text;
+    cursor: pointer;
 
-        &:hover,
-        &:focus {
-            border-color: $primary;
-            color: $primary;
-        }
+    &:hover {
+        background: #EAECF0;
+    }
 
-        span {
-            background: $ecousp-tint;
-            color: $primary;
-            font-size: .75rem;
-            border-radius: 999px;
-            padding: .05rem .5rem;
-        }
+    &[aria-pressed="true"] {
+        background: $ecousp-ink;
+        color: #fff;
     }
 }
 
-// Horizontal course rows, scrolled by touch, trackpad or keyboard.
-.ecousp-row {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(15rem, 17.5rem);
-    gap: 1.25rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding: .25rem .25rem 1rem;
-    margin: 0 -.25rem;
+.ecousp-more {
+    margin: 2rem 0 0;
+    text-align: center;
+}
 
-    > .ecousp-card {
-        scroll-snap-align: start;
+.ecousp-banner {
+    border-radius: 1.5rem;
+    background:
+        radial-gradient(circle at 100% 0, rgba(255, 255, 255, .12) 0 22%, transparent 22.5%),
+        $primary;
+    color: #fff;
+    padding: 3rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: center;
+    justify-content: space-between;
+
+    > div {
+        flex: 1 1 26rem;
+    }
+
+    h2 {
+        color: #fff;
+        margin-bottom: .75rem !important;
+    }
+
+    p {
+        margin: 0;
+        color: #D1E0FF;
+        font-size: 1.0625rem;
+        max-width: 40rem;
+    }
+
+    .btn-light {
+        color: $primary;
+        background: #fff;
+        border-color: #fff;
     }
 }
 
 .ecousp-steps {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    gap: 2rem;
-    background: #fff;
-    border-radius: 1rem;
-    box-shadow: $ecousp-shadow;
-    padding: 2rem;
-    margin-top: 1rem;
+    gap: 1.5rem;
 
-    .ecousp-step-number {
-        width: 2.5rem;
-        height: 2.5rem;
-        border-radius: 50%;
-        background: $ecousp-tint;
-        color: $primary;
-        font-weight: 800;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-bottom: .75rem;
+    li {
+        border: 1px solid $ecousp-line;
+        border-radius: 1rem;
+        padding: 1.5rem;
+    }
+
+    h3 {
+        font-size: 1.125rem;
+        font-weight: 700;
+        margin: 1rem 0 .4rem;
+    }
+
+    p {
+        margin: 0;
+        color: $ecousp-muted;
     }
 }
 
-.ecousp-disclaimer {
-    margin-top: 2rem;
-    font-size: .875rem;
-    color: $ecousp-muted;
-    border-left: 4px solid $ecousp-yellow;
-    padding: .75rem 1rem;
+.ecousp-step-number {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: .75rem;
+    background: $ecousp-tint;
+    color: $primary;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+// Site footer, on every page.
+.ecousp-sitefooter {
+    border-top: 1px solid $ecousp-line;
     background: #fff;
-    border-radius: 0 .5rem .5rem 0;
+    padding: 3rem 0 2rem;
+    margin-top: 2rem;
+    color: $ecousp-muted;
+    font-size: .9375rem;
+
+    h2 {
+        font-size: .875rem;
+        font-weight: 700;
+        color: $ecousp-ink;
+        margin: 0 0 .75rem;
+        letter-spacing: 0;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    li {
+        margin-bottom: .5rem;
+    }
+
+    a {
+        color: $ecousp-muted;
+
+        &:hover {
+            color: $primary;
+        }
+    }
+}
+
+.ecousp-sitefooter-main {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem 4rem;
+
+    nav {
+        flex: 0 0 auto;
+    }
+}
+
+.ecousp-sitefooter-about {
+    flex: 1 1 22rem;
+    max-width: 34rem;
+
+    .ecousp-brand {
+        margin-bottom: .5rem;
+    }
+}
+
+.ecousp-sitefooter-legal {
+    border-top: 1px solid $ecousp-line;
+    margin: 2rem 0 0;
+    padding-top: 1.25rem;
+    font-size: .8125rem;
+}
+
+.ecousp-frontpage .ecousp-sitefooter {
+    margin-top: 0;
 }
 
 // Catalogue.
 .ecousp-lead {
     color: $ecousp-muted;
-    font-size: 1.05rem;
+    font-size: 1.0625rem;
 }
 
 .ecousp-catalogue-layout {
@@ -341,14 +646,23 @@ h1, h2, h3, .h1, .h2, .h3 {
 .ecousp-filters {
     flex: 1 1 14rem;
     max-width: 18rem;
-    background: #fff;
+    border: 1px solid $ecousp-line;
     border-radius: 1rem;
-    box-shadow: $ecousp-shadow;
     padding: 1.25rem;
+    background: #fff;
+
+    h2 {
+        font-weight: 700;
+    }
+
+    label {
+        font-size: .875rem;
+        color: $ecousp-text;
+    }
 
     @include media-breakpoint-up(lg) {
         position: sticky;
-        top: 80px;
+        top: 84px;
     }
 }
 
@@ -363,102 +677,115 @@ h1, h2, h3, .h1, .h2, .h3 {
     margin-bottom: .75rem;
 
     input {
-        border-radius: .6rem;
+        border-radius: 999px;
+        padding-left: 1.1rem;
+        height: auto;
+    }
+
+    .btn {
+        border-radius: 999px;
+        padding-left: 1.4rem;
+        padding-right: 1.4rem;
     }
 }
 
 .ecousp-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+    gap: 2rem 1.5rem;
 }
 
-// Course card.
+.ecousp-grid-item[hidden] {
+    display: none;
+}
+
+// Course card: flat, image on top, text below without a box.
 .ecousp-card {
-    background: #fff;
-    border-radius: 1rem;
-    overflow: hidden;
     display: flex;
     flex-direction: column;
     position: relative;
-    box-shadow: $ecousp-shadow;
-    transition: box-shadow .2s ease, transform .2s ease;
+    height: 100%;
 
-    &:focus-within,
-    &:hover {
-        box-shadow: $ecousp-shadow-hover;
-        transform: translateY(-2px);
+    &:hover .ecousp-card-image,
+    &:focus-within .ecousp-card-image {
+        box-shadow: $ecousp-shadow-lg;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-        transition: none;
-
-        &:hover {
-            transform: none;
-        }
+    &:hover .ecousp-card-title a {
+        color: $primary;
     }
 }
 
 .ecousp-card-image {
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 10;
+    border-radius: .875rem;
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    transition: box-shadow .2s ease;
 
     img {
         width: 100%;
         height: 100%;
         object-fit: cover;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
 }
 
-// Generated covers, one colour per theme, with a soft pattern.
-@mixin ecousp-cover($from, $to) {
+// Generated covers until a course image is uploaded: a soft tint per theme.
+@mixin ecousp-cover($tint, $ink) {
     background:
-        radial-gradient(circle at 85% 15%, rgba(255, 255, 255, .22) 0 18%, transparent 19%),
-        radial-gradient(circle at 10% 110%, rgba(255, 255, 255, .14) 0 30%, transparent 31%),
-        linear-gradient(135deg, $from, $to);
+        radial-gradient(circle at 92% 8%, rgba(255, 255, 255, .7) 0 16%, transparent 16.5%),
+        radial-gradient(circle at 4% 100%, rgba(255, 255, 255, .55) 0 24%, transparent 24.5%),
+        $tint;
+
+    .ecousp-cover-icon svg {
+        fill: $ink;
+    }
 }
 
 .ecousp-cover-1 {
-    @include ecousp-cover(#0B5CAD, #0B3A6E);
+    @include ecousp-cover(#DCE7FB, #0A58CA);
 }
 
 .ecousp-cover-2 {
-    @include ecousp-cover(#1C6B35, #0E4421);
+    @include ecousp-cover(#D3F0DF, #067647);
 }
 
 .ecousp-cover-3 {
-    @include ecousp-cover(#B42318, #7A1710);
+    @include ecousp-cover(#FBDCD8, #B42318);
 }
 
 .ecousp-cover-4 {
-    @include ecousp-cover(#6B4FBB, #3F2C7A);
+    @include ecousp-cover(#E5E0FA, #5925DC);
 }
 
 .ecousp-cover-5 {
-    @include ecousp-cover(#0E7C86, #075259);
+    @include ecousp-cover(#CFEFEA, #107569);
 }
 
 .ecousp-cover-6 {
-    @include ecousp-cover(#C26A00, #7D4400);
+    @include ecousp-cover(#FCE3CC, #B93815);
 }
 
 .ecousp-cover-icon {
     width: 3.75rem;
     height: 3.75rem;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, .18);
-    border: 2px solid rgba(255, 255, 255, .5);
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 6px 16px rgba(16, 24, 40, .1);
     display: flex;
     align-items: center;
     justify-content: center;
 
     svg {
-        width: 1.6rem;
-        height: 1.6rem;
+        width: 1.75rem;
+        height: 1.75rem;
     }
 }
 
@@ -467,8 +794,8 @@ h1, h2, h3, .h1, .h2, .h3 {
     height: 5rem;
 
     svg {
-        width: 2.2rem;
-        height: 2.2rem;
+        width: 2.4rem;
+        height: 2.4rem;
     }
 }
 
@@ -476,37 +803,33 @@ h1, h2, h3, .h1, .h2, .h3 {
     position: absolute;
     top: .75rem;
     left: .75rem;
-    background: $ecousp-yellow;
-    color: $ecousp-ink;
-    font-size: .7rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: .05em;
-    padding: .2rem .55rem;
-    border-radius: .35rem;
+    background: $ecousp-ink;
+    color: #fff;
+    font-size: .75rem;
+    font-weight: 700;
+    padding: .25rem .6rem;
+    border-radius: 999px;
 }
 
 .ecousp-card-body {
-    padding: 1rem 1.1rem 1.1rem;
+    padding: .9rem .1rem 0;
     display: flex;
     flex-direction: column;
-    gap: .45rem;
+    gap: .35rem;
     flex: 1;
 }
 
 .ecousp-card-theme {
     margin: 0;
-    font-size: .72rem;
-    font-weight: 800;
-    color: $primary;
-    text-transform: uppercase;
-    letter-spacing: .05em;
+    font-size: .8125rem;
+    color: $ecousp-muted;
 }
 
 .ecousp-card-title {
-    font-size: 1.02rem;
-    font-weight: 800;
-    line-height: 1.3;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -.01em;
     margin: 0;
 
     a {
@@ -522,80 +845,105 @@ h1, h2, h3, .h1, .h2, .h3 {
     }
 }
 
-.ecousp-card-summary {
-    font-size: .875rem;
-    color: $ecousp-muted;
-    margin: 0;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
 .ecousp-card-meta {
     margin: 0;
-    font-size: .82rem;
+    font-size: .8125rem;
     color: $ecousp-muted;
 }
 
-.ecousp-card-body .ecousp-badges {
-    margin-top: auto;
-    padding-top: .4rem;
+.ecousp-card-foot {
+    margin: auto 0 0;
+    padding-top: .35rem;
+    font-size: .8125rem;
+    color: $ecousp-muted;
+
+    .ecousp-badge {
+        background: none;
+        padding: 0;
+        border-radius: 0;
+        font-weight: 500;
+        color: $ecousp-muted;
+
+        + .ecousp-badge::before {
+            content: "·";
+            margin: 0 .4rem;
+            color: #98A2B3;
+        }
+    }
+
+    .ecousp-badge-free {
+        color: $ecousp-green;
+        font-weight: 700;
+    }
+
+    .ecousp-badge-paid,
+    .ecousp-badge-mixed {
+        color: #B54708;
+        font-weight: 700;
+    }
+
+    .ecousp-badge-private {
+        color: #5925DC;
+        font-weight: 700;
+    }
 }
 
 .ecousp-badges {
     display: flex;
     flex-wrap: wrap;
-    gap: .35rem;
+    gap: .4rem;
 }
 
 .ecousp-badge {
-    font-size: .72rem;
-    font-weight: 700;
-    padding: .2rem .6rem;
+    font-size: .75rem;
+    font-weight: 600;
+    padding: .25rem .65rem;
     border-radius: 999px;
-    background: #EEF1F5;
-    color: #34475C;
+    background: #F2F4F7;
+    color: $ecousp-text;
 }
 
 .ecousp-badge-free {
-    background: #E6F4EA;
-    color: #1C6B35;
+    background: #ECFDF3;
+    color: $ecousp-green;
 }
 
 .ecousp-badge-private {
-    background: #EEE8F8;
-    color: #4B2E83;
+    background: #F4F3FF;
+    color: #5925DC;
 }
 
 .ecousp-badge-paid,
 .ecousp-badge-mixed {
-    background: #FFF6D6;
-    color: #6B5300;
+    background: #FFFAEB;
+    color: #B54708;
 }
 
-// Course presentation page.
+// Course presentation page: light header band, sticky enrolment card.
 .ecousp-course-hero {
-    background: $ecousp-navy;
-    color: #fff;
-    border-radius: 1.25rem;
+    background: $ecousp-soft;
+    border: 1px solid $ecousp-line;
+    border-radius: 1.5rem;
     padding: 2.5rem;
     display: flex;
     flex-wrap: wrap;
-    gap: 2rem;
+    gap: 2.5rem;
     align-items: flex-start;
 
     h1 {
-        color: #fff;
-        font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+        font-size: clamp(1.8rem, 3.5vw, 2.6rem);
         font-weight: 800;
-        line-height: 1.15;
-        margin: 1rem 0 .75rem;
+        line-height: 1.12;
+        letter-spacing: -.03em;
+        margin: .5rem 0 1rem;
     }
 
-    .ecousp-badge {
-        background: rgba(255, 255, 255, .14);
-        color: #fff;
+    .ecousp-eyebrow {
+        margin: 0;
+    }
+
+    .ecousp-hero-lead {
+        margin-bottom: 1.25rem;
     }
 }
 
@@ -607,23 +955,26 @@ h1, h2, h3, .h1, .h2, .h3 {
 .ecousp-course-facts {
     display: flex;
     flex-wrap: wrap;
-    gap: .5rem 1.25rem;
-    margin: 1rem 0 0;
-    color: #D3DEEA;
-    font-size: .9rem;
+    gap: .5rem 1.5rem;
+    margin: 1.25rem 0 0;
+    color: $ecousp-muted;
+    font-size: .9375rem;
 }
 
 .ecousp-course-buy {
-    flex: 0 1 20rem;
+    flex: 0 1 21rem;
     background: #fff;
-    color: $ecousp-ink;
-    border-radius: 1rem;
+    border: 1px solid $ecousp-line;
+    border-radius: 1.25rem;
     overflow: hidden;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, .3);
+    box-shadow: $ecousp-shadow-lg;
+
+    .ecousp-card-image {
+        border-radius: 0;
+    }
 
     .btn-lg {
-        font-weight: 800;
-        border-radius: .6rem;
+        font-weight: 700;
     }
 }
 
@@ -635,8 +986,8 @@ h1, h2, h3, .h1, .h2, .h3 {
     list-style: none;
     padding: 0;
     margin: 0;
-    font-size: .9rem;
-    color: $ecousp-muted;
+    font-size: .9375rem;
+    color: $ecousp-text;
 
     li {
         padding: .3rem 0 .3rem 1.6rem;
@@ -645,31 +996,27 @@ h1, h2, h3, .h1, .h2, .h3 {
         &::before {
             content: "";
             position: absolute;
-            left: 0;
-            top: .55rem;
-            width: 1rem;
-            height: .55rem;
-            border-left: 2px solid #1C6B35;
-            border-bottom: 2px solid #1C6B35;
+            left: .1rem;
+            top: .6rem;
+            width: .9rem;
+            height: .5rem;
+            border-left: 2px solid $ecousp-green;
+            border-bottom: 2px solid $ecousp-green;
             transform: rotate(-45deg);
         }
     }
 }
 
 .ecousp-course-content {
-    max-width: 46rem;
-    margin-top: 2rem;
+    max-width: 48rem;
+    margin-top: 2.5rem;
 }
 
 .ecousp-panel {
-    background: #fff;
-    border-radius: 1rem;
-    box-shadow: $ecousp-shadow;
-    padding: 1.5rem 1.75rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: 2.5rem;
 
     h2 {
-        font-size: 1.3rem;
+        font-size: 1.5rem;
         font-weight: 800;
         margin-bottom: 1rem;
     }
@@ -680,14 +1027,14 @@ h1, h2, h3, .h1, .h2, .h3 {
     padding: 0;
     margin: 0;
     border: 1px solid $ecousp-line;
-    border-radius: .75rem;
+    border-radius: 1rem;
     overflow: hidden;
 
     li {
         display: flex;
         align-items: center;
         gap: 1rem;
-        padding: .9rem 1rem;
+        padding: 1rem 1.25rem;
         border-top: 1px solid $ecousp-line;
 
         &:first-child {
@@ -699,7 +1046,7 @@ h1, h2, h3, .h1, .h2, .h3 {
 .ecousp-programme-number {
     flex: 0 0 2rem;
     height: 2rem;
-    border-radius: 50%;
+    border-radius: .6rem;
     background: $ecousp-tint;
     color: $primary;
     font-weight: 800;
@@ -710,12 +1057,13 @@ h1, h2, h3, .h1, .h2, .h3 {
 
 .ecousp-programme-name {
     flex: 1;
-    font-weight: 700;
+    font-weight: 600;
+    color: $ecousp-ink;
 }
 
 .ecousp-programme-count {
     color: $ecousp-muted;
-    font-size: .85rem;
+    font-size: .875rem;
     white-space: nowrap;
 }
 
@@ -725,7 +1073,7 @@ h1, h2, h3, .h1, .h2, .h3 {
     margin: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 1.25rem;
+    gap: 1.5rem;
 
     li {
         display: flex;
@@ -740,66 +1088,95 @@ h1, h2, h3, .h1, .h2, .h3 {
 }
 
 .ecousp-avatar {
-    width: 2.75rem;
-    height: 2.75rem;
+    width: 3rem;
+    height: 3rem;
     border-radius: 50%;
-    background: $ecousp-tint url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230B5CAD'%3E%3Ccircle cx='12' cy='9' r='4'/%3E%3Cpath d='M4 21c0-4 4-6 8-6s8 2 8 6z'/%3E%3C/svg%3E") center / 60% no-repeat;
-}
-
-// Moodle pages around ours: softer cards so the whole site feels the same.
-.card,
-.block.card {
-    border: 0;
-    border-radius: 1rem;
-    box-shadow: $ecousp-shadow;
-}
-
-#page-login-index .login-logo img {
-    max-height: 140px;
-}
-
-#page-login-index .login-container {
-    border-radius: 1.25rem;
+    background: $ecousp-tint url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230A58CA'%3E%3Ccircle cx='12' cy='9' r='4'/%3E%3Cpath d='M4 21c0-4 4-6 8-6s8 2 8 6z'/%3E%3C/svg%3E") center / 60% no-repeat;
 }
 
 .ecousp-progress {
-    height: .4rem;
+    display: block;
+    height: .375rem;
     border-radius: 999px;
-    background: #EEF1F5;
+    background: #EAECF0;
     overflow: hidden;
 
     span {
         display: block;
         height: 100%;
-        background: #1C6B35;
+        background: $primary;
+        border-radius: 999px;
+    }
+}
+
+// Moodle pages around ours: flat bordered cards so the whole site feels the same.
+.card,
+.block.card {
+    border: 1px solid $ecousp-line;
+    border-radius: 1rem;
+    box-shadow: none;
+}
+
+#page-login-index,
+#page-login-signup,
+#page-login-forgot_password {
+    background: $ecousp-soft;
+
+    .login-container {
+        border: 1px solid $ecousp-line;
+        border-radius: 1.25rem;
+        box-shadow: $ecousp-shadow-lg;
+    }
+
+    .login-logo img {
+        max-height: 120px;
+    }
+}
+
+@include media-breakpoint-down(md) {
+    .ecousp-hero {
+        padding: 2.5rem 0 2rem;
+    }
+
+    .ecousp-hero-inner {
+        gap: 2rem;
+    }
+
+    .ecousp-hero-media {
+        padding-left: 0;
+    }
+
+    .ecousp-hv-progress {
+        right: .5rem;
     }
 }
 
 @include media-breakpoint-down(sm) {
-    .ecousp-hero,
+    .ecousp-container {
+        padding: 0 1rem;
+    }
+
+    .ecousp-hero-actions .btn {
+        flex: 1 1 100%;
+    }
+
+    .ecousp-banner,
     .ecousp-course-hero {
-        padding: 1.75rem 1.25rem 3.5rem;
+        padding: 1.75rem 1.25rem;
+        border-radius: 1.25rem;
     }
 
-    .ecousp-course-hero {
-        padding-bottom: 1.25rem;
+    .ecousp-hv-chip {
+        font-size: .75rem;
+        padding: .6rem .75rem;
     }
 
-    .ecousp-stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        margin: -2rem .5rem 0;
-        padding: 1rem .5rem;
+    .ecousp-hv-progress {
+        width: 9.5rem;
+        top: .75rem;
     }
 
-    .ecousp-stat {
-        padding: .1rem .6rem;
-
-        strong {
-            font-size: 1.3rem;
-        }
-    }
-
-    .ecousp-panel {
-        padding: 1.25rem;
+    .ecousp-grid {
+        grid-template-columns: 1fr;
     }
 }

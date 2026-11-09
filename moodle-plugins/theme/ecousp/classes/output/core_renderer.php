@@ -17,7 +17,8 @@
 namespace theme_ecousp\output;
 
 /**
- * Core renderer: uses the logo shipped with the theme until an administrator uploads one.
+ * Core renderer: the logo shipped with the theme until an administrator uploads one,
+ * and the sign-up link of the top bar.
  *
  * @package    theme_ecousp
  * @copyright  2026 COUSP RDC
@@ -44,5 +45,19 @@ class core_renderer extends \theme_boost\output\core_renderer {
      */
     public function get_compact_logo_url($maxwidth = 300, $maxheight = 300) {
         return parent::get_compact_logo_url($maxwidth, $maxheight) ?: $this->image_url('logo', 'theme_ecousp');
+    }
+
+    /**
+     * Sign-up page for visitors, when self-registration is enabled.
+     *
+     * @return string|false
+     */
+    public function ecousp_signup_url() {
+        global $CFG;
+        require_once($CFG->libdir . '/authlib.php');
+        if ((isloggedin() && !isguestuser()) || !signup_is_enabled()) {
+            return false;
+        }
+        return (new \moodle_url('/login/signup.php'))->out(false);
     }
 }

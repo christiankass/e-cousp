@@ -23,21 +23,21 @@ use renderer_base;
 use templatable;
 
 /**
- * Site home of e-COUSP: search, key figures, themes and featured courses.
+ * Site home of e-COUSP: hero, key figures, partners, the learner's courses and the courses by theme.
  *
  * @package    theme_ecousp
  * @copyright  2026 COUSP RDC
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class home implements renderable, templatable {
-    /** @var int Number of themes shown. */
-    public const MAX_THEMES = 8;
+    /** @var int Number of theme tabs above the courses. */
+    public const MAX_THEMES = 6;
 
-    /** @var int Number of courses in a row. */
+    /** @var int Number of courses shown at once in a block. */
     public const ROW_SIZE = 8;
 
-    /** @var int Number of theme rows under the latest courses. */
-    public const MAX_ROWS = 4;
+    /** @var int Number of courses loaded for the theme tabs. */
+    public const MAX_COURSES = 48;
 
     /**
      * Data for theme_ecousp/home.
@@ -46,56 +46,50 @@ class home implements renderable, templatable {
      * @return array
      */
     public function export_for_template(renderer_base $output): array {
-        global $DB;
-        $courses = catalogue::search();
+        global $CFG;
+        require_once($CFG->libdir . '/authlib.php');
+        $listed = catalogue::search();
+        $courses = array_slice($listed, 0, self::MAX_COURSES);
+        $allthemes = catalogue::get_themes();
         $themes = [];
-        foreach (array_slice(catalogue::get_themes(), 0, self::MAX_THEMES) as $theme) {
-            $theme['url'] = (new moodle_url('/local/ecousp/catalogue.php', ['category' => $theme['id']]))->out(false);
-            $theme['countlabel'] = get_string('coursecount', 'local_ecousp', $theme['count']);
-            $themes[] = $theme;
+        foreach (array_slice($allthemes, 0, self::MAX_THEMES) as $theme) {
+            $themes[] = [
+                'name' => $theme['name'],
+                'url' => (new moodle_url('/local/ecousp/catalogue.php', ['category' => $theme['id']]))->out(false),
+            ];
         }
         $cards = [];
-        foreach ($courses as $course) {
-            $cards[$course->id] = catalogue::export_card($course);
+        foreach ($courses as $index => $course) {
+            $card = catalogue::export_card($course);
+            $card['hidden'] = $index >= self::ROW_SIZE;
+            $cards[] = $card;
         }
-        $rows = [];
+        $loggedin = isloggedin() && !isguestuser();
         $mine = $this->my_courses();
-        if ($mine) {
-            $rows[] = [
-                'title' => get_string('continuelearning', 'theme_ecousp'),
-                'url' => (new moodle_url('/my/courses.php'))->out(false),
-                'courses' => $mine,
-            ];
-        }
-        if ($cards) {
-            $rows[] = [
-                'title' => get_string('featured', 'theme_ecousp'),
-                'url' => (new moodle_url('/local/ecousp/catalogue.php'))->out(false),
-                'courses' => array_values(array_slice($cards, 0, self::ROW_SIZE)),
-            ];
-        }
-        foreach (array_slice($themes, 0, self::MAX_ROWS) as $theme) {
-            $incategory = array_filter($courses, fn($course) => (int) $course->category === (int) $theme['id']);
-            $ids = array_slice(array_column($incategory, 'id'), 0, self::ROW_SIZE);
-            $rows[] = [
-                'title' => $theme['name'],
-                'url' => $theme['url'],
-                'courses' => array_map(fn($id) => $cards[$id], $ids),
-            ];
-        }
+        $catalogueurl = (new moodle_url('/local/ecousp/catalogue.php'))->out(false);
+        $signupurl = !$loggedin && signup_is_enabled() ? (new moodle_url('/login/signup.php'))->out(false) : false;
+        $heroimage = \theme_config::load('ecousp')->setting_file_url('heroimage', 'heroimage');
+        $partnerlines = explode("\n", (string) get_config('theme_ecousp', 'partners'));
+        $partners = array_values(array_filter(array_map('trim', $partnerlines)));
         return [
-            'catalogueurl' => (new moodle_url('/local/ecousp/catalogue.php'))->out(false),
-            'loginurl' => isloggedin() && !isguestuser() ? false : (new moodle_url('/login/index.php'))->out(false),
+            'catalogueurl' => $catalogueurl,
+            'loginurl' => $loggedin ? false : (new moodle_url('/login/index.php'))->out(false),
+            'signupurl' => $signupurl,
+            'mycoursesurl' => $loggedin ? (new moodle_url('/my/courses.php'))->out(false) : false,
+            'heroimage' => $heroimage ?: false,
             'stats' => [
-                ['value' => count($courses), 'label' => get_string('stat_courses', 'theme_ecousp')],
-                ['value' => $DB->count_records('local_ecousp_province'), 'label' => get_string('stat_provinces', 'theme_ecousp')],
+                ['value' => count($listed), 'label' => get_string('stat_courses', 'theme_ecousp')],
+                ['value' => count($allthemes), 'label' => get_string('stat_themes', 'theme_ecousp')],
                 ['value' => 'FR · EN', 'label' => get_string('stat_languages', 'theme_ecousp')],
-                ['value' => '24/7', 'label' => get_string('stat_access', 'theme_ecousp')],
             ],
-            'hasthemes' => !empty($themes),
+            'haspartners' => !empty($partners),
+            'partners' => array_map(fn($name) => ['name' => format_string($name)], $partners),
+            'hasmine' => !empty($mine),
+            'mine' => $mine,
+            'hasthemes' => count($themes) > 1,
             'themes' => $themes,
-            'hasrows' => !empty($rows),
-            'rows' => $rows,
+            'hascourses' => !empty($cards),
+            'courses' => $cards,
         ];
     }
 
@@ -110,7 +104,7 @@ class home implements renderable, templatable {
             return [];
         }
         $cards = [];
-        $courses = enrol_get_my_courses(['summary', 'summaryformat'], 'ul.timeaccess DESC, c.sortorder ASC', self::ROW_SIZE);
+        $courses = enrol_get_my_courses(['summary', 'summaryformat'], 'ul.timeaccess DESC, c.sortorder ASC', 4);
         foreach ($courses as $course) {
             $listed = catalogue::get_listed($course->id);
             $card = $listed ? catalogue::export_card($listed) : [
