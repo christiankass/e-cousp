@@ -62,6 +62,14 @@ docker compose exec --user www-data php php local/ecousp/cli/demo.php
 
 Le script crée une quinzaine de formations fictives réparties en cinq thématiques, publiées dans le catalogue, avec leur programme. Il peut être relancé sans créer de doublons.
 
+Pour voir les tableaux de bord avec des chiffres, ajouter ensuite 150 apprenants fictifs répartis dans les provinces, avec une progression variée :
+
+```bash
+docker compose exec --user www-data php php local/ecousp/cli/demo_learners.php
+```
+
+Il crée aussi deux comptes de test, `responsable.demo` (vue nationale) et `coordo.nordkivu` (vue Nord-Kivu), mot de passe `Demo-COUSP-2026!`. À ne jamais lancer en production.
+
 ## Thème `theme_ecousp`
 
 Thème enfant de Boost, dans l'esprit des grandes plateformes de cours en ligne : bleu institutionnel, jaune du drapeau de la RDC en accent, polices système (aucun téléchargement de police, adapté aux connexions faibles), logo de l'INSP.
@@ -72,7 +80,15 @@ Thème enfant de Boost, dans l'esprit des grandes plateformes de cours en ligne 
 
 ## Plugin `local_ecousp`
 
-Ce que contient la version 0.4.0 :
+Ce que contient la version 0.5.0 :
+
+- **Champs de profil COUSP** (catégorie « COUSP » du profil) : province (liste des 26 provinces, obligatoire), organisation et service. Ils apparaissent à l'inscription, dans le profil et dans l'import d'utilisateurs par fichier CSV (`profile_field_ecouspprovince`, `profile_field_ecousporganisation`, `profile_field_ecouspservice`).
+- **Cohortes provinciales** « Province : … » (une par province), remplies automatiquement d'après la province du profil : à la création du compte, à chaque modification du profil et chaque nuit (tâche planifiée « Synchroniser les cohortes provinciales »). Leurs membres ne se modifient pas à la main. Elles servent par exemple à inscrire toute une province à une formation (méthode d'inscription « Synchronisation des cohortes »).
+- **Tableaux de bord** `local/ecousp/dashboard.php`, entrée « Suivi des apprenants » du menu :
+  - *national* (responsable pédagogique, capacité `local/ecousp:viewnationalreports`) : chiffres clés, tableau par province, par formation, choix d'une province ;
+  - *provincial* (coordonnateur provincial, rôle attribué au niveau du système) : mêmes chiffres limités à la province de son profil ;
+  - chiffres : apprenants, inscriptions, taux de démarrage, taux d'achèvement, apprenants inactifs (seuil réglable, 30 jours par défaut) et en retard (date de fin du cours ou échéance d'une affectation de cohorte dépassée) ;
+  - liste des **apprenants à relancer**, téléchargeable en CSV ou Excel.
 
 - **Page de présentation** `local/ecousp/course.php` de chaque formation du catalogue : description, programme (sections et activités), public cible, formateurs, et bouton adapté (s'inscrire, continuer, ou formation réservée).
 - **Catalogue public** `local/ecousp/catalogue.php` : formations publiées, filtres par thématique, langue, niveau, format et type d'accès, recherche par mot-clé. Les formations réservées n'apparaissent qu'aux personnes inscrites.
@@ -97,8 +113,7 @@ moodle-plugin-ci phpunit
 
 ## Prochaines étapes
 
-1. Champs de profil province et organisation, cohortes provinciales, tableaux de bord.
-2. Certificats avec QR code et page publique de vérification.
-3. Passerelle de paiement manuel puis prestataire carte et mobile money (mode test).
-4. Chaîne vidéo multi-débit (HLS 240p à 720p) et piste audio.
-5. Configuration de production : TLS, sauvegardes chiffrées (restic), supervision.
+1. Certificats avec QR code et page publique de vérification.
+2. Passerelle de paiement manuel puis prestataire carte et mobile money (mode test).
+3. Chaîne vidéo multi-débit (HLS 240p à 720p) et piste audio.
+4. Configuration de production : TLS, sauvegardes chiffrées (restic), supervision.

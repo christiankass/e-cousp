@@ -23,7 +23,7 @@
  */
 
 /**
- * Create the reference provinces and the COUSP roles.
+ * Create the reference provinces, the COUSP roles, profile fields and provincial cohorts.
  *
  * @return bool
  */
@@ -33,5 +33,7 @@ function xmldb_local_ecousp_install() {
 
     \local_ecousp\setup::create_provinces();
     \local_ecousp\setup::create_roles();
+    \local_ecousp\profile::create_fields();
+    \local_ecousp\cohorts::create_cohorts();
     return true;
 }
