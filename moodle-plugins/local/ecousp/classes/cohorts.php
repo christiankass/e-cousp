@@ -19,6 +19,9 @@ namespace local_ecousp;
 /**
  * One cohort per province, filled from the province of the user profile.
  *
+ * Only accounts whose country is the DRC (or not set) join a provincial
+ * cohort: international learners are followed by country instead.
+ *
  * The cohorts belong to this plugin (component local_ecousp), so their members
  * cannot be edited by hand: the profile is the single source of truth. They
  * can be used anywhere Moodle accepts a cohort, for example the cohort sync
@@ -92,8 +95,10 @@ class cohorts {
         if (!$cohortids) {
             return false;
         }
-        $user = $DB->get_record('user', ['id' => $userid], 'id, deleted');
-        $province = ($user && !$user->deleted) ? profile::get_user_province($userid) : null;
+        $user = $DB->get_record('user', ['id' => $userid], 'id, deleted, country');
+        // Provinces only make sense for people working in the DRC (or who have not set a country yet).
+        $indrc = $user && !$user->deleted && in_array($user->country, ['', dashboard::DRC], true);
+        $province = $indrc ? profile::get_user_province($userid) : null;
         $wanted = ($province && isset($cohortids[$province])) ? $cohortids[$province] : null;
 
         [$insql, $params] = $DB->get_in_or_equal(array_values($cohortids), SQL_PARAMS_NAMED);

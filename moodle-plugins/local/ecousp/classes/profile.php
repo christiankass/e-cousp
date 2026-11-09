@@ -54,7 +54,8 @@ class profile {
         $fields = [
             self::FIELD_PROVINCE => [
                 'datatype' => 'menu',
-                'required' => 1,
+                // Optional: the platform also serves learners outside the DRC.
+                'required' => 0,
                 'param1' => implode("\n", setup::PROVINCES),
             ],
             self::FIELD_ORGANISATION => [
@@ -91,6 +92,20 @@ class profile {
             ], $settings);
             profile_save_field($field, []);
         }
+    }
+
+    /**
+     * Make the province optional on sites that installed 0.5.0 when it was required.
+     */
+    public static function make_province_optional(): void {
+        global $DB;
+        $DB->set_field('user_info_field', 'required', 0, ['shortname' => self::FIELD_PROVINCE]);
+        $DB->set_field(
+            'user_info_field',
+            'description',
+            get_string('field_ecouspprovince_desc', 'local_ecousp'),
+            ['shortname' => self::FIELD_PROVINCE]
+        );
     }
 
     /**

@@ -62,13 +62,13 @@ docker compose exec --user www-data php php local/ecousp/cli/demo.php
 
 Le script crée une quinzaine de formations fictives réparties en cinq thématiques, publiées dans le catalogue, avec leur programme. Il peut être relancé sans créer de doublons.
 
-Pour voir les tableaux de bord avec des chiffres, ajouter ensuite 150 apprenants fictifs répartis dans les provinces, avec une progression variée :
+Pour voir les tableaux de bord avec des chiffres, ajouter ensuite 180 apprenants fictifs (150 répartis dans les provinces de la RDC, 30 dans d'autres pays), avec une progression variée :
 
 ```bash
 docker compose exec --user www-data php php local/ecousp/cli/demo_learners.php
 ```
 
-Il crée aussi deux comptes de test, `responsable.demo` (vue nationale) et `coordo.nordkivu` (vue Nord-Kivu), mot de passe `Demo-COUSP-2026!`. À ne jamais lancer en production.
+Il crée aussi deux comptes de test, `responsable.demo` (vue globale) et `coordo.nordkivu` (vue Nord-Kivu), mot de passe `Demo-COUSP-2026!`. À ne jamais lancer en production.
 
 ## Thème `theme_ecousp`
 
@@ -82,10 +82,11 @@ Thème enfant de Boost, dans l'esprit des grandes plateformes de cours en ligne 
 
 Ce que contient la version 0.5.0 :
 
-- **Champs de profil COUSP** (catégorie « COUSP » du profil) : province (liste des 26 provinces, obligatoire), organisation et service. Ils apparaissent à l'inscription, dans le profil et dans l'import d'utilisateurs par fichier CSV (`profile_field_ecouspprovince`, `profile_field_ecousporganisation`, `profile_field_ecouspservice`).
-- **Cohortes provinciales** « Province : … » (une par province), remplies automatiquement d'après la province du profil : à la création du compte, à chaque modification du profil et chaque nuit (tâche planifiée « Synchroniser les cohortes provinciales »). Leurs membres ne se modifient pas à la main. Elles servent par exemple à inscrire toute une province à une formation (méthode d'inscription « Synchronisation des cohortes »).
+- **Ouverte à l'international** : le pays est le champ « Pays » standard de Moodle et chacun garde son propre fuseau horaire (préférence Moodle). La province ne concerne que les personnes qui travaillent en RDC.
+- **Champs de profil COUSP** (catégorie « COUSP » du profil) : province (liste des 26 provinces, facultative, pour la RDC), organisation (ministère, zone de santé, organisation internationale, partenaire…) et service. Ils apparaissent à l'inscription, dans le profil et dans l'import d'utilisateurs par fichier CSV (`country`, `profile_field_ecouspprovince`, `profile_field_ecousporganisation`, `profile_field_ecouspservice`).
+- **Cohortes provinciales** « Province : … » (une par province), remplies automatiquement d'après la province du profil des comptes situés en RDC : à la création du compte, à chaque modification du profil et chaque nuit (tâche planifiée « Synchroniser les cohortes provinciales »). Leurs membres ne se modifient pas à la main. Elles servent par exemple à inscrire toute une province à une formation (méthode d'inscription « Synchronisation des cohortes »).
 - **Tableaux de bord** `local/ecousp/dashboard.php`, entrée « Suivi des apprenants » du menu :
-  - *national* (responsable pédagogique, capacité `local/ecousp:viewnationalreports`) : chiffres clés, tableau par province, par formation, choix d'une province ;
+  - *global* (responsable pédagogique, capacité `local/ecousp:viewnationalreports`) : chiffres clés, tableau par pays, par province de la RDC, par formation, choix d'un pays ou d'une province ;
   - *provincial* (coordonnateur provincial, rôle attribué au niveau du système) : mêmes chiffres limités à la province de son profil ;
   - chiffres : apprenants, inscriptions, taux de démarrage, taux d'achèvement, apprenants inactifs (seuil réglable, 30 jours par défaut) et en retard (date de fin du cours ou échéance d'une affectation de cohorte dépassée) ;
   - liste des **apprenants à relancer**, téléchargeable en CSV ou Excel.

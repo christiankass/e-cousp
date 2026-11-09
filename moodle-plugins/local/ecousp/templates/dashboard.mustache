@@ -22,13 +22,19 @@
 
     Example context (json):
     {
-        "isnational": true,
+        "showlocation": true,
         "canswitch": true,
-        "scope": "République démocratique du Congo",
-        "eyebrow": "Tableau de bord national",
+        "scope": "Tous les pays",
+        "eyebrow": "Tableau de bord global",
         "actionurl": "#",
         "nationalurl": null,
-        "options": [{"value": "", "label": "Tout le pays", "selected": true}],
+        "allselected": true,
+        "countryoptions": [{"value": "c-CD", "label": "Congo (RDC)", "selected": false}],
+        "provinceoptions": [{"value": "p-KIN", "label": "Kinshasa", "selected": false}],
+        "countries": [{"name": "Congo (RDC)", "url": "#", "learners": 3, "enrolments": 4, "startedrate": 75,
+            "completionrate": 50, "inactive": 1, "late": 0}],
+        "showcountries": true,
+        "showprovinces": true,
         "kpis": [{"label": "Apprenants", "value": 12, "hint": "inscrits à au moins une formation"}],
         "provinces": [{"name": "Kinshasa", "url": "#", "learners": 3, "enrolments": 4, "startedrate": 75,
             "completionrate": 50, "inactive": 1, "late": 0}],
@@ -52,11 +58,19 @@
         </div>
         {{#canswitch}}
         <form method="get" action="{{actionurl}}" class="ecousp-dash-switch">
-            <label for="ecousp-dash-province" class="sr-only">{{#str}}field_ecouspprovince, local_ecousp{{/str}}</label>
-            <select id="ecousp-dash-province" name="province" class="custom-select">
-                {{#options}}
-                <option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>
-                {{/options}}
+            <label for="ecousp-dash-view" class="sr-only">{{#str}}view, local_ecousp{{/str}}</label>
+            <select id="ecousp-dash-view" name="view" class="custom-select">
+                <option value=""{{#allselected}} selected{{/allselected}}>{{#str}}allcountries, local_ecousp{{/str}}</option>
+                <optgroup label="{{#str}}countries, local_ecousp{{/str}}">
+                    {{#countryoptions}}
+                    <option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>
+                    {{/countryoptions}}
+                </optgroup>
+                <optgroup label="{{#str}}drcprovinces, local_ecousp{{/str}}">
+                    {{#provinceoptions}}
+                    <option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>
+                    {{/provinceoptions}}
+                </optgroup>
             </select>
             <button type="submit" class="btn btn-primary">{{#str}}show, local_ecousp{{/str}}</button>
             {{#nationalurl}}<a class="btn btn-outline-secondary" href="{{nationalurl}}">{{#str}}backtonational, local_ecousp{{/str}}</a>{{/nationalurl}}
@@ -75,7 +89,40 @@
         {{/kpis}}
     </ul>
 
-    {{#isnational}}
+    {{#showcountries}}
+    <section class="ecousp-panel ecousp-dash-panel">
+        <h3 class="h5">{{#str}}bycountry, local_ecousp{{/str}}</h3>
+        <div class="table-responsive">
+            <table class="table ecousp-dash-table">
+                <thead>
+                    <tr>
+                        <th scope="col">{{#str}}country{{/str}}</th>
+                        <th scope="col" class="text-right">{{#str}}kpi_learners, local_ecousp{{/str}}</th>
+                        <th scope="col" class="text-right">{{#str}}kpi_enrolments, local_ecousp{{/str}}</th>
+                        <th scope="col">{{#str}}kpi_started, local_ecousp{{/str}}</th>
+                        <th scope="col">{{#str}}kpi_completed, local_ecousp{{/str}}</th>
+                        <th scope="col" class="text-right">{{#str}}kpi_inactive, local_ecousp{{/str}}</th>
+                        <th scope="col" class="text-right">{{#str}}kpi_late, local_ecousp{{/str}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#countries}}
+                    <tr>
+                        <th scope="row">{{#url}}<a href="{{url}}">{{name}}</a>{{/url}}{{^url}}{{name}}{{/url}}</th>
+                        <td class="text-right">{{learners}}</td>
+                        <td class="text-right">{{enrolments}}</td>
+                        <td><span class="ecousp-rate"><span class="ecousp-bar" aria-hidden="true"><span style="width: {{startedrate}}%"></span></span>{{startedrate}} %</span></td>
+                        <td><span class="ecousp-rate"><span class="ecousp-bar ecousp-bar-good" aria-hidden="true"><span style="width: {{completionrate}}%"></span></span>{{completionrate}} %</span></td>
+                        <td class="text-right">{{#inactive}}<span class="ecousp-count-alert">{{inactive}}</span>{{/inactive}}{{^inactive}}0{{/inactive}}</td>
+                        <td class="text-right">{{#late}}<span class="ecousp-count-alert">{{late}}</span>{{/late}}{{^late}}0{{/late}}</td>
+                    </tr>
+                    {{/countries}}
+                </tbody>
+            </table>
+        </div>
+    </section>
+    {{/showcountries}}
+    {{#showprovinces}}
     <section class="ecousp-panel ecousp-dash-panel">
         <h3 class="h5">{{#str}}byprovince, local_ecousp{{/str}}</h3>
         {{#hasprovinces}}
@@ -113,7 +160,7 @@
         {{/hasprovinces}}
         {{#idleprovinces}}<p class="ecousp-dash-idle">{{idleprovinces}}</p>{{/idleprovinces}}
     </section>
-    {{/isnational}}
+    {{/showprovinces}}
 
     <section class="ecousp-panel ecousp-dash-panel">
         <h3 class="h5">{{#str}}bycourse, local_ecousp{{/str}}</h3>
@@ -164,7 +211,7 @@
                 <thead>
                     <tr>
                         <th scope="col">{{#str}}learner, local_ecousp{{/str}}</th>
-                        {{#isnational}}<th scope="col">{{#str}}field_ecouspprovince, local_ecousp{{/str}}</th>{{/isnational}}
+                        {{#showlocation}}<th scope="col">{{#str}}location, local_ecousp{{/str}}</th>{{/showlocation}}
                         <th scope="col">{{#str}}course{{/str}}</th>
                         <th scope="col">{{#str}}lastcourseaccess{{/str}}</th>
                         <th scope="col">{{#str}}duedate, local_ecousp{{/str}}</th>
@@ -178,7 +225,7 @@
                             <a href="{{profileurl}}">{{name}}</a>
                             <span class="d-block small text-muted">{{email}}</span>
                         </th>
-                        {{#isnational}}<td>{{province}}</td>{{/isnational}}
+                        {{#showlocation}}<td>{{location}}</td>{{/showlocation}}
                         <td><a href="{{courseurl}}">{{course}}</a></td>
                         <td>{{lastaccess}}</td>
                         <td>{{due}}</td>

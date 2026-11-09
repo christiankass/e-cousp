@@ -31,6 +31,12 @@ class dashboard {
     /** @var string Learners without a province. */
     public const NO_PROVINCE = 'none';
 
+    /** @var string ISO code of the Democratic Republic of the Congo, the only country with provinces here. */
+    public const DRC = 'CD';
+
+    /** @var string Learners without a country. */
+    public const NO_COUNTRY = 'none';
+
     /** @var string Learner who never opened the course. */
     public const REASON_NOTSTARTED = 'notstarted';
 
@@ -93,19 +99,26 @@ class dashboard {
     /**
      * Compute the dashboard.
      *
-     * @param string|null $province Province code, null for the whole country.
+     * The platform serves the DRC and international learners: the global view
+     * splits by country and, for the DRC, by province.
+     *
+     * @param string|null $province Province code, null for no province filter.
      * @param int|null $now Reference time, for tests.
-     * @return array{summary: array, provinces: array, courses: array, followup: array}
+     * @param string|null $country ISO country code, null for every country.
+     * @return array{summary: array, countries: array, provinces: array, courses: array, followup: array}
      */
-    public static function get_data(?string $province = null, ?int $now = null): array {
+    public static function get_data(?string $province = null, ?int $now = null, ?string $country = null): array {
         $now = $now ?? time();
         $inactiveafter = $now - self::inactivity_days() * DAYSECS;
-        $enrolments = self::get_enrolments($province);
+        $enrolments = self::get_enrolments($province, $country);
         $duedates = self::get_due_dates();
 
         $summary = self::empty_metrics();
+        $bycountry = [];
         $byprovince = [];
-        if ($province === null) {
+        $withcountries = $province === null && $country === null;
+        $withprovinces = $province === null && ($country === null || $country === self::DRC);
+        if ($withprovinces) {
             foreach (array_merge(array_keys(setup::PROVINCES), [self::NO_PROVINCE]) as $code) {
                 $byprovince[$code] = self::empty_metrics();
             }
@@ -124,6 +137,7 @@ class dashboard {
             $inactive = !$completed && $reference > 0 && $reference < $inactiveafter;
 
             $code = isset(setup::PROVINCES[(string) $row->province]) ? $row->province : self::NO_PROVINCE;
+            $countrycode = $row->country !== '' ? $row->country : self::NO_COUNTRY;
             if (!isset($bycourse[$row->courseid])) {
                 $bycourse[$row->courseid] = self::empty_metrics() + [
                     'courseid' => (int) $row->courseid,
@@ -133,7 +147,12 @@ class dashboard {
             $flags = [$started, $completed, $inactive, $late];
             self::add($summary, (int) $row->userid, ...$flags);
             self::add($bycourse[$row->courseid], (int) $row->userid, ...$flags);
-            if ($province === null) {
+            if ($withcountries) {
+                $bycountry[$countrycode] = $bycountry[$countrycode] ?? self::empty_metrics();
+                self::add($bycountry[$countrycode], (int) $row->userid, ...$flags);
+            }
+            // Learners abroad have no province: only DRC accounts go to the province table.
+            if ($withprovinces && ($code !== self::NO_PROVINCE || $row->country === self::DRC)) {
                 self::add($byprovince[$code], (int) $row->userid, ...$flags);
             }
 
@@ -152,6 +171,7 @@ class dashboard {
                     'courseid' => (int) $row->courseid,
                     'coursename' => $row->coursename,
                     'province' => $code,
+                    'country' => $row->country,
                     'lastaccess' => (int) $row->lastaccess,
                     'due' => (int) max($due, $row->enddate),
                     'reasons' => $reasons,
@@ -162,9 +182,13 @@ class dashboard {
         // Longest silence first: never opened, then oldest access.
         usort($followup, fn($a, $b) => [$a->lastaccess, $a->userid, $a->courseid] <=> [$b->lastaccess, $b->userid, $b->courseid]);
         uasort($bycourse, fn($a, $b) => [$b['enrolments'], $a['fullname']] <=> [$a['enrolments'], $b['fullname']]);
+        // The DRC on top, then most enrolments, learners without country last.
+        uksort($bycountry, fn($a, $b) => [$b === self::DRC, $a === self::NO_COUNTRY, $bycountry[$b]['enrolments'], $a]
+            <=> [$a === self::DRC, $b === self::NO_COUNTRY, $bycountry[$a]['enrolments'], $b]);
 
         return [
             'summary' => self::finish($summary),
+            'countries' => array_map([self::class, 'finish'], $bycountry),
             'provinces' => array_map([self::class, 'finish'], $byprovince),
             'courses' => array_map([self::class, 'finish'], $bycourse),
             'followup' => $followup,
@@ -217,9 +241,10 @@ class dashboard {
      * One row per learner and course, with progress dates and province.
      *
      * @param string|null $province
+     * @param string|null $country
      * @return \stdClass[]
      */
-    private static function get_enrolments(?string $province): array {
+    private static function get_enrolments(?string $province, ?string $country): array {
         global $DB;
 
         $studentroles = array_keys(get_archetype_roles('student'));
@@ -249,10 +274,14 @@ class dashboard {
             $where = 'AND pc.idnumber = :provinceidnumber';
             $params['provinceidnumber'] = cohorts::IDNUMBER_PREFIX . $province;
         }
+        if ($country !== null) {
+            $where .= ' AND u.country = :country';
+            $params['country'] = $country;
+        }
 
         // A learner may be enrolled twice in a course (manual and self): one row per pair.
         $sql = "SELECT " . $DB->sql_concat('u.id', "'-'", 'c.id') . " AS pairid,
-                       u.id AS userid, c.id AS courseid, c.fullname AS coursename, c.enddate,
+                       u.id AS userid, u.country, c.id AS courseid, c.fullname AS coursename, c.enddate,
                        MIN(CASE WHEN ue.timestart > 0 THEN ue.timestart ELSE ue.timecreated END) AS enrolstart,
                        MAX(ula.timeaccess) AS lastaccess, MAX(cc.timecompleted) AS timecompleted,
                        MAX(pc.idnumber) AS provinceidnumber
@@ -271,12 +300,13 @@ class dashboard {
                             WHERE ra.userid = u.id AND ra.roleid $rolesql
                                   AND ctx.contextlevel = :ctxcourse AND ctx.instanceid = c.id
                        )
-              GROUP BY u.id, c.id, c.fullname, c.enddate";
+              GROUP BY u.id, u.country, c.id, c.fullname, c.enddate";
         $rows = $DB->get_records_sql($sql, $params);
 
         $prefixlength = strlen(cohorts::IDNUMBER_PREFIX);
         foreach ($rows as $row) {
             $row->province = $row->provinceidnumber ? substr($row->provinceidnumber, $prefixlength) : null;
+            $row->country = (string) $row->country;
             $row->enddate = (int) $row->enddate;
             $row->enrolstart = (int) $row->enrolstart;
             $row->lastaccess = (int) $row->lastaccess;

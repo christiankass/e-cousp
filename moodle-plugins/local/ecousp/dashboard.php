@@ -27,7 +27,15 @@ require_once(__DIR__ . '/../../config.php');
 use local_ecousp\dashboard;
 use local_ecousp\output\dashboard_page;
 
-$province = optional_param('province', '', PARAM_ALPHA);
+$province = core_text::strtoupper(optional_param('province', '', PARAM_ALPHA));
+$country = core_text::strtoupper(optional_param('country', '', PARAM_ALPHA));
+// The view switch sends "c-FR" for a country or "p-KIN" for a province.
+$view = optional_param('view', null, PARAM_ALPHANUMEXT);
+if ($view !== null) {
+    [$kind, $code] = array_pad(explode('-', $view, 2), 2, '');
+    $province = $kind === 'p' ? core_text::strtoupper($code) : '';
+    $country = $kind === 'c' ? core_text::strtoupper($code) : '';
+}
 $dataformat = optional_param('download', '', PARAM_ALPHA);
 
 require_login(null, false);
@@ -37,8 +45,11 @@ if (!dashboard::can_view_any()) {
 }
 
 $national = dashboard::can_view_national();
-$province = core_text::strtoupper($province);
-$url = new moodle_url('/local/ecousp/dashboard.php', $province !== '' ? ['province' => $province] : []);
+if ($province !== '') {
+    $country = '';
+}
+$params = array_filter(['province' => $province, 'country' => $country]);
+$url = new moodle_url('/local/ecousp/dashboard.php', $params);
 if ($province === '' && !$national) {
     // Provincial coordinators land on their own province.
     $province = (string) \local_ecousp\profile::get_user_province((int) $USER->id);
@@ -63,15 +74,23 @@ if ($province === '' && !$national) {
 if ($province !== '' && !dashboard::can_view_province($province)) {
     throw new required_capability_exception($context, 'local/ecousp:viewnationalreports', 'nopermissions', '');
 }
+if ($country !== '') {
+    if (!$national) {
+        throw new required_capability_exception($context, 'local/ecousp:viewnationalreports', 'nopermissions', '');
+    }
+    if (!array_key_exists($country, get_string_manager()->get_list_of_countries(true))) {
+        throw new moodle_exception('invalidparameter', 'debug');
+    }
+}
 
-$data = dashboard::get_data($province === '' ? null : $province);
+$data = dashboard::get_data($province === '' ? null : $province, null, $country === '' ? null : $country);
 
 if ($dataformat !== '') {
     require_sesskey();
     $columns = [
         'name' => get_string('fullnameuser'),
         'email' => get_string('email'),
-        'province' => get_string('field_ecouspprovince', 'local_ecousp'),
+        'location' => get_string('location', 'local_ecousp'),
         'course' => get_string('course'),
         'lastaccess' => get_string('lastcourseaccess'),
         'due' => get_string('duedate', 'local_ecousp'),
@@ -79,7 +98,7 @@ if ($dataformat !== '') {
     ];
     $users = dashboard_page::get_users(array_column($data['followup'], 'userid'));
     $strftime = get_string('strftimedatefullshort', 'langconfig');
-    $filename = 'ecousp-relances-' . ($province === '' ? 'rdc' : core_text::strtolower($province)) . '-' . date('Ymd');
+    $filename = 'ecousp-relances-' . core_text::strtolower($province ?: ($country ?: 'global')) . '-' . date('Ymd');
     \core\dataformat::download_data(
         $filename,
         $dataformat,
@@ -90,7 +109,7 @@ if ($dataformat !== '') {
             return [
                 'name' => fullname($user),
                 'email' => $user->email,
-                'province' => dashboard_page::province_name($row->province),
+                'location' => dashboard_page::location($row->country, $row->province),
                 'course' => format_string($row->coursename, true, ['context' => context_course::instance($row->courseid)]),
                 'lastaccess' => $row->lastaccess ? userdate($row->lastaccess, $strftime) : get_string('never'),
                 'due' => $row->due ? userdate($row->due, $strftime) : '',
@@ -112,6 +131,6 @@ if ($data['followup']) {
 }
 
 echo $OUTPUT->header();
-$page = new dashboard_page($data, $province === '' ? null : $province, $national, $download);
+$page = new dashboard_page($data, $province === '' ? null : $province, $national, $download, $country === '' ? null : $country);
 echo $OUTPUT->render_from_template('local_ecousp/dashboard', $page->export_for_template($OUTPUT));
 echo $OUTPUT->footer();

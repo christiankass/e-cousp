@@ -114,7 +114,10 @@ final class dashboard_test extends \advanced_testcase {
         $nkv = $data['provinces']['NKV'];
         $this->assertSame([2, 2, 1, 0, 2, 0], [$nkv['learners'], $nkv['enrolments'], $nkv['started'], $nkv['completed'],
             $nkv['inactive'], $nkv['late']]);
-        $this->assertSame(1, $data['provinces'][dashboard::NO_PROVINCE]['enrolments']);
+        // Without a country, a learner without province is not counted as a DRC learner.
+        $this->assertSame(0, $data['provinces'][dashboard::NO_PROVINCE]['enrolments']);
+        $this->assertSame([dashboard::NO_COUNTRY], array_keys($data['countries']));
+        $this->assertSame(7, $data['countries'][dashboard::NO_COUNTRY]['enrolments']);
         $this->assertSame(0, $data['provinces']['ITU']['enrolments']);
 
         // Most enrolled course first.
@@ -129,6 +132,47 @@ final class dashboard_test extends \advanced_testcase {
             [(int) $s['users']['silent']->id, (int) $s['c1']->id, [dashboard::REASON_INACTIVE]],
             [(int) $s['users']['active']->id, (int) $s['c2']->id, [dashboard::REASON_LATE]],
         ], $followup);
+    }
+
+    /**
+     * Learners abroad are counted by country, never by province.
+     */
+    public function test_international(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $s = $this->scenario();
+        $generator = $this->getDataGenerator();
+        foreach ($s['users'] as $name => $user) {
+            if ($name !== 'nowhere') {
+                $DB->set_field('user', 'country', 'CD', ['id' => $user->id]);
+            }
+        }
+        // A learner in Senegal who picked a province anyway, and a DRC learner without province.
+        $dakar = $generator->create_user(['country' => 'SN', 'profile_field_ecouspprovince' => 'Kinshasa']);
+        $generator->enrol_user($dakar->id, $s['c1']->id, 'student', 'manual', self::NOW - 40 * DAYSECS);
+        $goma = $generator->create_user(['country' => 'CD']);
+        $generator->enrol_user($goma->id, $s['c1']->id, 'student', 'manual', self::NOW - DAYSECS);
+
+        $data = dashboard::get_data(null, self::NOW);
+        $this->assertSame(9, $data['summary']['enrolments']);
+        // The DRC first, then by enrolments, no country last.
+        $this->assertSame([dashboard::DRC, 'SN', dashboard::NO_COUNTRY], array_keys($data['countries']));
+        $this->assertSame(7, $data['countries'][dashboard::DRC]['enrolments']);
+        $this->assertSame(1, $data['countries']['SN']['inactive']);
+        // Senegal is not in Kinshasa; the DRC learner without province is.
+        $this->assertSame(4, $data['provinces']['KIN']['enrolments']);
+        $this->assertSame(1, $data['provinces'][dashboard::NO_PROVINCE]['enrolments']);
+
+        $senegal = dashboard::get_data(null, self::NOW, 'SN');
+        $this->assertSame(1, $senegal['summary']['enrolments']);
+        $this->assertSame([], $senegal['countries']);
+        $this->assertSame([], $senegal['provinces']);
+        $this->assertSame([dashboard::REASON_NOTSTARTED], $senegal['followup'][0]->reasons);
+        $this->assertSame('Senegal', output\dashboard_page::location('SN', dashboard::NO_PROVINCE));
+
+        $drc = dashboard::get_data(null, self::NOW, dashboard::DRC);
+        $this->assertSame(7, $drc['summary']['enrolments']);
+        $this->assertCount(27, $drc['provinces']);
     }
 
     /**
@@ -218,11 +262,9 @@ final class dashboard_test extends \advanced_testcase {
         $page = new output\dashboard_page(dashboard::get_data(null, self::NOW), null, true, '');
         $context = $page->export_for_template($output);
         $this->assertCount(6, $context['kpis']);
-        // Kinshasa, Nord-Kivu and the learners without province; the others in one line.
-        $this->assertSame(
-            ['Kinshasa', 'Nord-Kivu', get_string('noprovince', 'local_ecousp')],
-            array_column($context['provinces'], 'name')
-        );
+        // Kinshasa and Nord-Kivu; the others in one line.
+        $this->assertSame(['Kinshasa', 'Nord-Kivu'], array_column($context['provinces'], 'name'));
+        $this->assertSame([get_string('nocountry', 'local_ecousp')], array_column($context['countries'], 'name'));
         $this->assertStringContainsString('Ituri', $context['idleprovinces']);
         $this->assertCount(3, $context['followup']);
         $html = $output->render_from_template('local_ecousp/dashboard', $context);

@@ -91,6 +91,29 @@ final class cohorts_test extends \advanced_testcase {
     }
 
     /**
+     * Learners outside the DRC join no provincial cohort, even with a province.
+     */
+    public function test_international_user(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $cohortids = cohorts::get_cohortids();
+        $field = $DB->get_record('user_info_field', ['shortname' => profile::FIELD_PROVINCE]);
+        $this->assertSame('0', (string) $field->required);
+
+        $user = $this->getDataGenerator()->create_user(['country' => 'FR', 'profile_field_ecouspprovince' => 'Ituri']);
+        $this->assertSame([], $this->memberships($user->id));
+
+        // Back in the DRC: the province applies again.
+        $DB->set_field('user', 'country', 'CD', ['id' => $user->id]);
+        \core\event\user_updated::create_from_userid($user->id)->trigger();
+        $this->assertSame([$cohortids['ITU']], $this->memberships($user->id));
+
+        $DB->set_field('user', 'country', 'BE', ['id' => $user->id]);
+        $this->assertSame(1, cohorts::sync_all());
+        $this->assertSame([], $this->memberships($user->id));
+    }
+
+    /**
      * The nightly sync repairs changes made behind Moodle's back.
      */
     public function test_sync_all(): void {

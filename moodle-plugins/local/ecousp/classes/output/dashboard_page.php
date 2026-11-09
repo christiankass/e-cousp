@@ -38,19 +38,22 @@ class dashboard_page implements renderable, templatable {
      * Constructor.
      *
      * @param array $data From {@see dashboard::get_data()}.
-     * @param string|null $province Province code, null for the national view.
-     * @param bool $national Whether the viewer may switch province.
+     * @param string|null $province Province code, null when not looking at one province.
+     * @param bool $national Whether the viewer may switch country or province.
      * @param string $downloadselector HTML of the download form.
+     * @param string|null $country ISO country code, null for every country.
      */
     public function __construct(
         /** @var array Dashboard figures. */
         protected array $data,
         /** @var string|null Province shown. */
         protected ?string $province,
-        /** @var bool Viewer has the national dashboard. */
+        /** @var bool Viewer has the global dashboard. */
         protected bool $national,
         /** @var string Download form. */
-        protected string $downloadselector
+        protected string $downloadselector,
+        /** @var string|null Country shown. */
+        protected ?string $country = null
     ) {
     }
 
@@ -82,6 +85,15 @@ class dashboard_page implements renderable, templatable {
             ];
         }
 
+        $countries = [];
+        foreach ($this->data['countries'] as $code => $metrics) {
+            $known = $code !== dashboard::NO_COUNTRY;
+            $countries[] = $this->export_metrics($metrics) + [
+                'name' => self::country_name($known ? $code : ''),
+                'url' => $known ? (new moodle_url($baseurl, ['country' => $code]))->out(false) : null,
+            ];
+        }
+
         $courses = [];
         foreach ($this->data['courses'] as $metrics) {
             $courses[] = $this->export_metrics($metrics) + [
@@ -101,7 +113,7 @@ class dashboard_page implements renderable, templatable {
                 'profileurl' => (new moodle_url('/user/view.php', ['id' => $row->userid, 'course' => $row->courseid]))->out(false),
                 'course' => format_string($row->coursename, true, ['context' => \context_course::instance($row->courseid)]),
                 'courseurl' => (new moodle_url('/course/view.php', ['id' => $row->courseid]))->out(false),
-                'province' => self::province_name($row->province),
+                'location' => self::location($row->country, $row->province),
                 'lastaccess' => $row->lastaccess ? userdate($row->lastaccess, $strftime) : get_string('never'),
                 'due' => $row->due ? userdate($row->due, $strftime) : '',
                 'reasons' => array_map(fn($reason) => [
@@ -111,20 +123,39 @@ class dashboard_page implements renderable, templatable {
             ];
         }
 
-        $options = [['value' => '', 'label' => get_string('wholecountry', 'local_ecousp'), 'selected' => $this->province === null]];
-        foreach (setup::PROVINCES as $code => $name) {
-            $options[] = ['value' => $code, 'label' => $name, 'selected' => $this->province === $code];
+        $countryoptions = [];
+        foreach (self::get_countries_in_use() as $code => $name) {
+            $countryoptions[] = ['value' => 'c-' . $code, 'label' => $name,
+                'selected' => $this->province === null && $this->country === $code];
         }
+        $provinceoptions = [];
+        foreach (setup::PROVINCES as $code => $name) {
+            $provinceoptions[] = ['value' => 'p-' . $code, 'label' => $name, 'selected' => $this->province === $code];
+        }
+
+        if ($this->province !== null) {
+            [$scope, $eyebrow] = [setup::PROVINCES[$this->province], 'dashboard_provincial'];
+        } else if ($this->country !== null) {
+            [$scope, $eyebrow] = [self::country_name($this->country), 'dashboard_country'];
+        } else {
+            [$scope, $eyebrow] = [get_string('allcountries', 'local_ecousp'), 'dashboard_global'];
+        }
+        $isglobal = $this->province === null && $this->country === null;
 
         $days = dashboard::inactivity_days();
         return [
-            'isnational' => $this->province === null,
+            'showlocation' => $this->province === null,
             'canswitch' => $this->national,
-            'scope' => $this->province === null ? get_string('wholecountry', 'local_ecousp') : setup::PROVINCES[$this->province],
-            'eyebrow' => get_string($this->province === null ? 'dashboard_national' : 'dashboard_provincial', 'local_ecousp'),
+            'scope' => $scope,
+            'eyebrow' => get_string($eyebrow, 'local_ecousp'),
             'actionurl' => $baseurl->out(false),
-            'nationalurl' => $this->national && $this->province !== null ? $baseurl->out(false) : null,
-            'options' => $options,
+            'nationalurl' => $this->national && !$isglobal ? $baseurl->out(false) : null,
+            'allselected' => $isglobal,
+            'countryoptions' => $countryoptions,
+            'provinceoptions' => $provinceoptions,
+            'countries' => $countries,
+            'showcountries' => (bool) $countries,
+            'showprovinces' => (bool) $this->data['provinces'],
             'kpis' => [
                 ['label' => get_string('kpi_learners', 'local_ecousp'), 'value' => $summary['learners'],
                     'hint' => get_string('kpi_learners_hint', 'local_ecousp')],
@@ -173,6 +204,45 @@ class dashboard_page implements renderable, templatable {
             'inactive' => $metrics['inactive'],
             'late' => $metrics['late'],
         ];
+    }
+
+    /**
+     * Where a learner works: the province for the DRC, otherwise the country.
+     *
+     * @param string $country ISO country code, may be empty.
+     * @param string $province Province code or {@see dashboard::NO_PROVINCE}.
+     * @return string
+     */
+    public static function location(string $country, string $province): string {
+        if (isset(setup::PROVINCES[$province]) || $country === dashboard::DRC) {
+            return self::province_name($province);
+        }
+        return self::country_name($country);
+    }
+
+    /**
+     * Display name of a country code.
+     *
+     * @param string $code ISO country code, empty when not set.
+     * @return string
+     */
+    public static function country_name(string $code): string {
+        $countries = get_string_manager()->get_list_of_countries(true);
+        return $countries[$code] ?? get_string('nocountry', 'local_ecousp');
+    }
+
+    /**
+     * Countries of the active accounts, by name, for the view switch.
+     *
+     * @return string[] Country names keyed by ISO code, the DRC first.
+     */
+    public static function get_countries_in_use(): array {
+        global $DB;
+        $codes = $DB->get_fieldset_select('user', 'DISTINCT country', "deleted = 0 AND country <> ''");
+        $codes[] = dashboard::DRC;
+        $countries = array_intersect_key(get_string_manager()->get_list_of_countries(true), array_flip($codes));
+        \core_collator::asort($countries);
+        return [dashboard::DRC => $countries[dashboard::DRC]] + $countries;
     }
 
     /**

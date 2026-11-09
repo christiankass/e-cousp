@@ -49,5 +49,14 @@ function xmldb_local_ecousp_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026110900, 'local', 'ecousp');
     }
 
+    if ($oldversion < 2026110901) {
+        // The platform also serves learners outside the DRC: the province becomes optional
+        // and only accounts in the DRC stay in a provincial cohort.
+        \local_ecousp\profile::make_province_optional();
+        \local_ecousp\cohorts::sync_all();
+
+        upgrade_plugin_savepoint(true, 2026110901, 'local', 'ecousp');
+    }
+
     return true;
 }
