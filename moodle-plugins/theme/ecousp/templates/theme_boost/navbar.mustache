@@ -18,7 +18,8 @@
 
     @template theme_boost/navbar
 
-    e-COUSP top bar: logo with the platform name, primary menu and a catalogue search.
+    e-COUSP top bar: logo with the platform name, primary menu, a catalogue search
+    and, for visitors, a sign-up button.
 
     Example context (json):
     {
@@ -62,12 +63,12 @@
             <span class="sr-only">{{#str}}sidepanel, core{{/str}}</span>
         </button>
 
-        <a href="{{{ config.homeurl }}}" class="navbar-brand d-none d-md-flex align-items-center m-0 me-4 p-0 aabtn">
+        <a href="{{{ config.homeurl }}}" class="navbar-brand d-flex align-items-center m-0 me-auto me-md-4 p-0 aabtn">
 
             {{# output.should_display_navbar_logo }}
                 <img src="{{output.get_compact_logo_url}}" class="logo me-2" alt="">
             {{/ output.should_display_navbar_logo }}
-            <span class="ecousp-brand">e&#8209;COUSP <span>RDC</span></span>
+            <span class="ecousp-brand d-none d-sm-inline">e&#8209;COUSP <span>RDC</span></span>
         </a>
         {{#primarymoremenu}}
             <div class="primary-navigation">
@@ -102,6 +103,9 @@
                     {{> core/user_menu }}
                 {{/usermenu}}
             </div>
+            {{#output.ecousp_signup_url}}
+                <a class="btn btn-primary ecousp-signup d-none d-sm-inline-flex align-self-center ms-2" href="{{output.ecousp_signup_url}}">{{#str}} signup, theme_ecousp {{/str}}</a>
+            {{/output.ecousp_signup_url}}
             {{{ output.edit_switch }}}
         </div>
     </div>

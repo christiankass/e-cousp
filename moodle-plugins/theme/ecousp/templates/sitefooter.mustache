@@ -1,0 +1,52 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_ecousp/sitefooter
+
+    Footer of every e-COUSP page: platform name, links and notice.
+
+    Example context (json):
+    {
+        "config": {"wwwroot": "#"}
+    }
+}}
+<div class="ecousp-sitefooter d-print-none">
+    <div class="ecousp-container">
+        <div class="ecousp-sitefooter-main">
+            <div class="ecousp-sitefooter-about">
+                <p class="ecousp-brand">e&#8209;COUSP <span>RDC</span></p>
+                <p>{{#str}} disclaimer, theme_ecousp {{/str}}</p>
+            </div>
+            <nav aria-label="{{#str}} footerplatform, theme_ecousp {{/str}}">
+                <h2>{{#str}} footerplatform, theme_ecousp {{/str}}</h2>
+                <ul>
+                    <li><a href="{{config.wwwroot}}/local/ecousp/catalogue.php">{{#str}} catalogue, local_ecousp {{/str}}</a></li>
+                    <li><a href="{{config.wwwroot}}/my/courses.php">{{#str}} mycourses, theme_ecousp {{/str}}</a></li>
+                    <li><a href="{{config.wwwroot}}/login/index.php">{{#str}} login, theme_ecousp {{/str}}</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="{{#str}} footerhelp, theme_ecousp {{/str}}">
+                <h2>{{#str}} footerhelp, theme_ecousp {{/str}}</h2>
+                <ul>
+                    <li><a href="{{config.wwwroot}}/user/contactsitesupport.php">{{#str}} contactsitesupport, admin {{/str}}</a></li>
+                    <li><a href="{{config.wwwroot}}/admin/tool/dataprivacy/summary.php">{{#str}} dataretentionsummary, tool_dataprivacy {{/str}}</a></li>
+                </ul>
+            </nav>
+        </div>
+        <p class="ecousp-sitefooter-legal">{{#str}} footerlegal, theme_ecousp {{/str}}</p>
+    </div>
+</div>

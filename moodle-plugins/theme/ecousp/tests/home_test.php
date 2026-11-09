@@ -47,13 +47,22 @@ final class home_test extends \advanced_testcase {
         $output = $PAGE->get_renderer('core');
         $data = (new home())->export_for_template($output);
         $this->assertSame(1, $data['stats'][0]['value']);
-        $this->assertSame(26, $data['stats'][1]['value']);
+        $this->assertSame(1, $data['stats'][1]['value']);
         $this->assertSame('Surveillance', $data['themes'][0]['name']);
-        // Latest courses, then one row per theme.
-        $this->assertCount(2, $data['rows']);
-        $this->assertSame('SIMR', $data['rows'][0]['courses'][0]['title']);
-        $this->assertSame('Surveillance', $data['rows'][1]['title']);
+        $this->assertSame('SIMR', $data['courses'][0]['title']);
+        $this->assertFalse($data['courses'][0]['hidden']);
+        $this->assertFalse($data['hasmine']);
         $this->assertNotEmpty($data['loginurl']);
+        // Self-registration is off by default: no sign-up button, no partners band, no photo.
+        $this->assertFalse($data['signupurl']);
+        $this->assertFalse($data['haspartners']);
+        $this->assertFalse($data['heroimage']);
+
+        set_config('registerauth', 'email');
+        set_config('partners', "INSP\n\nCOUSP", 'theme_ecousp');
+        $data = (new home())->export_for_template($output);
+        $this->assertStringContainsString('/login/signup.php', $data['signupurl']);
+        $this->assertSame(['INSP', 'COUSP'], array_column($data['partners'], 'name'));
 
         $html = $output->render_from_template('theme_ecousp/home', $data);
         $this->assertStringContainsString('ecousp-hero', $html);
@@ -73,9 +82,11 @@ final class home_test extends \advanced_testcase {
         $this->setUser($user);
 
         $data = (new home())->export_for_template($PAGE->get_renderer('core'));
-        $this->assertSame(get_string('continuelearning', 'theme_ecousp'), $data['rows'][0]['title']);
-        $this->assertSame('PCI', $data['rows'][0]['courses'][0]['title']);
-        $this->assertSame(0, $data['rows'][0]['courses'][0]['progress']);
+        $this->assertTrue($data['hasmine']);
+        $this->assertSame('PCI', $data['mine'][0]['title']);
+        $this->assertSame(0, $data['mine'][0]['progress']);
         $this->assertFalse($data['loginurl']);
+        $this->assertFalse($data['signupurl']);
+        $this->assertNotEmpty($data['mycoursesurl']);
     }
 }

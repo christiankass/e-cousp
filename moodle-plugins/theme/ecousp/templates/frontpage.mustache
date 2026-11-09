@@ -18,7 +18,8 @@
     @template theme_ecousp/frontpage
 
     Site home of the e-COUSP theme: copy of theme_boost/drawers (Moodle 4.5)
-    with the institutional home sections (theme_ecousp/home) added.
+    with the full-width home sections (theme_ecousp/home) added above the
+    regular page content.
 
     Boost drawer template.
 
@@ -96,6 +97,7 @@
         {{/ theme_boost/drawer}}
     {{/hasblocks}}
     <div id="page" data-region="mainpage" data-usertour="scroller" class="drawers {{#courseindexopen}}show-drawer-left{{/courseindexopen}} {{#blockdraweropen}}show-drawer-right{{/blockdraweropen}} drag-container">
+        {{#ecousphome}}{{> theme_ecousp/home }}{{/ecousphome}}
         <div id="topofscroll" class="main-inner">
             <div class="drawer-toggles d-flex">
                 {{#courseindex}}
@@ -132,7 +134,6 @@
                     </div>
                 {{/hasblocks}}
             </div>
-            {{#ecousphome}}{{> theme_ecousp/home }}{{/ecousphome}}
             {{{ output.full_header }}}
             {{#secondarymoremenu}}
                 <div class="secondary-navigation d-print-none">
