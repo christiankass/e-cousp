@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>e-COUSP design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #0A58CA; --blue-dark: #08468F; --tint: #EEF4FF;
+  --ink: #101828; --text: #344054; --muted: #475467;
+  --field: #D0D5DD; --line: #EAECF0; --soft: #F9FAFB; --white: #FFFFFF;
+  --green: #067647; --green-bg: #ECFDF3; --amber: #B54708; --amber-bg: #FFFAEB;
+  --red: #B42318; --red-bg: #FEF3F2; --yellow: #F2C200;
+  --r-sm: 8px; --r-md: 16px; --r-lg: 24px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--text); background: var(--white); line-height: 1.55; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+.kicker { color: var(--blue); font-weight: 600; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; }
+h2.sec { color: var(--ink); font-size: 1.75rem; margin: 0 0 32px; }
+.hero { font-size: clamp(2.25rem, 6vw, 4rem); font-weight: 700; color: var(--ink); letter-spacing: -.02em; line-height: 1.1; margin: 0; }
+.hero span { color: var(--blue); }
+.lead { font-size: 1.0625rem; max-width: 40rem; color: var(--muted); }
+.spec { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-top: 40px; }
+.role { font-size: .8125rem; color: var(--muted); margin-bottom: 8px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .875rem; }
+th { text-align: left; color: var(--muted); font-weight: 500; font-size: .8125rem; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--soft); }
+td { padding: 12px; border-bottom: 1px solid var(--line); }
+td.n, th.n { text-align: right; }
+pre { margin: 0; background: var(--soft); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 16px; font-size: .8125rem; overflow-x: auto; }
+.swatches { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); margin-bottom: 48px; }
+.sw { border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
+.sw i { display: block; height: 72px; }
+.sw div { padding: 10px 12px; font-size: .8125rem; }
+.sw b { display: block; color: var(--ink); font-weight: 600; }
+.ui { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn { font: inherit; font-weight: 600; font-size: .9375rem; border-radius: var(--r-sm); padding: 10px 18px; border: 1px solid transparent; cursor: pointer; }
+.btn-p { background: var(--blue); color: #fff; }
+.btn-p:hover { background: var(--blue-dark); }
+.btn-s { background: #fff; color: var(--ink); border-color: var(--field); }
+.btn-g { background: none; color: var(--blue); }
+label { display: block; font-weight: 600; font-size: .875rem; color: var(--ink); margin: 0 0 6px; }
+.in { width: 100%; font: inherit; padding: 10px 14px; border: 1px solid var(--field); border-radius: var(--r-sm); color: var(--ink); background: #fff; }
+.in.focus { border-color: var(--blue); box-shadow: 0 0 0 4px var(--tint); outline: none; }
+.in.err { border-color: var(--red); }
+.hint { font-size: .8125rem; color: var(--muted); margin: 6px 0 16px; }
+.hint.err { color: var(--red); }
+.alert { border-radius: var(--r-sm); padding: 12px 16px; font-size: .875rem; margin-bottom: 10px; border: 1px solid; }
+.a-ok { background: var(--green-bg); color: var(--green); border-color: #ABEFC6; }
+.a-warn { background: var(--amber-bg); color: var(--amber); border-color: #FEDF89; }
+.a-err { background: var(--red-bg); color: var(--red); border-color: #FECDCA; }
+.a-info { background: var(--tint); color: var(--blue-dark); border-color: #D1E0FF; }
+.card { border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: #fff; transition: box-shadow .2s ease; }
+.card:hover { box-shadow: 0 8px 24px rgba(16,24,40,.08); }
+.card .ph { height: 140px; background: linear-gradient(0deg, rgba(16,24,40,.25), rgba(16,24,40,0)), var(--blue); }
+.card .body { padding: 16px; }
+.card h3 { color: var(--ink); font-size: 1.0625rem; margin: 6px 0; }
+.badge { display: inline-block; border-radius: 9999px; font-size: .75rem; font-weight: 600; padding: 2px 10px; background: var(--tint); color: var(--blue-dark); }
+.badge.ok { background: var(--green-bg); color: var(--green); }
+.meta { font-size: .8125rem; color: var(--muted); }
+/* Mockup */
+.app { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--soft); }
+.nav { display: flex; align-items: center; gap: 24px; padding: 12px 20px; background: #fff; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.brand { font-weight: 700; color: var(--ink); }
+.brand span { color: var(--blue); }
+.nav a { color: var(--text); text-decoration: none; font-size: .9375rem; }
+.nav a.on { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--blue); padding-bottom: 4px; }
+.avatar { margin-left: auto; width: 32px; height: 32px; border-radius: 50%; background: var(--tint); color: var(--blue); display: grid; place-items: center; font-weight: 600; font-size: .8125rem; }
+.main { padding: 28px 20px; }
+.main h1 { color: var(--ink); font-size: 1.5rem; margin: 0 0 4px; }
+.stats { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin: 24px 0; }
+.stat { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: 18px; }
+.stat .v { font-size: 1.75rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.stat .d { font-size: .8125rem; color: var(--green); }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); overflow-x: auto; }
+.bar { height: 6px; border-radius: 9999px; background: var(--line); min-width: 80px; }
+.bar i { display: block; height: 100%; border-radius: inherit; background: var(--blue); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<section><div class="wrap">
+  <p class="kicker">Spécimen typographique · Inter</p>
+  <h1 class="hero">e-COUSP <span>RDC</span></h1>
+  <p class="lead">Formez-vous à la gestion des urgences de santé publique : des formations validées par le COUSP, en français et en anglais, accessibles depuis un ordinateur ou un téléphone.</p>
+  <div class="spec">
+    <div>
+      <div class="role">Texte courant · 16 px / 400</div>
+      <p style="margin:0">Ce module prépare les équipes provinciales à investiguer un cas suspect de maladie à virus Ebola : définition de cas, recherche des contacts, prélèvement sécurisé et notification dans les 24 heures au centre des opérations.</p>
+    </div>
+    <div>
+      <div class="role">Données · chiffres tabulaires</div>
+      <table>
+        <tr><th>Province</th><th class="n">Inscrits</th><th class="n">Certifiés</th></tr>
+        <tr><td>Kinshasa</td><td class="n">1 284</td><td class="n">812</td></tr>
+        <tr><td>Nord-Kivu</td><td class="n">967</td><td class="n">604</td></tr>
+        <tr><td>Équateur</td><td class="n">311</td><td class="n">189</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="role">Code · monospace système</div>
+      <pre>docker compose exec --user www-data php \
+  php admin/cli/purge_caches.php</pre>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="kicker">Couleurs</p>
+  <h2 class="sec">Un seul bleu, des gris, et des couleurs d'état</h2>
+  <div class="swatches">
+    <div class="sw"><i style="background:#0A58CA"></i><div><b>Bleu COUSP</b>#0A58CA</div></div>
+    <div class="sw"><i style="background:#08468F"></i><div><b>Bleu survol</b>#08468F</div></div>
+    <div class="sw"><i style="background:#EEF4FF"></i><div><b>Teinte</b>#EEF4FF</div></div>
+    <div class="sw"><i style="background:#101828"></i><div><b>Encre</b>#101828</div></div>
+    <div class="sw"><i style="background:#344054"></i><div><b>Texte</b>#344054</div></div>
+    <div class="sw"><i style="background:#475467"></i><div><b>Discret</b>#475467</div></div>
+    <div class="sw"><i style="background:#EAECF0"></i><div><b>Trait</b>#EAECF0</div></div>
+    <div class="sw"><i style="background:#F9FAFB"></i><div><b>Fond doux</b>#F9FAFB</div></div>
+    <div class="sw"><i style="background:#067647"></i><div><b>Succès</b>#067647</div></div>
+    <div class="sw"><i style="background:#B54708"></i><div><b>Alerte</b>#B54708</div></div>
+    <div class="sw"><i style="background:#B42318"></i><div><b>Erreur</b>#B42318</div></div>
+    <div class="sw"><i style="background:#F2C200"></i><div><b>Jaune RDC</b>#F2C200</div></div>
+  </div>
+  <div class="ui">
+    <div>
+      <div class="role">Boutons</div>
+      <div class="row"><button class="btn btn-p">S'inscrire</button><button class="btn btn-s">Voir le programme</button><button class="btn btn-g">Annuler</button></div>
+      <div class="role" style="margin-top:32px">Alertes</div>
+      <div class="alert a-ok">Votre certificat est prêt à télécharger.</div>
+      <div class="alert a-warn">La session en direct commence dans 15 minutes.</div>
+      <div class="alert a-err">Ce lien d'activation a expiré.</div>
+      <div class="alert a-info">Le lien d'activation arrive en quelques minutes.</div>
+    </div>
+    <div>
+      <div class="role">Champs</div>
+      <label>Adresse e-mail</label><input class="in" value="amani.kabeya@insp.cd">
+      <p class="hint">Servira d'identifiant.</p>
+      <label>Mot de passe</label><input class="in focus" type="password" value="Secret#2026">
+      <p class="hint">10 caractères minimum, avec une majuscule, une minuscule, un chiffre et un symbole (* - #).</p>
+      <label>Code du certificat</label><input class="in err" value="ECOUSP-2026-XX">
+      <p class="hint err">Aucun certificat ne correspond à ce code.</p>
+    </div>
+    <div>
+      <div class="role">Carte de formation</div>
+      <div class="card"><div class="ph"></div><div class="body">
+        <span class="badge">Surveillance</span>
+        <h3>Investigation d'un cas suspect d'Ebola</h3>
+        <div class="meta">6 heures · Français · Certificat</div>
+      </div></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="kicker">Écran type</p>
+  <h2 class="sec">Suivi des apprenants</h2>
+  <div class="app">
+    <div class="nav">
+      <span class="brand">e-COUSP <span>RDC</span></span>
+      <a href="#">Catalogue</a><a href="#">Mon espace</a><a href="#" class="on">Suivi des apprenants</a>
+      <span class="avatar">CK</span>
+    </div>
+    <div class="main">
+      <h1>Suivi des apprenants</h1>
+      <div class="meta">Toutes les provinces · novembre 2026</div>
+      <div class="stats">
+        <div class="stat"><div class="meta">Apprenants inscrits</div><div class="v">5 214</div><div class="d">+312 ce mois</div></div>
+        <div class="stat"><div class="meta">Formations suivies</div><div class="v">9 870</div><div class="d">+8 %</div></div>
+        <div class="stat"><div class="meta">Certificats délivrés</div><div class="v">3 106</div><div class="d">+141 ce mois</div></div>
+        <div class="stat"><div class="meta">Hors RDC</div><div class="v">428</div><div class="meta">17 pays</div></div>
+      </div>
+      <div class="panel">
+        <table>
+          <tr><th>Province</th><th class="n">Apprenants</th><th>Progression moyenne</th><th class="n">Certifiés</th><th>Statut</th></tr>
+          <tr><td>Kinshasa</td><td class="n">1 284</td><td><div class="bar"><i style="width:72%"></i></div></td><td class="n">812</td><td><span class="badge ok">À jour</span></td></tr>
+          <tr><td>Nord-Kivu</td><td class="n">967</td><td><div class="bar"><i style="width:65%"></i></div></td><td class="n">604</td><td><span class="badge ok">À jour</span></td></tr>
+          <tr><td>Ituri</td><td class="n">402</td><td><div class="bar"><i style="width:48%"></i></div></td><td class="n">171</td><td><span class="badge">Relance</span></td></tr>
+          <tr><td>Équateur</td><td class="n">311</td><td><div class="bar"><i style="width:58%"></i></div></td><td class="n">189</td><td><span class="badge ok">À jour</span></td></tr>
+          <tr><td>Kasaï</td><td class="n">276</td><td><div class="bar"><i style="width:39%"></i></div></td><td class="n">97</td><td><span class="badge">Relance</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+</body>
+</html>
