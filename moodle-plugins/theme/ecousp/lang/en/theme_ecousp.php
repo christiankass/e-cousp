@@ -58,7 +58,6 @@ $string['signup_intro'] = 'Free. All you need is a valid e-mail address: we send
 $string['signup_note'] = 'The activation link arrives within a few minutes. Remember to check your spam folder.';
 $string['signup_pitch'] = 'Train in public health emergency management';
 $string['signup_section_account'] = 'Your sign-in details';
-$string['signup_section_identity'] = 'About you';
 $string['signup_title'] = 'Create your account';
 $string['stat_courses'] = 'courses';
 $string['stat_languages'] = 'languages';
