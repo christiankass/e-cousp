@@ -124,4 +124,22 @@ final class catalogue_test extends \advanced_testcase {
         $this->assertSame('COUSP', $meta->targetaudience);
         $this->assertSame(workflow::STATE_DRAFT, $meta->state);
     }
+
+    /**
+     * Course image URL: false without an image, versioned pluginfile URL with one.
+     */
+    public function test_course_image_url(): void {
+        $this->resetAfterTest();
+        $course = $this->getDataGenerator()->create_course();
+        $context = \context_course::instance($course->id);
+        $this->assertFalse(catalogue::course_image_url($context));
+
+        get_file_storage()->create_file_from_pathname([
+            'contextid' => $context->id, 'component' => 'course', 'filearea' => 'overviewfiles',
+            'itemid' => 0, 'filepath' => '/', 'filename' => 'cover.jpg', 'timemodified' => 1234567890,
+        ], __DIR__ . '/../cli/demo-images/DEMO-SGI.jpg');
+        $url = catalogue::course_image_url($context);
+        $this->assertStringContainsString("/pluginfile.php/{$context->id}/course/overviewfiles/cover.jpg", $url);
+        $this->assertStringEndsWith('?rev=1234567890', $url);
+    }
 }
