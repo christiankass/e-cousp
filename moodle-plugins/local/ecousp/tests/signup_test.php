@@ -58,7 +58,7 @@ final class signup_test extends \advanced_testcase {
     }
 
     /**
-     * The sign-up form asks the e-mail address once and no username nor city.
+     * The sign-up form asks only the e-mail address and the password.
      */
     public function test_short_form(): void {
         global $CFG;
@@ -69,7 +69,34 @@ final class signup_test extends \advanced_testcase {
         $mform = (new \ReflectionProperty($form, '_form'))->getValue($form);
         $this->assertSame('hidden', $mform->getElement('username')->getType());
         $this->assertSame('hidden', $mform->getElement('email2')->getType());
-        $this->assertFalse($mform->elementExists('city'));
+        $this->assertSame('hidden', $mform->getElement('firstname')->getType());
+        foreach (['city', 'country', 'profile_field_ecouspprovince'] as $name) {
+            $this->assertFalse($mform->elementExists($name), $name);
+        }
         $this->assertTrue($mform->elementExists('email'));
+    }
+
+    /**
+     * The password rules are summed up in one short sentence.
+     */
+    public function test_password_hint(): void {
+        $this->resetAfterTest();
+        set_config('minpasswordlength', 10);
+        set_config('minpasswordupper', 1);
+        set_config('minpasswordlower', 1);
+        set_config('minpassworddigits', 1);
+        set_config('minpasswordnonalphanum', 1);
+        $this->assertSame(
+            '10 characters minimum, with a capital letter, a lowercase letter, a digit and a symbol (* - #).',
+            signup::password_hint()
+        );
+        set_config('minpasswordupper', 0);
+        set_config('minpasswordlower', 0);
+        set_config('minpasswordnonalphanum', 0);
+        $this->assertSame('10 characters minimum, with a digit.', signup::password_hint());
+        set_config('minpassworddigits', 0);
+        $this->assertSame('10 characters minimum.', signup::password_hint());
+        set_config('minpassworddigits', 2);
+        $this->assertSame(print_password_policy(), signup::password_hint());
     }
 }

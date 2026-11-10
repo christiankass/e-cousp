@@ -62,7 +62,7 @@ class signup {
             $_POST['username'] = self::username_from_email($email); // phpcs:ignore
         }
         // phpcs:enable
-        foreach (['username', 'email2', 'city'] as $name) {
+        foreach (['username', 'email2', 'city', 'firstname', 'lastname', 'country'] as $name) {
             if ($mform->elementExists($name)) {
                 $mform->removeElement($name);
             }
@@ -71,6 +71,47 @@ class signup {
         $mform->setType('username', PARAM_RAW);
         $mform->addElement('hidden', 'email2');
         $mform->setType('email2', PARAM_RAW);
+        // Names stay empty: Moodle asks them at first login, before anything else.
+        foreach (['firstname', 'lastname'] as $name) {
+            $mform->addElement('hidden', $name, '');
+            $mform->setType($name, PARAM_NOTAGS);
+        }
+        if ($mform->elementExists('passwordpolicyinfo')) {
+            $mform->getElement('passwordpolicyinfo')->setText(self::password_hint());
+        }
+    }
+
+    /**
+     * The password rules in one short sentence, e.g. "10 characters minimum, with a capital letter and a digit."
+     *
+     * Falls back to Moodle's own text when a rule asks for more than one character of a kind.
+     *
+     * @return string
+     */
+    public static function password_hint(): string {
+        global $CFG;
+        $rules = [
+            'upper' => (int) ($CFG->minpasswordupper ?? 0),
+            'lower' => (int) ($CFG->minpasswordlower ?? 0),
+            'digit' => (int) ($CFG->minpassworddigits ?? 0),
+            'symbol' => (int) ($CFG->minpasswordnonalphanum ?? 0),
+        ];
+        if (max($rules) > 1) {
+            return print_password_policy();
+        }
+        $parts = [];
+        foreach ($rules as $name => $count) {
+            if ($count === 1) {
+                $parts[] = get_string('passwordhint_' . $name, 'local_ecousp');
+            }
+        }
+        $length = (int) ($CFG->minpasswordlength ?? 0);
+        if (!$parts) {
+            return get_string('passwordhint_length', 'local_ecousp', $length);
+        }
+        $last = array_pop($parts);
+        $list = $parts ? implode(', ', $parts) . ' ' . get_string('passwordhint_and', 'local_ecousp') . ' ' . $last : $last;
+        return get_string('passwordhint', 'local_ecousp', (object) ['length' => $length, 'rules' => $list]);
     }
 
     /**
