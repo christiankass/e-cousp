@@ -40,6 +40,7 @@ $url = new moodle_url('/local/ecousp/catalogue.php', array_filter($filters));
 $PAGE->set_url($url);
 $PAGE->set_context(context_system::instance());
 $PAGE->set_pagelayout('standard');
+$PAGE->set_primary_active_tab('local_ecousp_catalogue');
 $PAGE->add_body_class('mediumwidth');
 $PAGE->add_body_class('ecousp-wide');
 $PAGE->set_title(get_string('catalogue', 'local_ecousp'));

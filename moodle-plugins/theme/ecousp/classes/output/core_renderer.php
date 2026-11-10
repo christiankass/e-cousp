@@ -48,6 +48,15 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
+     * Whether a real user (not a guest) is logged in, for the templates.
+     *
+     * @return bool
+     */
+    public function ecousp_is_loggedin(): bool {
+        return isloggedin() && !isguestuser();
+    }
+
+    /**
      * Sign-up page for visitors, when self-registration is enabled.
      *
      * @return string|false

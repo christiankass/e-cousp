@@ -75,7 +75,7 @@ class home implements renderable, templatable {
             'catalogueurl' => $catalogueurl,
             'loginurl' => $loggedin ? false : (new moodle_url('/login/index.php'))->out(false),
             'signupurl' => $signupurl,
-            'mycoursesurl' => $loggedin ? (new moodle_url('/my/courses.php'))->out(false) : false,
+            'mycoursesurl' => $loggedin ? (new moodle_url('/local/ecousp/espace.php'))->out(false) : false,
             'heroimage' => $heroimage ?: false,
             'stats' => [
                 ['value' => count($listed), 'label' => get_string('stat_courses', 'theme_ecousp')],

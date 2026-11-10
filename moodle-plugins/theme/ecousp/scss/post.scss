@@ -1131,6 +1131,228 @@ button:focus-visible {
     .login-logo img {
         max-height: 120px;
     }
+
+    // Account creation is the main way in for new learners: make it stand out.
+    .login-signup .btn-secondary {
+        @include button-variant($primary, $primary);
+    }
+}
+
+// "Mon espace": learner and trainer views.
+.ecousp-myspace #page-header {
+    display: none;
+}
+
+.ecousp-myspace-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1rem 0 1.75rem;
+    border-bottom: 1px solid $ecousp-line;
+}
+
+.ecousp-myspace-hello {
+    font-size: 2rem;
+    font-weight: 700;
+    color: $ecousp-ink;
+    letter-spacing: -.02em;
+    margin: 0 0 .35rem;
+}
+
+.ecousp-myspace-stats {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+        display: flex;
+        flex-direction: column;
+    }
+
+    strong {
+        font-size: 1.75rem;
+        line-height: 1.1;
+        color: $ecousp-blue;
+    }
+
+    span {
+        font-size: .8125rem;
+        color: $ecousp-muted;
+    }
+}
+
+.ecousp-myspace-tabs {
+    display: flex;
+    gap: 1.75rem;
+    border-bottom: 1px solid $ecousp-line;
+    margin-bottom: .5rem;
+
+    a {
+        padding: 1rem 0 .85rem;
+        font-weight: 600;
+        color: $ecousp-muted;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+
+        &:hover {
+            color: $ecousp-ink;
+            text-decoration: none;
+        }
+
+        &.active {
+            color: $ecousp-blue;
+            border-bottom-color: $ecousp-blue;
+        }
+    }
+}
+
+.ecousp-myspace-section {
+    padding: 2rem 0 .5rem;
+
+    h2 {
+        font-size: 1.375rem;
+        font-weight: 700;
+        margin-bottom: 1.25rem;
+    }
+}
+
+.ecousp-myspace-sectionhead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+
+    h2 {
+        margin-bottom: 0;
+    }
+}
+
+.ecousp-myspace-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.ecousp-empty {
+    border: 1px dashed $ecousp-field;
+    border-radius: 1rem;
+    padding: 2rem;
+    background: $ecousp-soft;
+    color: $ecousp-text;
+
+    p {
+        max-width: 40rem;
+    }
+}
+
+.ecousp-card-foot .ecousp-badge-completed {
+    color: $ecousp-green;
+    font-weight: 700;
+}
+
+.ecousp-teach-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid $ecousp-line;
+    border-radius: 1rem;
+}
+
+.ecousp-teach-item {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem;
+
+    + .ecousp-teach-item {
+        border-top: 1px solid $ecousp-line;
+    }
+}
+
+.ecousp-teach-thumb {
+    flex: 0 0 7.5rem;
+    height: 4.75rem;
+    border-radius: .625rem;
+    overflow: hidden;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.ecousp-teach-body {
+    flex: 1 1 auto;
+    min-width: 0;
+
+    h3 {
+        font-size: 1.0625rem;
+        font-weight: 700;
+        margin: 0 0 .35rem;
+
+        a {
+            color: $ecousp-ink;
+        }
+    }
+}
+
+.ecousp-teach-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem .75rem;
+    margin: 0 0 .4rem;
+    font-size: .875rem;
+    color: $ecousp-muted;
+}
+
+.ecousp-teach-cta .btn {
+    white-space: nowrap;
+}
+
+.ecousp-teach-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    margin: 0;
+    font-size: .875rem;
+}
+
+.ecousp-state {
+    font-size: .75rem;
+    font-weight: 600;
+    padding: .2rem .6rem;
+    border-radius: 999px;
+    background: $ecousp-soft;
+    border: 1px solid $ecousp-line;
+    color: $ecousp-text;
+}
+
+.ecousp-state-published {
+    background: #ECFDF3;
+    border-color: #ABEFC6;
+    color: $ecousp-green;
+}
+
+.ecousp-state-submitted,
+.ecousp-state-reviewed,
+.ecousp-state-validated,
+.ecousp-state-approved {
+    background: #FFFAEB;
+    border-color: #FEDF89;
+    color: #B54708;
+}
+
+.ecousp-state-archived,
+.ecousp-state-hidden {
+    color: $ecousp-muted;
 }
 
 @include media-breakpoint-down(md) {
@@ -1178,5 +1400,29 @@ button:focus-visible {
 
     .ecousp-grid {
         grid-template-columns: 1fr;
+    }
+
+    .ecousp-myspace-hello {
+        font-size: 1.5rem;
+    }
+
+    .ecousp-myspace-stats {
+        gap: 1.5rem;
+    }
+
+    .ecousp-teach-item {
+        flex-wrap: wrap;
+    }
+
+    .ecousp-teach-thumb {
+        display: none;
+    }
+
+    .ecousp-teach-cta {
+        flex: 1 1 100%;
+
+        .btn {
+            width: 100%;
+        }
     }
 }
