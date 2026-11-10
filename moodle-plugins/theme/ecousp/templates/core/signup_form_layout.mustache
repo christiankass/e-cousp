@@ -1,0 +1,80 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template core/signup_form_layout
+
+    e-COUSP account creation page: presentation panel next to the form, fields grouped by section.
+
+    Example context (json):
+    {
+        "logourl": "https://moodle.org/logo.png",
+        "sitename": "e-COUSP RDC",
+        "formhtml": "<form class='mform'></form>"
+    }
+}}
+<div class="ecousp-signup-page">
+    <aside class="ecousp-signup-aside">
+        {{#logourl}}<img class="ecousp-signup-logo" src="{{logourl}}" alt="{{sitename}}">{{/logourl}}
+        <p class="ecousp-signup-kicker">e&#8209;COUSP <span>RDC</span></p>
+        <h2 class="ecousp-signup-pitch">{{#str}} signup_pitch, theme_ecousp {{/str}}</h2>
+        <ul class="ecousp-signup-benefits">
+            <li>{{#str}} signup_benefit1, theme_ecousp {{/str}}</li>
+            <li>{{#str}} signup_benefit2, theme_ecousp {{/str}}</li>
+            <li>{{#str}} signup_benefit3, theme_ecousp {{/str}}</li>
+        </ul>
+        <p class="ecousp-signup-login">
+            {{#str}} signup_haveaccount, theme_ecousp {{/str}}
+            <a href="{{config.wwwroot}}/login/index.php">{{#str}} login, theme_ecousp {{/str}}</a>
+        </p>
+    </aside>
+    <div class="ecousp-signup-main signupform">
+        <h1 class="login-heading">{{#str}} signup_title, theme_ecousp {{/str}}</h1>
+        <p class="ecousp-signup-intro">{{#str}} signup_intro, theme_ecousp {{/str}}</p>
+        {{{formhtml}}}
+        <p class="ecousp-signup-note">{{#str}} signup_note, theme_ecousp {{/str}}</p>
+    </div>
+</div>
+{{#js}}
+(function() {
+    var form = document.querySelector('.ecousp-signup-main form.mform');
+    if (!form) {
+        return;
+    }
+    var heading = function(text, before) {
+        if (!before) {
+            return;
+        }
+        var h = document.createElement('h2');
+        h.className = 'ecousp-signup-section';
+        h.textContent = text;
+        before.parentNode.insertBefore(h, before);
+    };
+    // Password rules read best right under the password field.
+    var rules = document.getElementById('fitem_id_passwordpolicyinfo');
+    var password = document.getElementById('fitem_id_password');
+    if (rules && password) {
+        password.parentNode.insertBefore(rules, password.nextSibling);
+    }
+    heading({{#quote}}{{#str}} signup_section_account, theme_ecousp {{/str}}{{/quote}}, document.getElementById('fitem_id_username'));
+    heading({{#quote}}{{#str}} signup_section_identity, theme_ecousp {{/str}}{{/quote}}, document.getElementById('fitem_id_firstname'));
+    var category = form.querySelector('fieldset.collapsible');
+    if (category) {
+        category.classList.add('ecousp-signup-extra');
+        heading({{#quote}}{{#str}} signup_section_work, theme_ecousp {{/str}}{{/quote}}, category);
+    }
+})();
+{{/js}}

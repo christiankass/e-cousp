@@ -39,7 +39,10 @@ final class cohorts_test extends \advanced_testcase {
         }
         $province = $DB->get_record('user_info_field', ['shortname' => profile::FIELD_PROVINCE]);
         $this->assertSame('menu', $province->datatype);
-        $this->assertCount(26, explode("\n", $province->param1));
+        // A "none" choice first, so that the menu does not put everyone in Kinshasa by default.
+        $options = explode("\n", $province->param1);
+        $this->assertCount(27, $options);
+        $this->assertSame(profile::PROVINCE_NONE, $options[0]);
 
         $cohortids = cohorts::get_cohortids();
         $this->assertCount(26, $cohortids);
@@ -61,6 +64,7 @@ final class cohorts_test extends \advanced_testcase {
         $this->assertSame('KCE', profile::province_code('KASAI-CENTRAL'));
         $this->assertNull(profile::province_code(''));
         $this->assertNull(profile::province_code('Katanga'));
+        $this->assertNull(profile::province_code(profile::PROVINCE_NONE));
     }
 
     /**

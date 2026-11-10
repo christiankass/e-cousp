@@ -1355,9 +1355,269 @@ button:focus-visible {
     color: $ecousp-muted;
 }
 
+// Account creation: presentation panel next to the form, fields grouped by section.
+#page-login-signup {
+    .login-container {
+        width: auto !important; // stylelint-disable-line declaration-no-important
+        max-width: 64rem;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .login-logo {
+        display: none;
+    }
+}
+
+.ecousp-signup-page {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.ecousp-signup-aside {
+    background: $ecousp-tint;
+    padding: 3rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid $ecousp-line;
+}
+
+.ecousp-signup-logo {
+    width: 5.5rem;
+    height: auto;
+    margin-bottom: 1.5rem;
+    border-radius: .75rem;
+    background: #fff;
+    padding: .35rem;
+}
+
+.ecousp-signup-kicker {
+    font-weight: 700;
+    color: $ecousp-ink;
+    margin-bottom: .5rem;
+
+    span {
+        color: $ecousp-blue;
+    }
+}
+
+.ecousp-signup-pitch {
+    font-size: 1.625rem;
+    line-height: 1.25;
+    letter-spacing: -.01em;
+    margin-bottom: 1.75rem;
+}
+
+.ecousp-signup-benefits {
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 0;
+
+    li {
+        position: relative;
+        padding-left: 2rem;
+        margin-bottom: 1rem;
+        color: $ecousp-text;
+    }
+
+    li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: .1rem;
+        width: 1.25rem;
+        height: 1.25rem;
+        border-radius: 50%;
+        background: $ecousp-blue url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 10.5l3 3 6-7'/%3E%3C/svg%3E") center / 100% no-repeat;
+    }
+}
+
+.ecousp-signup-login {
+    margin: auto 0 0;
+    color: $ecousp-muted;
+
+    a {
+        font-weight: 600;
+    }
+}
+
+.ecousp-signup-main {
+    padding: 3rem 2.75rem 2.25rem;
+
+    .login-heading {
+        font-size: 1.875rem;
+        margin-bottom: .35rem;
+    }
+}
+
+.ecousp-signup-intro {
+    color: $ecousp-muted;
+    margin-bottom: .5rem;
+}
+
+.ecousp-signup-note {
+    font-size: .8125rem;
+    color: $ecousp-muted;
+    margin: 0;
+}
+
+.ecousp-signup-main form.mform,
+.ecousp-signup-extra .fcontainer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 1rem;
+
+    > * {
+        grid-column: 1 / -1;
+    }
+}
+
+.ecousp-signup-main {
+    // Fields that sit side by side.
+    #fitem_id_email,
+    #fitem_id_email2,
+    #fitem_id_firstname,
+    #fitem_id_lastname,
+    #fitem_id_city,
+    #fitem_id_country,
+    #fitem_id_profile_field_ecousporganisation,
+    #fitem_id_profile_field_ecouspservice {
+        grid-column: auto;
+    }
+
+    .fitem {
+        margin-bottom: 1rem !important; // stylelint-disable-line declaration-no-important
+    }
+
+    .col-form-label {
+        padding-top: 0;
+        padding-bottom: .3rem;
+        font-weight: 600;
+        font-size: .875rem;
+        color: $ecousp-text;
+    }
+
+    .form-control,
+    .form-select,
+    .custom-select {
+        width: 100%;
+        max-width: none;
+        height: 2.75rem;
+    }
+
+    // Required fields: a discreet asterisk instead of the red icon.
+    .form-label-addon .text-danger {
+        .icon {
+            display: none;
+        }
+
+        &::after {
+            content: "*";
+            color: $danger;
+            font-weight: 700;
+            margin-left: .15rem;
+        }
+    }
+
+    .fdescription.required,
+    .btn-cancel {
+        display: none;
+    }
+
+    #fitem_id_passwordpolicyinfo {
+        margin-top: -.5rem;
+
+        .col-form-label {
+            display: none !important; // stylelint-disable-line declaration-no-important
+        }
+
+        .form-control-static {
+            font-size: .8125rem;
+            color: $ecousp-muted;
+            padding: 0;
+        }
+    }
+
+    .ecousp-signup-extra {
+        margin: 0;
+
+        // Section title comes from our heading: hide the collapsible "COUSP" header.
+        > .d-flex:first-of-type {
+            display: none !important; // stylelint-disable-line declaration-no-important
+        }
+
+        .fcontainer {
+            padding: 0;
+        }
+    }
+
+    #fgroup_id_buttonar {
+        margin-top: .75rem;
+
+        .fitem {
+            width: 100%;
+            margin-bottom: .75rem !important; // stylelint-disable-line declaration-no-important
+        }
+
+        span[data-fieldtype="submit"],
+        #id_submitbutton {
+            width: 100%;
+        }
+
+        #id_submitbutton {
+            padding: .8rem 1rem;
+            font-size: 1rem;
+        }
+    }
+}
+
+.ecousp-signup-section {
+    font-size: .8125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: $ecousp-blue;
+    margin: 1.75rem 0 .9rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid $ecousp-line;
+    grid-column: 1 / -1;
+}
+
 @include media-breakpoint-down(md) {
     .ecousp-hero {
         padding: 2.5rem 0 2rem;
+    }
+
+    .ecousp-signup-page {
+        grid-template-columns: 1fr;
+    }
+
+    .ecousp-signup-aside {
+        padding: 1.75rem 1.5rem;
+        border-right: 0;
+        border-bottom: 1px solid $ecousp-line;
+    }
+
+    .ecousp-signup-benefits {
+        display: none;
+    }
+
+    .ecousp-signup-login {
+        margin-top: 1rem;
+    }
+
+    .ecousp-signup-pitch {
+        font-size: 1.25rem;
+        margin-bottom: 0;
+    }
+
+    .ecousp-signup-logo {
+        width: 3.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .ecousp-signup-main {
+        padding: 1.75rem 1.5rem;
     }
 
     .ecousp-hero-inner {
@@ -1412,6 +1672,11 @@ button:focus-visible {
 
     .ecousp-teach-item {
         flex-wrap: wrap;
+    }
+
+    .ecousp-signup-main form.mform,
+    .ecousp-signup-extra .fcontainer {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .ecousp-teach-thumb {

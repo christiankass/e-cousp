@@ -30,6 +30,9 @@ class profile {
     /** @var string Short name of the province field. */
     public const FIELD_PROVINCE = 'ecouspprovince';
 
+    /** @var string First choice of the province menu: outside the DRC or not given. */
+    public const PROVINCE_NONE = '—';
+
     /** @var string Short name of the organisation field. */
     public const FIELD_ORGANISATION = 'ecousporganisation';
 
@@ -56,7 +59,7 @@ class profile {
                 'datatype' => 'menu',
                 // Optional: the platform also serves learners outside the DRC.
                 'required' => 0,
-                'param1' => implode("\n", setup::PROVINCES),
+                'param1' => self::province_options(),
             ],
             self::FIELD_ORGANISATION => [
                 'datatype' => 'text',
@@ -92,6 +95,26 @@ class profile {
             ], $settings);
             profile_save_field($field, []);
         }
+    }
+
+    /**
+     * Options of the province menu: a "none" choice first, then the 26 provinces.
+     *
+     * Moodle selects the first option of an optional menu by default: without the
+     * "none" choice, every account created without touching the menu was put in Kinshasa.
+     *
+     * @return string
+     */
+    public static function province_options(): string {
+        return implode("\n", array_merge([self::PROVINCE_NONE], array_values(setup::PROVINCES)));
+    }
+
+    /**
+     * Add the "none" choice at the top of the province menu of existing sites.
+     */
+    public static function add_province_none_option(): void {
+        global $DB;
+        $DB->set_field('user_info_field', 'param1', self::province_options(), ['shortname' => self::FIELD_PROVINCE]);
     }
 
     /**
