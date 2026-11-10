@@ -138,6 +138,7 @@ $string['languages_fren'] = 'French and English';
 $string['lastupdated'] = 'Updated {$a}';
 $string['learner'] = 'Learner';
 $string['learnercount'] = '{$a} learners';
+$string['learnercount_one'] = '1 learner';
 $string['location'] = 'Country or province';
 $string['modality'] = 'Format';
 $string['modality_blended'] = 'Blended';
