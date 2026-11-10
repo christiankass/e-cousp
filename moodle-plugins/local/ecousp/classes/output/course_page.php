@@ -98,7 +98,9 @@ class course_page implements renderable, templatable {
             'targetaudience' => $audience !== '' ? format_text($audience, FORMAT_PLAIN) : false,
             'action' => $action,
             'privatemessage' => !$action,
-            'learners' => $learners ? get_string('learnercount', 'local_ecousp', $learners) : false,
+            'learners' => $learners
+                ? get_string($learners == 1 ? 'learnercount_one' : 'learnercount', 'local_ecousp', $learners)
+                : false,
             'updated' => get_string(
                 'lastupdated',
                 'local_ecousp',

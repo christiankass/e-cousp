@@ -54,10 +54,14 @@ Ce document fixe les règles visuelles de la plateforme. Toute nouvelle page (ce
 - Un seul bouton principal (bleu plein) par écran ; les autres sont secondaires (contour) ou en lien.
 - Tester chaque écran à 360 px de large.
 - Pas de dégradé violet, pas de grille de 3 icônes dans des ronds colorés, pas de photo de banque d'images générique.
+- Pas de fausse interface dessinée en blocs (lecteur vidéo, tableau de bord) : une vraie photo ou rien.
+- Pas d'étiquette posée sur les photos ; l'information va sous l'image.
+- Un seul libellé par intention : « Explorer les formations » pour le catalogue, « Créer un compte gratuit » pour l'inscription.
 
 ## Decisions Log
 | Date | Décision | Rationale |
 |------|----------|-----------|
 | 2026-11-09 | Style « institutionnel clair » (maquette A) | Le premier design façon Udemy ne convenait pas ; l'utilisateur a choisi la maquette A. |
 | 2026-11-09 | Inter auto-hébergée | Lisible, chiffres tabulaires, et pas de dépendance à Google Fonts depuis la RDC. |
+| 2026-11-10 | Passe design-taste-frontend | Vraie photo dans l'accueil, sous-titre de 20 mots, étapes sans cartes numérotées, « Nouveau » sorti des photos, plus de violet. |
 | 2026-11-10 | Création de ce document | Skill /design — formaliser le système existant avant certificats et paiements. |

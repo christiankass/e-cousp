@@ -37,10 +37,9 @@
     <div class="ecousp-card-image ecousp-cover-{{cover}}" aria-hidden="true">
         {{#image}}<img src="{{image}}" alt="" loading="lazy">{{/image}}
         {{^image}}<span class="ecousp-cover-icon"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span>{{/image}}
-        {{#isnew}}<span class="ecousp-card-flag">{{#str}}new, local_ecousp{{/str}}</span>{{/isnew}}
     </div>
     <div class="ecousp-card-body">
-        {{#theme}}<p class="ecousp-card-theme">{{theme}}</p>{{/theme}}
+        {{#theme}}<p class="ecousp-card-theme">{{theme}}{{#isnew}}<span class="ecousp-card-flag">{{#str}}new, local_ecousp{{/str}}</span>{{/isnew}}</p>{{/theme}}
         <h3 class="ecousp-card-title"><a href="{{url}}">{{title}}</a></h3>
         {{#meta}}<p class="ecousp-card-meta">{{meta}}</p>{{/meta}}
         {{#hasprogress}}

@@ -68,7 +68,7 @@ final class course_page_test extends \advanced_testcase {
         $this->getDataGenerator()->enrol_user($user->id, $course->id, 'student');
         $data = (new course_page(catalogue::get_listed($course->id), $user->id))->export_for_template($output);
         $this->assertStringContainsString('course/view.php', $data['action']['url']);
-        $this->assertSame(get_string('learnercount', 'local_ecousp', 1), $data['learners']);
+        $this->assertSame(get_string('learnercount_one', 'local_ecousp', 1), $data['learners']);
 
         $html = $output->render_from_template('local_ecousp/course_page', $data);
         $this->assertStringContainsString('ecousp-course-hero', $html);

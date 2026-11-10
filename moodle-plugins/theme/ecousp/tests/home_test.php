@@ -53,10 +53,11 @@ final class home_test extends \advanced_testcase {
         $this->assertFalse($data['courses'][0]['hidden']);
         $this->assertFalse($data['hasmine']);
         $this->assertNotEmpty($data['loginurl']);
-        // Self-registration is off by default: no sign-up button, no partners band, no photo.
+        // Self-registration is off by default: no sign-up button, no partners band, the bundled photo.
         $this->assertFalse($data['signupurl']);
         $this->assertFalse($data['haspartners']);
-        $this->assertFalse($data['heroimage']);
+        $this->assertStringContainsString('hero', $data['heroimage']);
+        $this->assertNotEmpty($data['heroalt']);
 
         set_config('registerauth', 'email');
         set_config('partners', "INSP\n\nCOUSP", 'theme_ecousp');

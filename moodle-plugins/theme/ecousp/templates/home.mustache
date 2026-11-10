@@ -25,7 +25,8 @@
         "loginurl": "#",
         "signupurl": "#",
         "mycoursesurl": false,
-        "heroimage": false,
+        "heroimage": "#",
+        "heroalt": "",
         "stats": [{"value": 12, "label": "formations"}],
         "haspartners": true,
         "partners": [{"name": "INSP"}],
@@ -55,24 +56,7 @@
                 </ul>
             </div>
             <div class="ecousp-hero-media">
-                {{#heroimage}}<img class="ecousp-hero-photo" src="{{heroimage}}" alt="">{{/heroimage}}
-                {{^heroimage}}
-                <div class="ecousp-hero-visual" aria-hidden="true">
-                    <div class="ecousp-hv-window">
-                        <div class="ecousp-hv-bar"><i></i><i></i><i></i></div>
-                        <div class="ecousp-hv-video"><span class="ecousp-hv-play"></span></div>
-                        <div class="ecousp-hv-lines"><i></i><i></i><i></i></div>
-                    </div>
-                </div>
-                {{/heroimage}}
-                <div class="ecousp-hv-chip ecousp-hv-cert" aria-hidden="true">
-                    <span class="ecousp-hv-icon"></span>
-                    <span><strong>{{#str}} visual_certificate, theme_ecousp {{/str}}</strong><small>{{#str}} visual_qr, theme_ecousp {{/str}}</small></span>
-                </div>
-                <div class="ecousp-hv-chip ecousp-hv-progress" aria-hidden="true">
-                    <strong>{{#str}} visual_progress, theme_ecousp {{/str}}</strong>
-                    <span class="ecousp-progress"><span style="width: 62%"></span></span>
-                </div>
+                <img class="ecousp-hero-photo" src="{{heroimage}}" alt="{{heroalt}}" fetchpriority="high" width="960" height="600">
             </div>
         </div>
     </section>
@@ -115,7 +99,7 @@
             <div class="ecousp-grid" data-region="ecousp-courses">
                 {{#courses}}<div class="ecousp-grid-item" data-ecousp-theme="{{theme}}" {{#hidden}}hidden{{/hidden}}>{{> local_ecousp/course_card }}</div>{{/courses}}
             </div>
-            <p class="ecousp-more"><a class="btn btn-outline-secondary" href="{{catalogueurl}}" data-region="ecousp-more">{{#str}} seeall, theme_ecousp {{/str}}</a></p>
+            <p class="ecousp-more"><a class="btn btn-outline-secondary" href="{{catalogueurl}}" data-region="ecousp-more">{{#str}} browsecatalogue, theme_ecousp {{/str}}</a></p>
         </div>
     </section>
     {{/hascourses}}
@@ -136,9 +120,9 @@
         <div class="ecousp-container">
             <h2 id="ecousp-steps-title">{{#str}} steps, theme_ecousp {{/str}}</h2>
             <ol class="ecousp-steps">
-                <li><span class="ecousp-step-number" aria-hidden="true">1</span><h3>{{#str}} step1, theme_ecousp {{/str}}</h3><p>{{#str}} step1_desc, theme_ecousp {{/str}}</p></li>
-                <li><span class="ecousp-step-number" aria-hidden="true">2</span><h3>{{#str}} step2, theme_ecousp {{/str}}</h3><p>{{#str}} step2_desc, theme_ecousp {{/str}}</p></li>
-                <li><span class="ecousp-step-number" aria-hidden="true">3</span><h3>{{#str}} step3, theme_ecousp {{/str}}</h3><p>{{#str}} step3_desc, theme_ecousp {{/str}}</p></li>
+                <li><h3>{{#str}} step1, theme_ecousp {{/str}}</h3><p>{{#str}} step1_desc, theme_ecousp {{/str}}</p></li>
+                <li><h3>{{#str}} step2, theme_ecousp {{/str}}</h3><p>{{#str}} step2_desc, theme_ecousp {{/str}}</p></li>
+                <li><h3>{{#str}} step3, theme_ecousp {{/str}}</h3><p>{{#str}} step3_desc, theme_ecousp {{/str}}</p></li>
             </ol>
         </div>
     </section>
