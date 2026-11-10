@@ -44,5 +44,10 @@ RUN mkdir -p /var/www/moodledata \
 WORKDIR /var/www/moodle
 
 FROM nginx:1.27-bookworm AS web
+# Nginx sert les fichiers de moodledata (X-Accel-Redirect) : ses processus
+# doivent tourner sous www-data, propriétaire de moodledata (droits 2770), sinon
+# images de cours, logo et icônes renvoient 403.
+RUN sed -i 's/^user[[:space:]].*;/user www-data;/' /etc/nginx/nginx.conf \
+ && grep -q '^user www-data;' /etc/nginx/nginx.conf
 COPY docker/nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY --from=php /var/www/moodle /var/www/moodle
