@@ -23,7 +23,7 @@
  */
 
 /**
- * Create the reference provinces and the COUSP roles.
+ * Create the reference provinces and the COUSP roles, and open self-registration.
  *
  * @return bool
  */
@@ -33,5 +33,6 @@ function xmldb_local_ecousp_install() {
 
     \local_ecousp\setup::create_provinces();
     \local_ecousp\setup::create_roles();
+    \local_ecousp\signup::enable();
     return true;
 }

@@ -45,6 +45,18 @@ $CFG->langotherroot = '/var/www/langpacks';
 $CFG->xsendfile = 'X-Accel-Redirect';
 $CFG->xsendfilealiases = ['/dataroot/' => $CFG->dataroot];
 
+// Envoi des e-mails (confirmation d'inscription, mot de passe oublié, notifications).
+// En local, Mailpit capture tous les messages : http://localhost:8025.
+$smtphost = getenv('MOODLE_SMTP_HOST');
+if ($smtphost) {
+    $CFG->smtphosts = $smtphost;
+    $CFG->smtpuser = getenv('MOODLE_SMTP_USER') ?: '';
+    $CFG->smtppass = getenv('MOODLE_SMTP_PASSWORD') ?: '';
+    $CFG->smtpsecure = getenv('MOODLE_SMTP_SECURE') ?: '';
+    $CFG->smtpauthtype = $CFG->smtpuser !== '' ? 'LOGIN' : '';
+}
+$CFG->noreplyaddress = getenv('MOODLE_NOREPLY_ADDRESS') ?: 'noreply@ecousp.local';
+
 // Le cron est exécuté par le conteneur dédié, jamais depuis le navigateur.
 $CFG->cronclionly = true;
 

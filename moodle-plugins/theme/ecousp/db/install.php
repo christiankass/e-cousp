@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Make e-COUSP the site theme and link the catalogue from the main menu.
+ * Make e-COUSP the site theme and its home page the site home.
  *
  * @package    theme_ecousp
  * @copyright  2026 COUSP RDC
@@ -28,11 +28,7 @@
  * @return bool
  */
 function xmldb_theme_ecousp_install() {
-    $menu = trim((string) get_config('core', 'custommenuitems'));
-    if (strpos($menu, '/local/ecousp/catalogue.php') === false) {
-        $items = "Catalogue|/local/ecousp/catalogue.php||fr\nCourse catalogue|/local/ecousp/catalogue.php||en";
-        set_config('custommenuitems', $menu === '' ? $items : $menu . "\n" . $items);
-    }
+    // The catalogue and "My space" are added to the main menu by local_ecousp.
     // The home page template shows its own sections; keep Moodle's lists off the site home.
     set_config('frontpage', '');
     set_config('frontpageloggedin', '');

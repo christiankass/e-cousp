@@ -1,0 +1,139 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ecousp/my_space
+
+    "My space": learner view (courses in progress and completed) or trainer view (courses taught).
+
+    Example context (json):
+    {
+        "firstname": "Amani",
+        "catalogueurl": "#",
+        "profileurl": "#",
+        "istrainer": true,
+        "islearnview": true,
+        "isteachview": false,
+        "tabs": [{"label": "Mes apprentissages", "url": "#", "active": true}, {"label": "Espace formateur", "url": "#"}],
+        "stats": [{"value": 2, "label": "En cours"}, {"value": 1, "label": "Terminées"}],
+        "hasinprogress": true,
+        "inprogress": [{"title": "Système de Gestion des Incidents", "url": "#", "cover": 1, "hasprogress": true,
+            "progress": 40, "badges": []}],
+        "hascompleted": false,
+        "hassuggestions": false
+    }
+}}
+<div class="ecousp-myspace-page">
+    <header class="ecousp-myspace-head">
+        <div>
+            <p class="ecousp-myspace-hello">{{#str}}myspace_hello, local_ecousp, {{firstname}}{{/str}}</p>
+            <p class="ecousp-lead mb-0">
+                {{#islearnview}}{{#str}}myspace_intro_learn, local_ecousp{{/str}}{{/islearnview}}
+                {{#isteachview}}{{#str}}myspace_intro_teach, local_ecousp{{/str}}{{/isteachview}}
+            </p>
+        </div>
+        <ul class="ecousp-myspace-stats">
+            {{#stats}}
+            <li><strong>{{value}}</strong><span>{{label}}</span></li>
+            {{/stats}}
+        </ul>
+    </header>
+
+    {{#istrainer}}
+    <nav class="ecousp-myspace-tabs" aria-label="{{#str}}myspace, local_ecousp{{/str}}">
+        {{#tabs}}
+        <a href="{{url}}" class="{{#active}}active{{/active}}" {{#active}}aria-current="page"{{/active}}>{{label}}</a>
+        {{/tabs}}
+    </nav>
+    {{/istrainer}}
+
+    {{#islearnview}}
+    <section class="ecousp-myspace-section" aria-labelledby="ecousp-inprogress">
+        <h2 id="ecousp-inprogress">{{#str}}myspace_inprogress, local_ecousp{{/str}}</h2>
+        {{#hasinprogress}}
+        <div class="ecousp-grid">
+            {{#inprogress}}{{> local_ecousp/course_card }}{{/inprogress}}
+        </div>
+        {{/hasinprogress}}
+        {{^hasinprogress}}
+        <div class="ecousp-empty">
+            <p>{{#str}}myspace_empty_learn, local_ecousp{{/str}}</p>
+            <a class="btn btn-primary" href="{{catalogueurl}}">{{#str}}myspace_explore, local_ecousp{{/str}}</a>
+            <a class="btn btn-link" href="{{profileurl}}">{{#str}}myspace_editprofile, local_ecousp{{/str}}</a>
+        </div>
+        {{/hasinprogress}}
+    </section>
+
+    {{#hassuggestions}}
+    <section class="ecousp-myspace-section" aria-labelledby="ecousp-suggestions">
+        <h2 id="ecousp-suggestions">{{#str}}myspace_suggestions, local_ecousp{{/str}}</h2>
+        <div class="ecousp-grid">
+            {{#suggestions}}{{> local_ecousp/course_card }}{{/suggestions}}
+        </div>
+    </section>
+    {{/hassuggestions}}
+
+    {{#hascompleted}}
+    <section class="ecousp-myspace-section" aria-labelledby="ecousp-completed">
+        <h2 id="ecousp-completed">{{#str}}myspace_completed, local_ecousp{{/str}}</h2>
+        <div class="ecousp-grid">
+            {{#completed}}{{> local_ecousp/course_card }}{{/completed}}
+        </div>
+    </section>
+    {{/hascompleted}}
+    {{/islearnview}}
+
+    {{#isteachview}}
+    <section class="ecousp-myspace-section" aria-labelledby="ecousp-teaching">
+        <div class="ecousp-myspace-sectionhead">
+            <h2 id="ecousp-teaching">{{#str}}myspace_teaching, local_ecousp{{/str}}</h2>
+            <div class="ecousp-myspace-actions">
+                {{#queueurl}}<a class="btn btn-outline-primary" href="{{queueurl}}">{{#str}}myspace_queue, local_ecousp{{/str}}</a>{{/queueurl}}
+                {{#createurl}}<a class="btn btn-primary" href="{{createurl}}">{{#str}}myspace_create, local_ecousp{{/str}}</a>{{/createurl}}
+            </div>
+        </div>
+        {{#hasteaching}}
+        <ul class="ecousp-teach-list">
+            {{#teaching}}
+            <li class="ecousp-teach-item">
+                <div class="ecousp-teach-thumb ecousp-cover-{{cover}}" aria-hidden="true">
+                    {{#image}}<img src="{{image}}" alt="" loading="lazy">{{/image}}
+                </div>
+                <div class="ecousp-teach-body">
+                    <h3><a href="{{url}}">{{title}}</a></h3>
+                    <p class="ecousp-teach-meta">
+                        <span class="ecousp-state ecousp-state-{{statekind}}">{{state}}</span>
+                        {{#hidden}}<span class="ecousp-state ecousp-state-hidden">{{#str}}myspace_hidden, local_ecousp{{/str}}</span>{{/hidden}}
+                        <span>{{learnerslabel}}</span>
+                    </p>
+                    <p class="ecousp-teach-links">
+                        {{#links}}<a href="{{url}}">{{label}}</a>{{/links}}
+                    </p>
+                </div>
+                <div class="ecousp-teach-cta">
+                    {{#canedit}}<a class="btn btn-primary" href="{{editurl}}">{{#str}}myspace_editcourse, local_ecousp{{/str}}</a>{{/canedit}}
+                    {{^canedit}}<a class="btn btn-outline-primary" href="{{url}}">{{#str}}myspace_continue, local_ecousp{{/str}}</a>{{/canedit}}
+                </div>
+            </li>
+            {{/teaching}}
+        </ul>
+        {{/hasteaching}}
+        {{^hasteaching}}
+        <div class="ecousp-empty"><p>{{#str}}myspace_empty_teach, local_ecousp{{/str}}</p></div>
+        {{/hasteaching}}
+    </section>
+    {{/isteachview}}
+</div>

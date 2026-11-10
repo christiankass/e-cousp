@@ -27,6 +27,13 @@ Sous Windows, lancer le script depuis Git Bash avec `MSYS_NO_PATHCONV=1 ./script
 | `cron` | Tâches planifiées et asynchrones de Moodle (certificats, rappels, notifications) |
 | `db` | PostgreSQL 16 |
 | `redis` | Sessions et cache |
+| `mailpit` | Boîte e-mail de test : capture les e-mails envoyés par Moodle, lisibles sur http://localhost:8025 |
+
+### Inscription et e-mails
+
+Les visiteurs créent leur compte avec le bouton « Créer un compte gratuit » (barre du haut, page de connexion, pied de page). Moodle envoie alors un e-mail de confirmation : le compte n'est actif qu'après un clic sur le lien reçu.
+
+En local, aucun e-mail ne sort de la machine : Mailpit les capture tous. Ouvrir http://localhost:8025 pour lire l'e-mail de confirmation et cliquer sur le lien. En production, renseigner un vrai serveur SMTP dans `.env` (`MOODLE_SMTP_HOST`, `MOODLE_SMTP_USER`, `MOODLE_SMTP_PASSWORD`, `MOODLE_SMTP_SECURE`, `MOODLE_NOREPLY_ADDRESS`) et ne pas démarrer Mailpit.
 
 En développement, les dossiers `moodle-plugins/local/ecousp` et `moodle-plugins/theme/ecousp` sont montés dans les conteneurs : une modification du code est visible sans reconstruire l'image. Après un changement de `version.php`, lancer `docker compose exec --user www-data php php admin/cli/upgrade.php --non-interactive`.
 
@@ -52,7 +59,7 @@ docker compose exec --user www-data php php admin/cli/purge_caches.php
 
 L'installation du thème le met en thème du site et ajoute « Catalogue » au menu principal.
 
-### Formations de démonstration
+### Formations et comptes de démonstration
 
 Pour voir la plateforme avec du contenu sur un poste de test (jamais en production) :
 
@@ -62,11 +69,17 @@ docker compose exec --user www-data php php local/ecousp/cli/demo.php
 
 Le script crée une quinzaine de formations fictives réparties en cinq thématiques, publiées dans le catalogue, avec leur programme. Il peut être relancé sans créer de doublons.
 
+Pour essayer « Mon espace » avec un apprenant et un formateur de test (`apprenant.demo` et `formateur.test`, même mot de passe) :
+
+```bash
+docker compose exec --user www-data php php local/ecousp/cli/demo_accounts.php --password="ChoisirUnMotDePasse#2026"
+```
+
 ## Thème `theme_ecousp`
 
-Thème enfant de Boost, version 0.3.0, style « institutionnel clair » choisi sur maquettes : pages blanches, un seul bleu (#0A58CA), gris neutres, grands titres, cartes sans cadre. Police Inter servie par le thème lui-même (48 Ko, licence OFL), avec repli sur les polices système. Logo de l'INSP.
+Thème enfant de Boost, version 0.3.1, style « institutionnel clair » choisi sur maquettes : pages blanches, un seul bleu (#0A58CA), gris neutres, grands titres, cartes sans cadre. Police Inter servie par le thème lui-même (48 Ko, licence OFL), avec repli sur les polices système. Logo de l'INSP.
 
-- **Barre du haut** : logo et nom, menu, recherche dans le catalogue, et pour les visiteurs un bouton « Créer un compte gratuit » quand l'auto-inscription est activée (Administration > Plugins > Authentification).
+- **Barre du haut** : logo et nom, menu (Accueil, Catalogue, Mon espace), recherche dans le catalogue, et pour les visiteurs un bouton « Créer un compte gratuit » (la création de compte par e-mail est activée par le plugin `local_ecousp`).
 - **Accueil** : titre et chiffres clés, illustration (ou photo, voir réglages), bandeau des partenaires, « Reprendre ma formation » avec la progression de l'apprenant connecté, « Formations à découvrir » avec onglets par thématique, bandeau certificat, « Comment ça marche ».
 - **Pied de page** commun à toutes les pages : présentation, liens vers le catalogue, les formations de l'utilisateur, le support et la politique de conservation des données.
 - **Cartes de formation** : image ou couverture générée d'une teinte par thématique, thématique, titre, niveau et durée, accès (gratuit, payant, réservé) et langues.
@@ -74,7 +87,12 @@ Thème enfant de Boost, version 0.3.0, style « institutionnel clair » choisi s
 
 ## Plugin `local_ecousp`
 
-Ce que contient la version 0.4.0 :
+Ce que contient la version 0.4.2 :
+
+- **Mon espace** `local/ecousp/espace.php`, dans le menu principal des personnes connectées (il remplace « Tableau de bord » et « Mes cours ») :
+  - *Mes apprentissages* : formations en cours avec leur progression, formations terminées, et des suggestions du catalogue tant que l'apprenant n'en suit aucune ;
+  - *Espace formateur*, pour les personnes qui enseignent dans au moins une formation ou peuvent en créer : formations animées avec leur état de validation, le nombre d'apprenants et des raccourcis (participants, notes, achèvement, fiche catalogue, validation), bouton « Créer une formation ».
+- **Création de compte par e-mail** activée à l'installation et à la mise à jour (réglage Moodle `registerauth`).
 
 - **Page de présentation** `local/ecousp/course.php` de chaque formation du catalogue : description, programme (sections et activités), public cible, formateurs, et bouton adapté (s'inscrire, continuer, ou formation réservée).
 - **Catalogue public** `local/ecousp/catalogue.php` : formations publiées, filtres par thématique, langue, niveau, format et type d'accès, recherche par mot-clé. Les formations réservées n'apparaissent qu'aux personnes inscrites.

@@ -30,6 +30,7 @@ $courseid = required_param('id', PARAM_INT);
 $PAGE->set_url(new moodle_url('/local/ecousp/course.php', ['id' => $courseid]));
 $PAGE->set_context(context_system::instance());
 $PAGE->set_pagelayout('standard');
+$PAGE->set_primary_active_tab('local_ecousp_catalogue');
 $PAGE->add_body_class('mediumwidth');
 $PAGE->add_body_class('ecousp-wide');
 $PAGE->add_body_class('ecousp-landing');
