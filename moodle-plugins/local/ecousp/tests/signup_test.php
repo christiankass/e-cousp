@@ -38,7 +38,7 @@ final class signup_test extends \advanced_testcase {
         $this->assertContains('email', explode(',', $CFG->auth));
         $this->assertSame('email', $CFG->registerauth);
         require_once($CFG->libdir . '/authlib.php');
-        $this->assertTrue(signup_is_enabled());
+        $this->assertInstanceOf(\auth_plugin_base::class, signup_is_enabled());
 
         set_config('registerauth', 'manual');
         signup::enable();
