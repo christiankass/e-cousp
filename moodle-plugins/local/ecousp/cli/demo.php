@@ -32,9 +32,37 @@ require_once($CFG->dirroot . '/course/lib.php');
 require_once($CFG->dirroot . '/course/modlib.php');
 require_once($CFG->dirroot . '/user/lib.php');
 
+/**
+ * Gives a demonstration course its photo from cli/demo-images, unless it already has an image.
+ *
+ * The photos come from Wikimedia Commons; authors and licences are listed in cli/demo-images/CREDITS.md.
+ *
+ * @param int $courseid
+ * @param string $shortname
+ * @return int 1 when an image was added, 0 otherwise
+ */
+function local_ecousp_demo_set_image(int $courseid, string $shortname): int {
+    $path = __DIR__ . '/demo-images/' . $shortname . '.jpg';
+    $context = context_course::instance($courseid);
+    $fs = get_file_storage();
+    if (!is_readable($path) || !$fs->is_area_empty($context->id, 'course', 'overviewfiles', 0)) {
+        return 0;
+    }
+    $fs->create_file_from_pathname([
+        'contextid' => $context->id,
+        'component' => 'course',
+        'filearea' => 'overviewfiles',
+        'itemid' => 0,
+        'filepath' => '/',
+        'filename' => strtolower($shortname) . '.jpg',
+    ], $path);
+    \cache::make('core', 'course_image')->delete($courseid);
+    return 1;
+}
+
 [$options, $unrecognised] = cli_get_params(['help' => false], ['h' => 'help']);
 if ($options['help'] || $unrecognised) {
-    echo "Creates about fifteen demonstration courses for the e-COUSP catalogue.\n"
+    echo "Creates about fifteen demonstration courses for the e-COUSP catalogue, with their photos.\n"
         . "Usage: php local/ecousp/cli/demo.php\n";
     exit(0);
 }
@@ -62,13 +90,16 @@ $manual = enrol_get_plugin('manual');
 $self = enrol_get_plugin('self');
 
 $created = 0;
+$images = 0;
 foreach ($data['themes'] as $theme) {
     $category = $DB->get_record('course_categories', ['name' => $theme['name']]);
     $category = $category ? core_course_category::get($category->id) : core_course_category::create(['name' => $theme['name']]);
 
     foreach ($theme['courses'] as $i => $item) {
         $shortname = $item['shortname'];
-        if ($DB->record_exists('course', ['shortname' => $shortname])) {
+        $existing = $DB->get_record('course', ['shortname' => $shortname]);
+        if ($existing) {
+            $images += local_ecousp_demo_set_image($existing->id, $shortname);
             continue;
         }
         $course = create_course((object) [
@@ -126,8 +157,9 @@ foreach ($data['themes'] as $theme) {
         foreach (['submit', 'acceptreview', 'validate', 'approve', 'publish'] as $action) {
             \local_ecousp\review_manager::apply($course->id, $action, 'Formation de démonstration');
         }
+        $images += local_ecousp_demo_set_image($course->id, $shortname);
         $created++;
         cli_writeln('+ ' . $item['title']);
     }
 }
-cli_writeln("$created demonstration course(s) created.");
+cli_writeln("$created demonstration course(s) created, $images course image(s) added.");

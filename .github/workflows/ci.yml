@@ -97,3 +97,10 @@ jobs:
         run: cp .env.example .env && docker compose config --quiet
       - name: Build images
         run: docker compose build
+      - name: Nginx can read moodledata files
+        run: |
+          docker run --rm ecousp/moodle-web:dev sh -c '
+            mkdir -p /tmp/md && echo ok > /tmp/md/f &&
+            chown -R www-data:www-data /tmp/md && chmod 2770 /tmp/md && chmod 660 /tmp/md/f &&
+            u=$(sed -n "s/^user[[:space:]]*\([^;]*\);.*/\1/p" /etc/nginx/nginx.conf) &&
+            su -s /bin/sh "$u" -c "cat /tmp/md/f"'

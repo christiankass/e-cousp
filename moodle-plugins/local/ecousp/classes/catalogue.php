@@ -142,7 +142,7 @@ class catalogue {
      */
     public static function export_card(\stdClass $course): array {
         $context = \context_course::instance($course->id);
-        $image = \core_course\external\course_summary_exporter::get_course_image(get_course($course->id));
+        $image = self::course_image_url($context);
         $summary = content_to_text(format_text($course->summary, $course->summaryformat, ['context' => $context]), FORMAT_HTML);
         $badges = [
             ['text' => get_string('accesstype_' . $course->accesstype, 'local_ecousp'), 'kind' => $course->accesstype],
@@ -175,6 +175,34 @@ class catalogue {
             'badges' => $badges,
             'meta' => implode(' · ', $meta),
         ];
+    }
+
+    /**
+     * URL of the course image, or false when the course has none.
+     *
+     * The URL carries the file's modification time, so a new or replaced image
+     * is never hidden by a copy (or an error) kept in the browser cache.
+     *
+     * @param \context_course $context Course context.
+     * @return string|false
+     */
+    public static function course_image_url(\context_course $context) {
+        $files = get_file_storage()->get_area_files($context->id, 'course', 'overviewfiles', 0, 'filename', false);
+        foreach ($files as $file) {
+            if (file_mimetype_in_typegroup($file->get_mimetype(), 'web_image')) {
+                $url = \moodle_url::make_pluginfile_url(
+                    $context->id,
+                    'course',
+                    'overviewfiles',
+                    null,
+                    $file->get_filepath(),
+                    $file->get_filename()
+                );
+                $url->param('rev', $file->get_timemodified());
+                return $url->out(false);
+            }
+        }
+        return false;
     }
 
     /** @var int Number of generated cover styles, see theme_ecousp scss. */

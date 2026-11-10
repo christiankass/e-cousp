@@ -60,3 +60,23 @@ function theme_ecousp_get_main_scss_content($theme): string {
     return file_get_contents($CFG->dirroot . '/theme/boost/scss/preset/default.scss')
         . "\n" . file_get_contents($CFG->dirroot . '/theme/ecousp/scss/post.scss');
 }
+
+/**
+ * Serves the files of the theme settings (hero photo).
+ *
+ * @param stdClass $course
+ * @param stdClass $cm
+ * @param context $context
+ * @param string $filearea
+ * @param array $args
+ * @param bool $forcedownload
+ * @param array $options
+ * @return bool
+ */
+function theme_ecousp_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
+    if ($context->contextlevel == CONTEXT_SYSTEM && $filearea === 'heroimage') {
+        $theme = theme_config::load('ecousp');
+        return $theme->setting_file_serve('heroimage', $args, $forcedownload, $options);
+    }
+    send_file_not_found();
+}

@@ -72,11 +72,13 @@ Il crée aussi deux comptes de test, `responsable.demo` (vue globale) et `coordo
 
 ## Thème `theme_ecousp`
 
-Thème enfant de Boost, dans l'esprit des grandes plateformes de cours en ligne : bleu institutionnel, jaune du drapeau de la RDC en accent, polices système (aucun téléchargement de police, adapté aux connexions faibles), logo de l'INSP.
+Thème enfant de Boost, version 0.3.0, style « institutionnel clair » choisi sur maquettes : pages blanches, un seul bleu (#0A58CA), gris neutres, grands titres, cartes sans cadre. Police Inter servie par le thème lui-même (48 Ko, licence OFL), avec repli sur les polices système. Logo de l'INSP.
 
-- **Barre du haut** avec le nom de la plateforme et une recherche dans le catalogue.
-- **Accueil** : recherche, chiffres clés, thématiques, rangée « Reprendre ma formation » avec la progression de l'apprenant connecté, dernières formations, puis une rangée par thématique.
-- **Couvertures générées** d'une couleur par thématique quand un cours n'a pas d'image.
+- **Barre du haut** : logo et nom, menu, recherche dans le catalogue, et pour les visiteurs un bouton « Créer un compte gratuit » quand l'auto-inscription est activée (Administration > Plugins > Authentification).
+- **Accueil** : titre et chiffres clés, illustration (ou photo, voir réglages), bandeau des partenaires, « Reprendre ma formation » avec la progression de l'apprenant connecté, « Formations à découvrir » avec onglets par thématique, bandeau certificat, « Comment ça marche ».
+- **Pied de page** commun à toutes les pages : présentation, liens vers le catalogue, les formations de l'utilisateur, le support et la politique de conservation des données.
+- **Cartes de formation** : image ou couverture générée d'une teinte par thématique, thématique, titre, niveau et durée, accès (gratuit, payant, réservé) et langues.
+- **Réglages** (Administration > Apparence > Thèmes > e-COUSP) : photo de l'accueil (par exemple une équipe de riposte sur le terrain) et liste des partenaires, un par ligne. Sans photo, une illustration s'affiche ; sans partenaires, le bandeau est masqué.
 
 ## Plugin `local_ecousp`
 
