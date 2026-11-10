@@ -59,7 +59,6 @@ $string['signup_note'] = 'The activation link arrives within a few minutes. Reme
 $string['signup_pitch'] = 'Train in public health emergency management';
 $string['signup_section_account'] = 'Your sign-in details';
 $string['signup_section_identity'] = 'About you';
-$string['signup_section_work'] = 'Your organisation (optional)';
 $string['signup_title'] = 'Create your account';
 $string['stat_courses'] = 'courses';
 $string['stat_languages'] = 'languages';

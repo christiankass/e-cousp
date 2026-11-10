@@ -41,5 +41,60 @@ class signup {
         }
         // A new address must be confirmed before it replaces the old one.
         set_config('emailchangeconfirmation', 1);
+        // The e-mail address is the sign-in name of self-registered accounts.
+        set_config('authloginviaemail', 1);
+    }
+
+    /**
+     * Short sign-up form: the e-mail address is typed once and becomes the username,
+     * the city is not asked.
+     *
+     * Moodle's own validation still needs "username" and "email2": they become hidden
+     * fields, filled from the e-mail address before the form reads the submission.
+     *
+     * @param \MoodleQuickForm $mform
+     */
+    public static function extend_form(\MoodleQuickForm $mform): void {
+        // phpcs:disable moodle.Files.LineLength
+        if (isset($_POST['email'])) { // phpcs:ignore
+            $email = clean_param($_POST['email'], PARAM_RAW_TRIMMED); // phpcs:ignore
+            $_POST['email2'] = $email; // phpcs:ignore
+            $_POST['username'] = self::username_from_email($email); // phpcs:ignore
+        }
+        // phpcs:enable
+        foreach (['username', 'email2', 'city'] as $name) {
+            if ($mform->elementExists($name)) {
+                $mform->removeElement($name);
+            }
+        }
+        $mform->addElement('hidden', 'username');
+        $mform->setType('username', PARAM_RAW);
+        $mform->addElement('hidden', 'email2');
+        $mform->setType('email2', PARAM_RAW);
+    }
+
+    /**
+     * A free username made from an e-mail address.
+     *
+     * Characters not allowed in usernames are dropped; when the result is taken,
+     * a number is added after it.
+     *
+     * @param string $email
+     * @return string Empty when the address is empty.
+     */
+    public static function username_from_email(string $email): string {
+        global $CFG, $DB;
+        $base = clean_param(\core_text::strtolower(trim($email)), PARAM_USERNAME);
+        if ($base === '') {
+            return '';
+        }
+        $base = \core_text::substr($base, 0, 90);
+        $username = $base;
+        $suffix = 1;
+        while ($DB->record_exists('user', ['username' => $username, 'mnethostid' => $CFG->mnet_localhost_id])) {
+            $suffix++;
+            $username = $base . '-' . $suffix;
+        }
+        return $username;
     }
 }

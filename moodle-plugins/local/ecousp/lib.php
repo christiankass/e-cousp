@@ -55,3 +55,12 @@ function local_ecousp_extend_navigation_course(navigation_node $navigation, stdC
         new pix_icon('i/checked', '')
     );
 }
+
+/**
+ * Short sign-up form, see {@see \local_ecousp\signup::extend_form()}.
+ *
+ * @param MoodleQuickForm $mform
+ */
+function local_ecousp_extend_signup_form($mform): void {
+    \local_ecousp\signup::extend_form($mform);
+}

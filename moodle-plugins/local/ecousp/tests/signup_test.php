@@ -44,4 +44,32 @@ final class signup_test extends \advanced_testcase {
         signup::enable();
         $this->assertSame('manual', $CFG->registerauth);
     }
+
+    /**
+     * The username made from the e-mail address is valid and free.
+     */
+    public function test_username_from_email(): void {
+        $this->resetAfterTest();
+        $this->assertSame('marie.ilungacousp@example.org', signup::username_from_email(' Marie.Ilunga+cousp@Example.org '));
+        $this->assertSame('', signup::username_from_email(''));
+
+        $this->getDataGenerator()->create_user(['username' => 'amani@example.org']);
+        $this->assertSame('amani@example.org-2', signup::username_from_email('amani@example.org'));
+    }
+
+    /**
+     * The sign-up form asks the e-mail address once and no username nor city.
+     */
+    public function test_short_form(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/login/signup_form.php');
+        $this->resetAfterTest();
+        signup::enable();
+        $form = new \login_signup_form(null, null, 'post', '', ['autocomplete' => 'on']);
+        $mform = (new \ReflectionProperty($form, '_form'))->getValue($form);
+        $this->assertSame('hidden', $mform->getElement('username')->getType());
+        $this->assertSame('hidden', $mform->getElement('email2')->getType());
+        $this->assertFalse($mform->elementExists('city'));
+        $this->assertTrue($mform->elementExists('email'));
+    }
 }

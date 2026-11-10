@@ -59,7 +59,6 @@ $string['signup_note'] = 'Le lien d\'activation arrive en quelques minutes. Pens
 $string['signup_pitch'] = 'Formez-vous à la gestion des urgences de santé publique';
 $string['signup_section_account'] = 'Vos identifiants';
 $string['signup_section_identity'] = 'Vos coordonnées';
-$string['signup_section_work'] = 'Votre structure (facultatif)';
 $string['signup_title'] = 'Créer votre compte';
 $string['stat_courses'] = 'formations';
 $string['stat_languages'] = 'langues';

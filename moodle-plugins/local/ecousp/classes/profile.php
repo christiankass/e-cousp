@@ -64,12 +64,15 @@ class profile {
             self::FIELD_ORGANISATION => [
                 'datatype' => 'text',
                 'required' => 0,
+                // Asked in the profile, not at sign-up: the sign-up form stays short.
+                'signup' => 0,
                 'param1' => 30,
                 'param2' => 255,
             ],
             self::FIELD_SERVICE => [
                 'datatype' => 'text',
                 'required' => 0,
+                'signup' => 0,
                 'param1' => 30,
                 'param2' => 255,
             ],
@@ -107,6 +110,16 @@ class profile {
      */
     public static function province_options(): string {
         return implode("\n", array_merge([self::PROVINCE_NONE], array_values(setup::PROVINCES)));
+    }
+
+    /**
+     * Keep only the province on the sign-up form: organisation and service are asked in the profile.
+     */
+    public static function shorten_signup(): void {
+        global $DB;
+        foreach ([self::FIELD_ORGANISATION, self::FIELD_SERVICE] as $shortname) {
+            $DB->set_field('user_info_field', 'signup', 0, ['shortname' => $shortname]);
+        }
     }
 
     /**
