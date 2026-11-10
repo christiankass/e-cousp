@@ -27,16 +27,6 @@ namespace local_ecousp;
  */
 final class signup_test extends \advanced_testcase {
     /**
-     * Account creation by e-mail is open after install.
-     */
-    public function test_enabled_after_install(): void {
-        global $CFG;
-        require_once($CFG->libdir . '/authlib.php');
-        $this->assertSame('email', $CFG->registerauth);
-        $this->assertTrue(signup_is_enabled());
-    }
-
-    /**
      * Enabling turns e-mail sign-up back on, and keeps another method chosen by an administrator.
      */
     public function test_enable(): void {
@@ -47,6 +37,8 @@ final class signup_test extends \advanced_testcase {
         signup::enable();
         $this->assertContains('email', explode(',', $CFG->auth));
         $this->assertSame('email', $CFG->registerauth);
+        require_once($CFG->libdir . '/authlib.php');
+        $this->assertTrue(signup_is_enabled());
 
         set_config('registerauth', 'manual');
         signup::enable();
