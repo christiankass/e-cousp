@@ -58,7 +58,6 @@ $string['signup_intro'] = 'Gratuit. Il suffit d\'une adresse e-mail valide : nou
 $string['signup_note'] = 'Le lien d\'activation arrive en quelques minutes. Pensez à vérifier vos courriers indésirables.';
 $string['signup_pitch'] = 'Formez-vous à la gestion des urgences de santé publique';
 $string['signup_section_account'] = 'Vos identifiants';
-$string['signup_section_identity'] = 'Vos coordonnées';
 $string['signup_title'] = 'Créer votre compte';
 $string['stat_courses'] = 'formations';
 $string['stat_languages'] = 'langues';
