@@ -70,5 +70,11 @@ function xmldb_local_ecousp_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026111102, 'local', 'ecousp');
     }
 
+    if ($oldversion < 2026111103) {
+        // Sign-up asks only e-mail and password: names, country and province are asked at first login.
+        \local_ecousp\profile::shorten_signup();
+        upgrade_plugin_savepoint(true, 2026111103, 'local', 'ecousp');
+    }
+
     return true;
 }

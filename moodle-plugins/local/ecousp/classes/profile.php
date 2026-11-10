@@ -89,7 +89,7 @@ class profile {
                 'locked' => 0,
                 'visible' => PROFILE_VISIBLE_ALL,
                 'forceunique' => 0,
-                'signup' => 1,
+                'signup' => 0,
                 'defaultdata' => '',
                 'defaultdataformat' => FORMAT_HTML,
                 'param3' => 0,
@@ -113,11 +113,11 @@ class profile {
     }
 
     /**
-     * Keep only the province on the sign-up form: organisation and service are asked in the profile.
+     * Keep the COUSP fields off the sign-up form: they are asked in the profile.
      */
     public static function shorten_signup(): void {
         global $DB;
-        foreach ([self::FIELD_ORGANISATION, self::FIELD_SERVICE] as $shortname) {
+        foreach ([self::FIELD_ORGANISATION, self::FIELD_SERVICE, self::FIELD_PROVINCE] as $shortname) {
             $DB->set_field('user_info_field', 'signup', 0, ['shortname' => $shortname]);
         }
     }
