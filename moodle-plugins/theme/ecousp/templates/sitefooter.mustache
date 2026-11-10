@@ -35,8 +35,13 @@
                 <h2>{{#str}} footerplatform, theme_ecousp {{/str}}</h2>
                 <ul>
                     <li><a href="{{config.wwwroot}}/local/ecousp/catalogue.php">{{#str}} catalogue, local_ecousp {{/str}}</a></li>
-                    <li><a href="{{config.wwwroot}}/my/courses.php">{{#str}} mycourses, theme_ecousp {{/str}}</a></li>
+                    {{#output.ecousp_is_loggedin}}
+                    <li><a href="{{config.wwwroot}}/local/ecousp/espace.php">{{#str}} myspace, local_ecousp {{/str}}</a></li>
+                    {{/output.ecousp_is_loggedin}}
+                    {{^output.ecousp_is_loggedin}}
                     <li><a href="{{config.wwwroot}}/login/index.php">{{#str}} login, theme_ecousp {{/str}}</a></li>
+                    {{#output.ecousp_signup_url}}<li><a href="{{output.ecousp_signup_url}}">{{#str}} signup, theme_ecousp {{/str}}</a></li>{{/output.ecousp_signup_url}}
+                    {{/output.ecousp_is_loggedin}}
                 </ul>
             </nav>
             <nav aria-label="{{#str}} footerhelp, theme_ecousp {{/str}}">

@@ -31,6 +31,12 @@
 function xmldb_local_ecousp_upgrade($oldversion) {
     global $DB;
 
+    if ($oldversion < 2026111001) {
+        // Visitors could only log in: open account creation with e-mail confirmation.
+        \local_ecousp\signup::enable();
+        upgrade_plugin_savepoint(true, 2026111001, 'local', 'ecousp');
+    }
+
     if ($oldversion < 2026111100) {
         // Profile fields, provincial cohorts and their first fill. The province is optional:
         // the platform also serves learners outside the DRC (it was required in early test builds).

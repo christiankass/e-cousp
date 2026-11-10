@@ -37,4 +37,11 @@ docker compose exec -T --user www-data php php admin/cli/cfg.php --name=lang --s
 docker compose exec -T --user www-data php php admin/cli/cfg.php --name=timezone --set=Africa/Kinshasa
 docker compose exec -T --user www-data php php admin/cli/cfg.php --name=enableblogs --set=0
 
+# L'installation remet les réglages par défaut après celle des plugins : on rétablit
+# ceux du COUSP (création de compte par e-mail, accueil e-COUSP pour les visiteurs).
+docker compose exec -T --user www-data php php admin/cli/cfg.php --name=registerauth --set=email
+docker compose exec -T --user www-data php php admin/cli/cfg.php --name=defaulthomepage --set=0
+docker compose exec -T --user www-data php php admin/cli/cfg.php --name=frontpage --set=
+docker compose exec -T --user www-data php php admin/cli/cfg.php --name=frontpageloggedin --set=
+
 echo "Installation terminée : ${MOODLE_WWWROOT}"

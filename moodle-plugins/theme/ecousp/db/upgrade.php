@@ -34,5 +34,15 @@ function xmldb_theme_ecousp_upgrade($oldversion) {
         set_config('defaulthomepage', HOMEPAGE_SITE);
         upgrade_plugin_savepoint(true, 2026110801, 'theme', 'ecousp');
     }
+
+    if ($oldversion < 2026111000) {
+        // The catalogue link now comes from local_ecousp, in the visitor's language:
+        // drop the lines the first versions wrote to the custom menu.
+        $lines = preg_split('/\R/', (string) get_config('core', 'custommenuitems'));
+        $kept = array_filter($lines, fn($line) => strpos($line, '/local/ecousp/catalogue.php') === false);
+        set_config('custommenuitems', implode("\n", $kept));
+        upgrade_plugin_savepoint(true, 2026111000, 'theme', 'ecousp');
+    }
+
     return true;
 }

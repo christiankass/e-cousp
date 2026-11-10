@@ -43,7 +43,8 @@ $THEME->addblockposition = BLOCK_ADDBLOCK_POSITION_FLATNAV;
 $THEME->haseditswitch = true;
 $THEME->usescourseindex = true;
 $THEME->activityheaderconfig = ['notitle' => true];
-$THEME->removedprimarynavitems = [];
+// The "Mon espace" page of local_ecousp replaces the dashboard and "My courses" in the main menu.
+$THEME->removedprimarynavitems = ['myhome', 'courses'];
 
 // Same layouts as Boost, with our own site home.
 $THEME->layouts = theme_ecousp_boost_layouts();

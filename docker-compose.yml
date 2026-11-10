@@ -9,6 +9,12 @@ x-moodle-env: &moodle-env
   MOODLE_REDIS_HOST: redis
   MOODLE_WWWROOT: ${MOODLE_WWWROOT}
   MOODLE_SSLPROXY: ${MOODLE_SSLPROXY:-0}
+  # Par défaut, les e-mails partent vers Mailpit (boîte de test locale).
+  MOODLE_SMTP_HOST: ${MOODLE_SMTP_HOST:-mailpit:1025}
+  MOODLE_SMTP_USER: ${MOODLE_SMTP_USER:-}
+  MOODLE_SMTP_PASSWORD: ${MOODLE_SMTP_PASSWORD:-}
+  MOODLE_SMTP_SECURE: ${MOODLE_SMTP_SECURE:-}
+  MOODLE_NOREPLY_ADDRESS: ${MOODLE_NOREPLY_ADDRESS:-noreply@ecousp.local}
 
 services:
   db:
@@ -30,6 +36,15 @@ services:
     image: redis:7-alpine
     restart: unless-stopped
     command: ["redis-server", "--save", "", "--appendonly", "no"]
+
+  # Boîte e-mail de test : capture les messages envoyés par Moodle (confirmation
+  # d'inscription, mot de passe oublié). Interface : http://localhost:8025.
+  # À ne pas déployer en production : y mettre un vrai serveur SMTP dans .env.
+  mailpit:
+    image: axllent/mailpit:v1.32
+    restart: unless-stopped
+    ports:
+      - "${MAILPIT_HTTP_PORT:-8025}:8025"
 
   php:
     build:
