@@ -63,18 +63,22 @@
         h.textContent = text;
         before.parentNode.insertBefore(h, before);
     };
-    // Password rules read best right under the password field.
-    var rules = document.getElementById('fitem_id_passwordpolicyinfo');
+    // The e-mail address is the sign-in name: it comes first, then the password and its rules.
+    var email = document.getElementById('fitem_id_email');
     var password = document.getElementById('fitem_id_password');
+    var rules = document.getElementById('fitem_id_passwordpolicyinfo');
+    if (email && password) {
+        password.parentNode.insertBefore(email, password);
+    }
     if (rules && password) {
         password.parentNode.insertBefore(rules, password.nextSibling);
     }
-    heading({{#quote}}{{#str}} signup_section_account, theme_ecousp {{/str}}{{/quote}}, document.getElementById('fitem_id_username'));
+    heading({{#quote}}{{#str}} signup_section_account, theme_ecousp {{/str}}{{/quote}}, email);
     heading({{#quote}}{{#str}} signup_section_identity, theme_ecousp {{/str}}{{/quote}}, document.getElementById('fitem_id_firstname'));
+    // The province joins the country: its "COUSP" fieldset header is not needed.
     var category = form.querySelector('fieldset.collapsible');
     if (category) {
         category.classList.add('ecousp-signup-extra');
-        heading({{#quote}}{{#str}} signup_section_work, theme_ecousp {{/str}}{{/quote}}, category);
     }
 })();
 {{/js}}

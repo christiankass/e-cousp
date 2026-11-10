@@ -1461,8 +1461,7 @@ button:focus-visible {
     margin: 0;
 }
 
-.ecousp-signup-main form.mform,
-.ecousp-signup-extra .fcontainer {
+.ecousp-signup-main form.mform {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 1rem;
@@ -1474,14 +1473,10 @@ button:focus-visible {
 
 .ecousp-signup-main {
     // Fields that sit side by side.
-    #fitem_id_email,
-    #fitem_id_email2,
     #fitem_id_firstname,
     #fitem_id_lastname,
-    #fitem_id_city,
     #fitem_id_country,
-    #fitem_id_profile_field_ecousporganisation,
-    #fitem_id_profile_field_ecouspservice {
+    #fitem_id_profile_field_ecouspprovince {
         grid-column: auto;
     }
 
@@ -1538,17 +1533,14 @@ button:focus-visible {
         }
     }
 
-    .ecousp-signup-extra {
-        margin: 0;
+    // The fields of the "COUSP" fieldset (the province) join the grid of the form.
+    .ecousp-signup-extra,
+    .ecousp-signup-extra .fcontainer {
+        display: contents;
+    }
 
-        // Section title comes from our heading: hide the collapsible "COUSP" header.
-        > .d-flex:first-of-type {
-            display: none !important; // stylelint-disable-line declaration-no-important
-        }
-
-        .fcontainer {
-            padding: 0;
-        }
+    .ecousp-signup-extra > .d-flex:first-of-type {
+        display: none !important; // stylelint-disable-line declaration-no-important
     }
 
     #fgroup_id_buttonar {
@@ -1674,8 +1666,7 @@ button:focus-visible {
         flex-wrap: wrap;
     }
 
-    .ecousp-signup-main form.mform,
-    .ecousp-signup-extra .fcontainer {
+    .ecousp-signup-main form.mform {
         grid-template-columns: minmax(0, 1fr);
     }
 

@@ -63,5 +63,12 @@ function xmldb_local_ecousp_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026111101, 'local', 'ecousp');
     }
 
+    if ($oldversion < 2026111102) {
+        // Shorter sign-up form: e-mail as sign-in name, organisation and service asked later.
+        \local_ecousp\signup::enable();
+        \local_ecousp\profile::shorten_signup();
+        upgrade_plugin_savepoint(true, 2026111102, 'local', 'ecousp');
+    }
+
     return true;
 }
