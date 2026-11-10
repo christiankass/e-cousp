@@ -29,10 +29,32 @@
  * @return bool
  */
 function xmldb_local_ecousp_upgrade($oldversion) {
+    global $DB;
+
     if ($oldversion < 2026111001) {
         // Visitors could only log in: open account creation with e-mail confirmation.
         \local_ecousp\signup::enable();
         upgrade_plugin_savepoint(true, 2026111001, 'local', 'ecousp');
+    }
+
+    if ($oldversion < 2026111100) {
+        // Profile fields, provincial cohorts and their first fill. The province is optional:
+        // the platform also serves learners outside the DRC (it was required in early test builds).
+        \local_ecousp\profile::create_fields();
+        \local_ecousp\profile::make_province_optional();
+        \local_ecousp\cohorts::create_cohorts();
+        \local_ecousp\cohorts::sync_all();
+
+        // Provincial coordinators now work at system level, on the province of their profile.
+        $roleid = $DB->get_field('role', 'id', ['shortname' => 'ecousp_provcoordinator']);
+        if ($roleid) {
+            $levels = get_role_contextlevels($roleid);
+            if (!in_array(CONTEXT_SYSTEM, $levels)) {
+                set_role_contextlevels($roleid, array_merge($levels, [CONTEXT_SYSTEM]));
+            }
+        }
+
+        upgrade_plugin_savepoint(true, 2026111100, 'local', 'ecousp');
     }
 
     return true;

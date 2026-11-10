@@ -88,7 +88,7 @@ class setup {
             'local/ecousp:review',
         ], $syscontext);
 
-        self::ensure_role('ecousp_provcoordinator', [CONTEXT_COURSECAT], [
+        self::ensure_role('ecousp_provcoordinator', [CONTEXT_SYSTEM, CONTEXT_COURSECAT], [
             'moodle/category:viewcourselist',
             'moodle/course:viewhiddencourses',
             'moodle/course:viewparticipants',

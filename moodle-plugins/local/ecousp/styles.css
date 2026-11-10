@@ -1,0 +1,243 @@
+/* Dashboards (local/ecousp/dashboard.php). Plain CSS so they also look right without theme_ecousp. */
+#page-local-ecousp-dashboard #page.drawers .main-inner,
+#page-local-ecousp-dashboard #page-header {
+    max-width: 1280px;
+}
+
+.ecousp-dash-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    background: linear-gradient(120deg, #0b3a6e 0%, #0b5cad 100%);
+    color: #fff;
+    border-radius: 1rem;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.ecousp-dash-head .ecousp-eyebrow {
+    display: inline-block;
+    background: rgba(242, 194, 0, .16);
+    color: #f7d54a;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .03em;
+    padding: .3rem .8rem;
+    border-radius: 999px;
+    margin-bottom: .5rem;
+}
+
+.ecousp-dash-title {
+    color: #fff;
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+.ecousp-dash-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.ecousp-dash-switch .custom-select {
+    width: auto;
+    min-width: 13rem;
+}
+
+.ecousp-dash-switch .btn-primary {
+    background: #f2c200;
+    border-color: #f2c200;
+    color: #0f2238;
+    font-weight: 700;
+}
+
+.ecousp-dash-switch .btn-outline-secondary {
+    color: #fff;
+    border-color: rgba(255, 255, 255, .6);
+}
+
+.ecousp-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+}
+
+.ecousp-kpi {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    background: #fff;
+    border: 1px solid #dde3ea;
+    border-top: 4px solid #0b5cad;
+    border-radius: .75rem;
+    padding: 1rem 1.1rem;
+}
+
+.ecousp-kpi-alert {
+    border-top-color: #f2c200;
+}
+
+.ecousp-kpi-label {
+    color: #4a5b6e;
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.ecousp-kpi-value {
+    color: #0f2238;
+    font-size: 1.9rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.ecousp-kpi-hint {
+    color: #4a5b6e;
+    font-size: .78rem;
+}
+
+.ecousp-bar {
+    display: block;
+    height: .45rem;
+    border-radius: 999px;
+    background: #eef1f5;
+    overflow: hidden;
+}
+
+.ecousp-bar > span {
+    display: block;
+    height: 100%;
+    background: #0b5cad;
+}
+
+.ecousp-bar-good > span {
+    background: #1c6b35;
+}
+
+.ecousp-rate {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    min-width: 9rem;
+    white-space: nowrap;
+}
+
+.ecousp-rate .ecousp-bar {
+    flex: 1 1 auto;
+    max-width: 8rem;
+}
+
+.ecousp-dash-panel {
+    background: #fff;
+    border-radius: 1rem;
+    border: 1px solid #dde3ea;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.ecousp-dash-panelhead {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.ecousp-dash-panelhead .dataformatselector {
+    margin: 0;
+}
+
+.ecousp-dash-table {
+    margin-bottom: 0;
+}
+
+.ecousp-dash-table thead th {
+    border-top: 0;
+    color: #4a5b6e;
+    font-size: .8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+}
+
+.ecousp-dash-table th[scope="row"] {
+    font-weight: 600;
+}
+
+.ecousp-count-alert {
+    display: inline-block;
+    min-width: 1.8rem;
+    text-align: center;
+    background: #fff4cc;
+    color: #6b5200;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 0 .45rem;
+}
+
+.ecousp-count-badge {
+    background: #e7f0fa;
+    color: #0b3a6e;
+    vertical-align: middle;
+}
+
+.ecousp-reason {
+    display: inline-block;
+    font-size: .75rem;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: .15rem .6rem;
+    margin: .1rem 0;
+    white-space: nowrap;
+}
+
+.ecousp-reason-notstarted {
+    background: #eef1f5;
+    color: #2b3a4b;
+}
+
+.ecousp-reason-inactive {
+    background: #fff4cc;
+    color: #6b5200;
+}
+
+.ecousp-reason-late {
+    background: #fde8e6;
+    color: #b42318;
+}
+
+.ecousp-dash-idle {
+    color: #4a5b6e;
+    font-size: .9rem;
+    margin: 1rem 0 0;
+}
+
+.ecousp-dash-allgood {
+    color: #1c6b35;
+    font-weight: 600;
+}
+
+@media (max-width: 575.98px) {
+    .ecousp-dash-head {
+        padding: 1.25rem;
+    }
+
+    .ecousp-dash-switch .custom-select {
+        min-width: 0;
+        flex: 1 1 100%;
+    }
+
+    .ecousp-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ecousp-kpi-value {
+        font-size: 1.5rem;
+    }
+}

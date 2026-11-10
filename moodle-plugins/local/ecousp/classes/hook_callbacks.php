@@ -25,7 +25,8 @@ namespace local_ecousp;
  */
 class hook_callbacks {
     /**
-     * Main menu: "Catalogue" for everyone, "My space" for logged-in users.
+     * Main menu: "Catalogue" for everyone, "My space" for logged-in users and "Dashboards"
+     * for the people allowed to see them.
      *
      * @param \core\hook\navigation\primary_extend $hook
      */
@@ -51,6 +52,17 @@ class hook_callbacks {
             null,
             'local_ecousp_myspace',
             new \pix_icon('i/dashboard', '')
+        );
+        if (!dashboard::can_view_any()) {
+            return;
+        }
+        $hook->get_primaryview()->add(
+            get_string('dashboards_menu', 'local_ecousp'),
+            new \moodle_url('/local/ecousp/dashboard.php'),
+            \navigation_node::TYPE_CUSTOM,
+            null,
+            'local_ecousp_dashboards',
+            new \pix_icon('i/report', '')
         );
     }
 }

@@ -49,5 +49,19 @@ if ($hassiteconfig) {
         PARAM_TEXT
     ));
 
+    $settings->add(new admin_setting_heading(
+        'local_ecousp/dashboards',
+        get_string('settings_dashboards', 'local_ecousp'),
+        get_string('settings_dashboards_desc', 'local_ecousp')
+    ));
+
+    $settings->add(new admin_setting_configtext(
+        'local_ecousp/inactivitydays',
+        get_string('inactivitydays', 'local_ecousp'),
+        get_string('inactivitydays_desc', 'local_ecousp'),
+        30,
+        PARAM_INT
+    ));
+
     $ADMIN->add('localplugins', $settings);
 }

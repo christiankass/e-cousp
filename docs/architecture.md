@@ -15,7 +15,7 @@ Point de vigilance : le séquencement avancé de SCORM 2004 n'est que partiellem
 | Visiteur | Invité | Site |
 | Apprenant | Étudiant (`student`) | Cours, via inscription ou cohorte |
 | Formateur | Enseignant (`editingteacher`) | Cours |
-| Coordonnateur provincial | `ecousp_provcoordinator` | Catégorie de cours de la province |
+| Coordonnateur provincial | `ecousp_provcoordinator` | Système ; voit la province indiquée dans son profil |
 | Relecteur scientifique | `ecousp_reviewer` | Catégorie ou cours |
 | Responsable pédagogique COUSP | `ecousp_pedagogicallead` | Site ou catégorie |
 | Administrateur fonctionnel | Gestionnaire (`manager`) | Site |
