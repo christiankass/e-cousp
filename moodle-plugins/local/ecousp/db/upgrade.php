@@ -57,5 +57,11 @@ function xmldb_local_ecousp_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026111100, 'local', 'ecousp');
     }
 
+    if ($oldversion < 2026111101) {
+        // The province menu selected Kinshasa by default: add a "none" choice at the top.
+        \local_ecousp\profile::add_province_none_option();
+        upgrade_plugin_savepoint(true, 2026111101, 'local', 'ecousp');
+    }
+
     return true;
 }

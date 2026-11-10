@@ -25,10 +25,10 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_ecousp';
-$plugin->version = 2026111000;
+$plugin->version = 2026111001;
 $plugin->requires = 2024100700; // Moodle 4.5 LTS.
 $plugin->maturity = MATURITY_ALPHA;
-$plugin->release = '0.3.1';
+$plugin->release = '0.3.2';
 $plugin->dependencies = [
     'theme_boost' => 2024100700,
     'local_ecousp' => 2026111001,
