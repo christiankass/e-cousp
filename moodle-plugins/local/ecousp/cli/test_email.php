@@ -40,9 +40,19 @@ if (!empty($CFG->noemailever)) {
     cli_error("noemailever est activé dans config.php : aucun e-mail ne peut partir.");
 }
 if ($options['verbose']) {
+    // Moodle only traces SMTP when both settings are on; debugdeveloper is computed at startup.
     $CFG->debugsmtp = true;
     $CFG->debug = DEBUG_DEVELOPER;
+    $CFG->debugdeveloper = true;
     $CFG->debugdisplay = 1;
+    // Hide what the client sends after the SMTP commands: the login and password, in base64.
+    ob_start(function (string $output): string {
+        return preg_replace(
+            '/(CLIENT -> SERVER: )(?!(?:EHLO|HELO|STARTTLS|AUTH|MAIL|RCPT|DATA|QUIT|RSET)\b)\S.*$/m',
+            '$1[masqué / hidden]',
+            $output
+        );
+    }, 1);
 }
 
 $server = empty($CFG->smtphosts) ? 'PHP mail()' : $CFG->smtphosts;
@@ -70,4 +80,10 @@ if (email_to_user($recipient, \core_user::get_noreply_user(), $subject, $body)) 
     cli_writeln("OK : e-mail remis au serveur. Vérifiez la boîte de réception et les courriers indésirables.");
     exit(0);
 }
+cli_writeln('');
+cli_writeln("Causes fréquentes / common causes :");
+cli_writeln("  - Gmail : MOODLE_SMTP_PASSWORD doit être un mot de passe d'application (16 lettres, sans espaces).");
+cli_writeln("  - Identifiant ou mot de passe faux (réponse 535 en mode --verbose).");
+cli_writeln("  - Port 587 bloqué par le pare-feu ou l'antivirus (pas de réponse 220 en mode --verbose).");
+cli_writeln("  - Après une modification de .env : relancer « docker compose up -d ».");
 cli_error("Échec de l'envoi. Relancez avec --verbose pour voir la réponse du serveur SMTP.");
