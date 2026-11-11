@@ -33,7 +33,7 @@ Sous Windows, lancer le script depuis Git Bash avec `MSYS_NO_PATHCONV=1 ./script
 
 Les visiteurs créent leur compte avec le bouton « Créer un compte gratuit » (barre du haut, page de connexion, pied de page). Moodle envoie alors un e-mail de confirmation : le compte n'est actif qu'après un clic sur le lien reçu.
 
-En local, aucun e-mail ne sort de la machine : Mailpit les capture tous. Ouvrir http://localhost:8025 pour lire l'e-mail de confirmation et cliquer sur le lien. En production, renseigner un vrai serveur SMTP dans `.env` (`MOODLE_SMTP_HOST`, `MOODLE_SMTP_USER`, `MOODLE_SMTP_PASSWORD`, `MOODLE_SMTP_SECURE`, `MOODLE_NOREPLY_ADDRESS`) et ne pas démarrer Mailpit.
+En local, aucun e-mail ne sort de la machine : Mailpit les capture tous. Ouvrir http://localhost:8025 pour lire l'e-mail de confirmation et cliquer sur le lien. Pour envoyer de vrais e-mails (essai avec Gmail ou production), suivre [docs/email.md](docs/email.md) : réglages de `.env`, puis test avec `local/ecousp/cli/test_email.php`.
 
 En développement, les dossiers `moodle-plugins/local/ecousp` et `moodle-plugins/theme/ecousp` sont montés dans les conteneurs : une modification du code est visible sans reconstruire l'image. Après un changement de `version.php`, lancer `docker compose exec --user www-data php php admin/cli/upgrade.php --non-interactive`.
 
