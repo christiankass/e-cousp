@@ -32,6 +32,9 @@
         "hasinprogress": true,
         "inprogress": [{"title": "Système de Gestion des Incidents", "url": "#", "cover": 1, "hasprogress": true,
             "progress": 40, "badges": []}],
+        "hascertificates": true,
+        "certificates": [{"title": "Surveillance épidémiologique", "code": "7KQ2M-XH4PD", "date": "Obtenu le 12 octobre 2026",
+            "cover": 2, "downloadurl": "#", "verifyurl": "#", "linkedinurl": "#"}],
         "hascompleted": false,
         "hassuggestions": false
     }
@@ -76,6 +79,32 @@
         </div>
         {{/hasinprogress}}
     </section>
+
+    {{#hascertificates}}
+    <section class="ecousp-myspace-section" aria-labelledby="ecousp-certificates">
+        <h2 id="ecousp-certificates">{{#str}}myspace_certificates, local_ecousp{{/str}}</h2>
+        <ul class="ecousp-cert-list">
+            {{#certificates}}
+            <li class="ecousp-cert-item">
+                <div class="ecousp-cert-thumb ecousp-cover-{{cover}}" aria-hidden="true">
+                    {{#image}}<img src="{{image}}" alt="" loading="lazy">{{/image}}
+                </div>
+                <div class="ecousp-cert-body">
+                    <h3>{{{title}}}</h3>
+                    <p class="ecousp-cert-meta">{{date}}<span>{{#str}}myspace_certificate_number, local_ecousp, {{code}}{{/str}}</span></p>
+                    <p class="ecousp-cert-links">
+                        <a href="{{verifyurl}}">{{#str}}myspace_certificate_verify, local_ecousp{{/str}}</a>
+                        <a href="{{linkedinurl}}" target="_blank" rel="noopener">{{#str}}myspace_certificate_linkedin, local_ecousp{{/str}}</a>
+                    </p>
+                </div>
+                <div class="ecousp-cert-cta">
+                    <a class="btn btn-outline-primary" href="{{downloadurl}}">{{#pix}}t/download, core{{/pix}}{{#str}}certificate_download, local_ecousp{{/str}}</a>
+                </div>
+            </li>
+            {{/certificates}}
+        </ul>
+    </section>
+    {{/hascertificates}}
 
     {{#hassuggestions}}
     <section class="ecousp-myspace-section" aria-labelledby="ecousp-suggestions">

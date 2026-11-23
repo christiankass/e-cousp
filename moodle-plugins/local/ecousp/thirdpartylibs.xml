@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<libraries>
+  <library>
+    <location>fonts</location>
+    <name>Inter</name>
+    <description>Typeface of the certificates (static Regular and Bold instances, Latin subset).</description>
+    <version>4.0</version>
+    <license>OFL</license>
+    <licenseversion>1.1</licenseversion>
+    <repository>https://github.com/rsms/inter</repository>
+    <copyrights>
+      <copyright>2016 The Inter Project Authors</copyright>
+    </copyrights>
+  </library>
+</libraries>

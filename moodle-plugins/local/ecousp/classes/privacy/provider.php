@@ -27,10 +27,12 @@ use core_privacy\local\request\writer;
 /**
  * Privacy provider for local_ecousp.
  *
- * Review history and orders live in the course context, the audit log in the
- * system context. On deletion, records are anonymised (userid set to 0, free
- * text cleared) rather than removed, so that the validation history and the
- * financial records required by the institution stay complete.
+ * Review history, orders and certificates live in the course context, the audit
+ * log in the system context. On deletion, review and order records are anonymised
+ * (userid set to 0, free text cleared) rather than removed, so that the validation
+ * history and the financial records required by the institution stay complete.
+ * Certificates carry the holder's name, so they are deleted: their number then
+ * shows as unknown on the verification page.
  *
  * @package    local_ecousp
  * @copyright  2026 COUSP RDC
@@ -64,6 +66,14 @@ class provider implements
             'timecreated' => 'privacy:metadata:order:timecreated',
         ], 'privacy:metadata:order');
 
+        $collection->add_database_table('local_ecousp_certificate', [
+            'userid' => 'privacy:metadata:certificate:userid',
+            'courseid' => 'privacy:metadata:certificate:courseid',
+            'code' => 'privacy:metadata:certificate:code',
+            'fullname' => 'privacy:metadata:certificate:fullname',
+            'timecompleted' => 'privacy:metadata:certificate:timecompleted',
+        ], 'privacy:metadata:certificate');
+
         $collection->add_database_table('local_ecousp_audit', [
             'userid' => 'privacy:metadata:audit:userid',
             'action' => 'privacy:metadata:audit:action',
@@ -81,7 +91,7 @@ class provider implements
      */
     public static function get_contexts_for_userid(int $userid): contextlist {
         $contextlist = new contextlist();
-        foreach (['local_ecousp_review', 'local_ecousp_order'] as $table) {
+        foreach (['local_ecousp_review', 'local_ecousp_order', 'local_ecousp_certificate'] as $table) {
             $sql = "SELECT ctx.id
                       FROM {context} ctx
                       JOIN {{$table}} t ON t.courseid = ctx.instanceid AND ctx.contextlevel = :contextlevel
@@ -113,6 +123,11 @@ class provider implements
             $userlist->add_from_sql(
                 'userid',
                 'SELECT userid FROM {local_ecousp_order} WHERE courseid = :courseid AND userid > 0',
+                $params
+            );
+            $userlist->add_from_sql(
+                'userid',
+                'SELECT userid FROM {local_ecousp_certificate} WHERE courseid = :courseid',
                 $params
             );
         } else if ($context->contextlevel == CONTEXT_SYSTEM) {
@@ -156,6 +171,19 @@ class provider implements
                             'receiptnumber' => $o->receiptnumber,
                             'time' => transform::datetime($o->timecreated),
                         ], $orders))]
+                    );
+                }
+                $certificates = $DB->get_records('local_ecousp_certificate', $params, 'id');
+                if ($certificates) {
+                    writer::with_context($context)->export_data(
+                        [get_string('privacy:metadata:certificate', 'local_ecousp')],
+                        (object) ['certificates' => array_values(array_map(fn($c) => (object) [
+                            'code' => $c->code,
+                            'fullname' => $c->fullname,
+                            'course' => $c->coursename,
+                            'timecompleted' => transform::datetime($c->timecompleted),
+                            'revoked' => transform::yesno(!empty($c->timerevoked)),
+                        ], $certificates))]
                     );
                 }
             } else if ($context->contextlevel == CONTEXT_SYSTEM) {
@@ -226,6 +254,8 @@ class provider implements
             $DB->execute("UPDATE {local_ecousp_review} SET userid = 0, reviewcomment = ''
                            WHERE courseid = :courseid $usersql", $params);
             $DB->execute("UPDATE {local_ecousp_order} SET userid = 0
+                           WHERE courseid = :courseid $usersql", $params);
+            $DB->execute("DELETE FROM {local_ecousp_certificate}
                            WHERE courseid = :courseid $usersql", $params);
         } else if ($context->contextlevel == CONTEXT_SYSTEM) {
             $DB->execute("UPDATE {local_ecousp_audit} SET userid = 0, info = ''

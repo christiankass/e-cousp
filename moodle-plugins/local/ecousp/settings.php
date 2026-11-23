@@ -24,6 +24,14 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+// Certificate register, for managers even without site configuration rights.
+$ADMIN->add('reports', new admin_externalpage(
+    'local_ecousp_certificates',
+    get_string('certificates_register', 'local_ecousp'),
+    new moodle_url('/local/ecousp/certificates.php'),
+    'local/ecousp:managecertificates'
+));
+
 if ($hassiteconfig) {
     $settings = new admin_settingpage('local_ecousp', get_string('pluginname', 'local_ecousp'));
 
@@ -61,6 +69,38 @@ if ($hassiteconfig) {
         get_string('inactivitydays_desc', 'local_ecousp'),
         30,
         PARAM_INT
+    ));
+
+    $settings->add(new admin_setting_heading(
+        'local_ecousp/certificates',
+        get_string('settings_certificates', 'local_ecousp'),
+        get_string('settings_certificates_desc', 'local_ecousp')
+    ));
+
+    $settings->add(new admin_setting_configtextarea(
+        'local_ecousp/certissuer',
+        get_string('certissuer', 'local_ecousp'),
+        get_string('certissuer_desc', 'local_ecousp'),
+        get_string('certissuer_default', 'local_ecousp'),
+        PARAM_TEXT,
+        60,
+        3
+    ));
+
+    $settings->add(new admin_setting_configtext(
+        'local_ecousp/certsignatoryname',
+        get_string('certsignatoryname', 'local_ecousp'),
+        get_string('certsignatoryname_desc', 'local_ecousp'),
+        '',
+        PARAM_TEXT
+    ));
+
+    $settings->add(new admin_setting_configtext(
+        'local_ecousp/certsignatorytitle',
+        get_string('certsignatorytitle', 'local_ecousp'),
+        get_string('certsignatorytitle_desc', 'local_ecousp'),
+        get_string('certsignatorytitle_default', 'local_ecousp'),
+        PARAM_TEXT
     ));
 
     $ADMIN->add('localplugins', $settings);
