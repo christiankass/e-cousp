@@ -1,0 +1,63 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template paygw_ecousp/receipt
+
+    Printable receipt.
+
+    Example context (json):
+    {
+        "site": "e-COUSP RDC", "issuer": "COUSP RDC", "logo": false, "reference": "ECP-261124-ABC123",
+        "payer": "Amani Kabila", "payeremail": "a@example.org", "description": "Formation", "method": "M-Pesa",
+        "phone": "+243 81 ••• 4567", "amount": "USD 25.00", "status": "Payé", "statuskey": "success",
+        "issuccess": true, "date": "24/11/26, 10:12", "printed": "24/11/26, 10:20", "istest": true, "providerref": "SIM-1"
+    }
+}}
+<div class="paygw-ecousp">
+    <article class="paygw-ecousp-receipt">
+        <header class="paygw-ecousp-receipt-head">
+            {{#logo}}<img src="{{logo}}" alt="" class="paygw-ecousp-receipt-logo">{{/logo}}
+            <div>
+                <p class="paygw-ecousp-receipt-issuer">{{issuer}}</p>
+                <p class="paygw-ecousp-receipt-site">{{site}}</p>
+            </div>
+            <span class="paygw-ecousp-status paygw-ecousp-status-{{statuskey}}">{{status}}</span>
+        </header>
+        <h2 class="paygw-ecousp-receipt-title">{{#str}}receipt, paygw_ecousp{{/str}}</h2>
+        <p class="paygw-ecousp-mono">{{reference}}</p>
+        {{#istest}}<p class="paygw-ecousp-receipt-test">{{#str}}receipt_test, paygw_ecousp{{/str}}</p>{{/istest}}
+        <dl class="paygw-ecousp-lines">
+            <div><dt>{{#str}}col_payer, paygw_ecousp{{/str}}</dt><dd>{{payer}}<br><span class="paygw-ecousp-muted">{{payeremail}}</span></dd></div>
+            <div><dt>{{#str}}col_description, paygw_ecousp{{/str}}</dt><dd>{{description}}</dd></div>
+            <div><dt>{{#str}}col_method, paygw_ecousp{{/str}}</dt><dd>{{method}}{{#phone}}, {{phone}}{{/phone}}</dd></div>
+            <div><dt>{{#str}}col_date, paygw_ecousp{{/str}}</dt><dd>{{date}}</dd></div>
+            {{#providerref}}<div><dt>{{#str}}col_providerref, paygw_ecousp{{/str}}</dt><dd class="paygw-ecousp-mono">{{providerref}}</dd></div>{{/providerref}}
+            <div class="paygw-ecousp-total"><dt>{{#str}}col_amount, paygw_ecousp{{/str}}</dt><dd>{{amount}}</dd></div>
+        </dl>
+        <footer class="paygw-ecousp-receipt-foot">
+            <p>{{#str}}receipt_printed, paygw_ecousp, {{printed}}{{/str}}</p>
+            <button type="button" class="btn btn-outline-secondary paygw-ecousp-print" data-paygw-ecousp-print>{{#str}}receipt_print, paygw_ecousp{{/str}}</button>
+        </footer>
+    </article>
+</div>
+{{#js}}
+document.querySelectorAll('[data-paygw-ecousp-print]').forEach(function(button) {
+    button.addEventListener('click', function() {
+        window.print();
+    });
+});
+{{/js}}

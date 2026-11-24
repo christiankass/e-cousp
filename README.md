@@ -23,7 +23,7 @@ Sous Windows, lancer le script depuis Git Bash avec `MSYS_NO_PATHCONV=1 ./script
 | Service | Rôle |
 | --- | --- |
 | `web` | Nginx : fichiers statiques, transmission à PHP-FPM |
-| `php` | Moodle 4.5 LTS sous PHP 8.3 avec le plugin `local_ecousp` et le thème `theme_ecousp` |
+| `php` | Moodle 4.5 LTS sous PHP 8.3 avec le plugin `local_ecousp`, le moyen de paiement `paygw_ecousp` et le thème `theme_ecousp` |
 | `cron` | Tâches planifiées et asynchrones de Moodle (certificats, rappels, notifications) |
 | `db` | PostgreSQL 16 |
 | `redis` | Sessions et cache |
@@ -43,6 +43,7 @@ En développement, les dossiers `moodle-plugins/local/ecousp` et `moodle-plugins
 docker/                    Images Moodle (PHP-FPM) et Nginx, configuration
 moodle-plugins/local/ecousp Plugin COUSP
 moodle-plugins/theme/ecousp Thème COUSP (enfant de Boost)
+moodle-plugins/payment/gateway/ecousp Paiement par mobile money et carte
 scripts/install.sh         Installation initiale de la base
 docs/                      Architecture et décisions
 .github/workflows/ci.yml   Contrôles automatiques
@@ -92,6 +93,10 @@ Thème enfant de Boost, version 0.3.1, style « institutionnel clair » choisi s
 - **Pied de page** commun à toutes les pages : présentation, liens vers le catalogue, les formations de l'utilisateur, le support et la politique de conservation des données.
 - **Cartes de formation** : image ou couverture générée d'une teinte par thématique, thématique, titre, niveau et durée, accès (gratuit, payant, réservé) et langues.
 - **Réglages** (Administration > Apparence > Thèmes > e-COUSP) : photo de l'accueil (par exemple une équipe de riposte sur le terrain) et liste des partenaires, un par ligne. Sans photo, une illustration s'affiche ; sans partenaires, le bandeau est masqué.
+
+## Paiements `paygw_ecousp`
+
+Formations payantes par M-Pesa, Orange Money, Airtel Money ou carte bancaire, en mode test par défaut (aucun argent ne circule) et prêtes pour CinetPay. Le prix se fixe dans la fiche catalogue de la formation ; l'apprenant paie depuis la fiche de présentation, reçoit un reçu et retrouve ses paiements dans « Mon espace ». Registre des paiements dans Administration du site > Rapports. Détails, passage aux paiements réels et sécurité : [docs/paiements.md](docs/paiements.md). Données d'exemple : `local/ecousp/cli/demo_payments.php`.
 
 ## Plugin `local_ecousp`
 

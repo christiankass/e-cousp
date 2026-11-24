@@ -147,6 +147,13 @@ class catalogue {
         $badges = [
             ['text' => get_string('accesstype_' . $course->accesstype, 'local_ecousp'), 'kind' => $course->accesstype],
         ];
+        $price = in_array($course->accesstype, pricing::PAID_ACCESS, true) ? pricing::get_price_label((int) $course->id) : null;
+        if ($price !== null && $course->accesstype === 'paid') {
+            // The price says more than the word "Paid".
+            $badges[0]['text'] = $price;
+        } else if ($price !== null) {
+            $badges[] = ['text' => $price, 'kind' => 'paid'];
+        }
         if ($course->languages) {
             $badges[] = ['text' => get_string('languages_' . str_replace(',', '', $course->languages), 'local_ecousp'),
                 'kind' => 'neutral'];
@@ -174,6 +181,7 @@ class catalogue {
             'isnew' => !empty($course->timemodified) && $course->timemodified > time() - 30 * DAYSECS,
             'badges' => $badges,
             'meta' => implode(' · ', $meta),
+            'price' => $price ?? false,
         ];
     }
 

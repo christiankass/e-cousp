@@ -1,0 +1,92 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template paygw_ecousp/checkout
+
+    Checkout: choice of mobile money or card, then confirmation.
+
+    Example context (json):
+    {
+        "actionurl": "#", "sesskey": "abc", "component": "enrol_fee", "paymentarea": "fee", "itemid": 3,
+        "description": "Formation", "title": "Prévention et contrôle des infections", "image": false,
+        "price": "USD 25.00", "total": "USD 25.00", "hassurcharge": false, "surcharge": "0 %",
+        "methods": [{"key": "mpesa", "label": "M-Pesa", "hint": "Vodacom", "checked": true, "ismobile": true}],
+        "hasmobile": true, "phone": "", "email": "a@example.org",
+        "errormethod": false, "errorphone": false, "errorform": false, "istest": true, "backurl": "#"
+    }
+}}
+<div class="paygw-ecousp">
+    {{#istest}}{{> paygw_ecousp/test_notice }}{{/istest}}
+    <div class="paygw-ecousp-checkout">
+        <form class="paygw-ecousp-form" method="post" action="{{actionurl}}" novalidate>
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <input type="hidden" name="component" value="{{component}}">
+            <input type="hidden" name="paymentarea" value="{{paymentarea}}">
+            <input type="hidden" name="itemid" value="{{itemid}}">
+            <input type="hidden" name="description" value="{{description}}">
+
+            <h2 class="paygw-ecousp-h2">{{#str}}checkout_choose, paygw_ecousp{{/str}}</h2>
+            {{#errorform}}<div class="alert alert-danger" role="alert">{{errorform}}</div>{{/errorform}}
+            <fieldset class="paygw-ecousp-methods">
+                <legend class="sr-only">{{#str}}methods, paygw_ecousp{{/str}}</legend>
+                {{#methods}}
+                <label class="paygw-ecousp-method">
+                    <input type="radio" name="method" value="{{key}}" {{#checked}}checked{{/checked}} {{#ismobile}}data-mobile="1"{{/ismobile}}>
+                    <span class="paygw-ecousp-method-body">
+                        <span class="paygw-ecousp-method-name">{{label}}</span>
+                        <span class="paygw-ecousp-method-hint">{{hint}}</span>
+                    </span>
+                </label>
+                {{/methods}}
+            </fieldset>
+            {{#errormethod}}<p class="paygw-ecousp-error" role="alert">{{errormethod}}</p>{{/errormethod}}
+
+            {{#hasmobile}}
+            <div class="paygw-ecousp-field paygw-ecousp-phone">
+                <label for="paygw-ecousp-phone">{{#str}}phone, paygw_ecousp{{/str}}</label>
+                <input type="tel" id="paygw-ecousp-phone" name="phone" value="{{phone}}" class="form-control{{#errorphone}} is-invalid{{/errorphone}}"
+                    inputmode="tel" autocomplete="tel" aria-describedby="paygw-ecousp-phone-help">
+                <p id="paygw-ecousp-phone-help" class="paygw-ecousp-help">{{#str}}phone_help, paygw_ecousp{{/str}}</p>
+                {{#errorphone}}<p class="paygw-ecousp-error" role="alert">{{errorphone}}</p>{{/errorphone}}
+            </div>
+            {{/hasmobile}}
+            <p class="paygw-ecousp-cardnote">{{#str}}card_note, paygw_ecousp{{/str}}</p>
+
+            <button type="submit" class="btn btn-primary btn-lg paygw-ecousp-pay">{{#str}}paynow, paygw_ecousp, {{total}}{{/str}}</button>
+            <p class="paygw-ecousp-help">{{#str}}checkout_receipt, paygw_ecousp, {{email}}{{/str}}</p>
+            <a class="paygw-ecousp-back" href="{{backurl}}">{{#str}}checkout_back, paygw_ecousp{{/str}}</a>
+        </form>
+
+        <aside class="paygw-ecousp-summary" aria-labelledby="paygw-ecousp-summary-title">
+            {{#image}}<img class="paygw-ecousp-summary-image" src="{{image}}" alt="">{{/image}}
+            <div class="paygw-ecousp-summary-body">
+                <h2 id="paygw-ecousp-summary-title" class="paygw-ecousp-summary-label">{{#str}}summary, paygw_ecousp{{/str}}</h2>
+                <p class="paygw-ecousp-summary-title">{{title}}</p>
+                <dl class="paygw-ecousp-lines">
+                    <div><dt>{{#str}}summary_price, paygw_ecousp{{/str}}</dt><dd>{{price}}</dd></div>
+                    {{#hassurcharge}}<div><dt>{{#str}}summary_fees, paygw_ecousp, {{surcharge}}{{/str}}</dt><dd></dd></div>{{/hassurcharge}}
+                    <div class="paygw-ecousp-total"><dt>{{#str}}summary_total, paygw_ecousp{{/str}}</dt><dd>{{total}}</dd></div>
+                </dl>
+                <ul class="paygw-ecousp-assurances">
+                    <li>{{#str}}assurance_access, paygw_ecousp{{/str}}</li>
+                    <li>{{#str}}assurance_certificate, paygw_ecousp{{/str}}</li>
+                    <li>{{#str}}assurance_secure, paygw_ecousp{{/str}}</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</div>

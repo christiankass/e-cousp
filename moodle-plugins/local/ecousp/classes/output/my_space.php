@@ -224,7 +224,28 @@ class my_space implements renderable, templatable {
             'completed' => $completed,
             'hassuggestions' => !empty($suggestions),
             'suggestions' => $suggestions,
+            'haspayments' => !empty($payments = $this->payments()),
+            'payments' => $payments,
         ];
+    }
+
+    /**
+     * Payments of the learner (mobile money and card), newest first.
+     *
+     * @return array
+     */
+    protected function payments(): array {
+        if (!class_exists('\\paygw_ecousp\\transaction')) {
+            return [];
+        }
+        $rows = [];
+        foreach (\paygw_ecousp\transaction::get_for_user($this->userid) as $tx) {
+            if (count($rows) >= 20) {
+                break;
+            }
+            $rows[] = $tx->export();
+        }
+        return $rows;
     }
 
     /**

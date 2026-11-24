@@ -43,5 +43,7 @@ docker compose exec -T --user www-data php php admin/cli/cfg.php --name=register
 docker compose exec -T --user www-data php php admin/cli/cfg.php --name=defaulthomepage --set=0
 docker compose exec -T --user www-data php php admin/cli/cfg.php --name=frontpage --set=
 docker compose exec -T --user www-data php php admin/cli/cfg.php --name=frontpageloggedin --set=
+# Paiements des formations : passerelle e-COUSP, inscription après paiement, compte en mode test.
+docker compose exec -T --user www-data php php payment/gateway/ecousp/cli/setup.php
 
 echo "Installation terminée : ${MOODLE_WWWROOT}"

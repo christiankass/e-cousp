@@ -17,6 +17,7 @@
 namespace local_ecousp\output;
 
 use local_ecousp\catalogue;
+use local_ecousp\pricing;
 use moodle_url;
 use renderable;
 use renderer_base;
@@ -55,10 +56,18 @@ class course_page implements renderable, templatable {
         $context = \context_course::instance($course->id);
         $card = catalogue::export_card($this->course);
         $enrolled = $this->userid && is_enrolled($context, $this->userid, '', true);
+        $pricenote = false;
 
         if ($enrolled) {
             $action = ['label' => get_string('continuecourse', 'local_ecousp'),
                 'url' => (new moodle_url('/course/view.php', ['id' => $course->id]))->out(false)];
+        } else if (
+            in_array($this->course->accesstype, pricing::PAID_ACCESS, true)
+                && ($fee = pricing::get_fee($course->id))
+        ) {
+            $action = ['label' => get_string('enrolpaid', 'local_ecousp'),
+                'url' => pricing::get_pay_url($fee, $card['title'])->out(false)];
+            $pricenote = get_string('enrolpaid_note', 'local_ecousp');
         } else if (in_array($this->course->accesstype, catalogue::PUBLIC_ACCESS, true)) {
             $label = $this->course->accesstype === 'free' ? 'enrolfree' : 'enrolnow';
             $action = ['label' => get_string($label, 'local_ecousp'),
@@ -97,6 +106,7 @@ class course_page implements renderable, templatable {
             'description' => $summary,
             'targetaudience' => $audience !== '' ? format_text($audience, FORMAT_PLAIN) : false,
             'action' => $action,
+            'pricenote' => $pricenote,
             'privatemessage' => !$action,
             'learners' => $learners
                 ? get_string($learners == 1 ? 'learnercount_one' : 'learnercount', 'local_ecousp', $learners)

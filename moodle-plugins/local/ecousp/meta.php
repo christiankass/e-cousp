@@ -49,6 +49,10 @@ $form->set_data([
     'duration' => $meta->durationminutes * MINSECS,
     'targetaudience' => $meta->targetaudience,
 ]);
+$fee = $DB->get_records('enrol', ['courseid' => $course->id, 'enrol' => 'fee'], 'sortorder, id', '*', 0, 1);
+if ($fee = reset($fee)) {
+    $form->set_data(['cost' => format_float((float) $fee->cost, 2), 'currency' => $fee->currency]);
+}
 
 if ($form->is_cancelled()) {
     redirect(new moodle_url('/course/view.php', ['id' => $course->id]));
@@ -62,6 +66,12 @@ if ($form->is_cancelled()) {
         'durationminutes' => (int) round($data->duration / MINSECS),
         'targetaudience' => $data->targetaudience,
     ]);
+    \local_ecousp\pricing::apply(
+        $course->id,
+        $data->accesstype,
+        (float) unformat_float($data->cost ?? '0', true),
+        $data->currency ?? 'USD'
+    );
     redirect($url, get_string('changessaved'), null, \core\output\notification::NOTIFY_SUCCESS);
 }
 

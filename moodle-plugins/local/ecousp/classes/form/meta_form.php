@@ -50,6 +50,16 @@ class meta_form extends \moodleform {
         $mform->addHelpButton('accesstype', 'accesstype', 'local_ecousp');
         $mform->addHelpButton('confidentiality', 'confidentiality', 'local_ecousp');
 
+        // Price of paid courses, stored in the "Enrolment on payment" method.
+        $price = [
+            $mform->createElement('text', 'cost', get_string('price', 'local_ecousp'), ['size' => 8, 'inputmode' => 'decimal']),
+            $mform->createElement('select', 'currency', get_string('currency'), \local_ecousp\pricing::get_currency_options()),
+        ];
+        $mform->addGroup($price, 'pricegroup', get_string('price', 'local_ecousp'), ' ', false);
+        $mform->setType('cost', PARAM_RAW_TRIMMED);
+        $mform->addHelpButton('pricegroup', 'price', 'local_ecousp');
+        $mform->hideIf('pricegroup', 'accesstype', 'in', ['free', 'private']);
+
         $mform->addElement(
             'duration',
             'duration',
@@ -75,6 +85,17 @@ class meta_form extends \moodleform {
         foreach (['languages', 'accesstype', 'modality', 'difficulty', 'confidentiality'] as $field) {
             if (!in_array($data[$field] ?? '', catalogue::OPTIONS[$field], true)) {
                 $errors[$field] = get_string('invaliddata', 'error');
+            }
+        }
+        if (in_array($data['accesstype'] ?? '', \local_ecousp\pricing::PAID_ACCESS, true)) {
+            $cost = unformat_float($data['cost'] ?? '', true);
+            if ($cost === false || $cost === null || $cost <= 0) {
+                $errors['pricegroup'] = get_string('price_required', 'local_ecousp');
+            } else if (
+                !\local_ecousp\pricing::get_default_account_id()
+                    && !\local_ecousp\pricing::get_fee((int) $data['id'])
+            ) {
+                $errors['pricegroup'] = get_string('price_noaccount', 'local_ecousp');
             }
         }
         return $errors;

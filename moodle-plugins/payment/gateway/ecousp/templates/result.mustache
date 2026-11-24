@@ -1,0 +1,59 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template paygw_ecousp/result
+
+    Outcome of a payment.
+
+    Example context (json):
+    {
+        "heading": "Paiement confirmé", "lead": "Votre inscription est faite.", "statuskey": "success",
+        "issuccess": true, "ispending": false, "isfailed": false, "message": false,
+        "reference": "ECP-261124-ABC123", "amount": "USD 25.00", "method": "M-Pesa", "description": "Formation",
+        "date": "24/11/26, 10:12", "istest": true, "providerref": "SIM-1", "phone": false,
+        "successurl": "#", "receipturl": "#", "retryurl": "#", "refreshurl": "#", "historyurl": "#"
+    }
+}}
+<div class="paygw-ecousp">
+    {{#istest}}{{> paygw_ecousp/test_notice }}{{/istest}}
+    <section class="paygw-ecousp-result paygw-ecousp-result-{{statuskey}}">
+        <span class="paygw-ecousp-status paygw-ecousp-status-{{statuskey}}">{{status}}</span>
+        <h2 class="paygw-ecousp-result-title">{{heading}}</h2>
+        <p class="paygw-ecousp-result-lead">{{lead}}</p>
+        {{#message}}<p class="paygw-ecousp-error">{{message}}</p>{{/message}}
+        <dl class="paygw-ecousp-lines">
+            <div><dt>{{#str}}col_description, paygw_ecousp{{/str}}</dt><dd>{{description}}</dd></div>
+            <div><dt>{{#str}}col_method, paygw_ecousp{{/str}}</dt><dd>{{method}}{{#phone}}, {{phone}}{{/phone}}</dd></div>
+            <div><dt>{{#str}}col_reference, paygw_ecousp{{/str}}</dt><dd class="paygw-ecousp-mono">{{reference}}</dd></div>
+            <div><dt>{{#str}}col_date, paygw_ecousp{{/str}}</dt><dd>{{date}}</dd></div>
+            <div class="paygw-ecousp-total"><dt>{{#str}}col_amount, paygw_ecousp{{/str}}</dt><dd>{{amount}}</dd></div>
+        </dl>
+        <div class="paygw-ecousp-result-actions">
+            {{#issuccess}}
+            <a class="btn btn-primary btn-lg" href="{{successurl}}">{{#str}}result_start, paygw_ecousp{{/str}}</a>
+            <a class="btn btn-outline-secondary" href="{{receipturl}}">{{#str}}result_receipt, paygw_ecousp{{/str}}</a>
+            {{/issuccess}}
+            {{#ispending}}
+            <a class="btn btn-primary btn-lg" href="{{refreshurl}}">{{#str}}result_refresh, paygw_ecousp{{/str}}</a>
+            {{/ispending}}
+            {{#isfailed}}
+            <a class="btn btn-primary btn-lg" href="{{retryurl}}">{{#str}}result_retry, paygw_ecousp{{/str}}</a>
+            {{/isfailed}}
+            {{#historyurl}}<a class="btn btn-link" href="{{historyurl}}">{{#str}}result_history, paygw_ecousp{{/str}}</a>{{/historyurl}}
+        </div>
+    </section>
+</div>
