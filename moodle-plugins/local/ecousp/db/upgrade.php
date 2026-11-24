@@ -105,5 +105,18 @@ function xmldb_local_ecousp_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026112300, 'local', 'ecousp');
     }
 
+    if ($oldversion < 2026112401) {
+        // Signatory of the certificates: Christian Ngandu, coordinator of the COUSP.
+        // Values already changed by an administrator are kept.
+        if (trim((string) get_config('local_ecousp', 'certsignatoryname')) === '') {
+            set_config('certsignatoryname', 'Christian Ngandu', 'local_ecousp');
+        }
+        $title = trim((string) get_config('local_ecousp', 'certsignatorytitle'));
+        if ($title === '' || $title === 'Direction du COUSP, INSP') {
+            set_config('certsignatorytitle', 'Coordonnateur du COUSP, INSP', 'local_ecousp');
+        }
+        upgrade_plugin_savepoint(true, 2026112401, 'local', 'ecousp');
+    }
+
     return true;
 }

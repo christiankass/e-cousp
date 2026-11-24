@@ -91,7 +91,7 @@ if ($hassiteconfig) {
         'local_ecousp/certsignatoryname',
         get_string('certsignatoryname', 'local_ecousp'),
         get_string('certsignatoryname_desc', 'local_ecousp'),
-        '',
+        get_string('certsignatoryname_default', 'local_ecousp'),
         PARAM_TEXT
     ));
 

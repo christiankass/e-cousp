@@ -335,7 +335,8 @@ class certificate_pdf {
         // Signatory.
         $signy = 186;
         $pdf->Line($left, $signy, $left + 72, $signy, ['width' => 0.3, 'color' => self::INK]);
-        $name = trim((string) get_config('local_ecousp', 'certsignatoryname'));
+        $name = get_config('local_ecousp', 'certsignatoryname');
+        $name = trim($name === false ? $this->str('certsignatoryname_default', 'fr') : (string) $name);
         $title = trim((string) get_config('local_ecousp', 'certsignatorytitle')) ?: $this->str('certsignatorytitle_default', 'fr');
         $y = $signy + 2.5;
         if ($name !== '') {

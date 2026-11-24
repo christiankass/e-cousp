@@ -101,9 +101,10 @@ $string['certissuer_default'] = 'Institut national de santé publique (INSP)
 Centre des opérations d\'urgence de santé publique, RDC';
 $string['certissuer_desc'] = 'Imprimé en haut du certificat, à côté du logo. Première ligne en gras, les suivantes en dessous.';
 $string['certsignatoryname'] = 'Nom du signataire';
+$string['certsignatoryname_default'] = 'Christian Ngandu';
 $string['certsignatoryname_desc'] = 'Imprimé sous la ligne de signature. Laisser vide pour n\'imprimer que la fonction.';
 $string['certsignatorytitle'] = 'Fonction du signataire';
-$string['certsignatorytitle_default'] = 'Direction du COUSP, INSP';
+$string['certsignatorytitle_default'] = 'Coordonnateur du COUSP, INSP';
 $string['certsignatorytitle_desc'] = 'Imprimée sous la ligne de signature.';
 $string['cohortdescription'] = 'Apprenants dont la province du profil est {$a}. Rempli automatiquement par e-COUSP à partir du profil : changer la province dans le profil, pas ici.';
 $string['cohortname'] = 'Province : {$a}';
