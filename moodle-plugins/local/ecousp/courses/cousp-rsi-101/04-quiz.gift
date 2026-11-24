@@ -1,0 +1,37 @@
+// Quiz du module 4 : Capacités essentielles, SPAR et JEE.
+
+::R4-Q1 SPAR::Quel outil de suivi du RSI est obligatoire chaque année pour tous les États Parties ?{
+=Le rapport annuel d'autoévaluation (SPAR)
+~L'évaluation externe conjointe (JEE)
+~La revue après action
+~L'exercice de simulation grandeur nature
+####Le SPAR est obligatoire (article 54). La JEE, la revue après action et les exercices sont volontaires.
+}
+
+::R4-Q2 JEE::Dans l'évaluation externe conjointe, un score de 5 signifie…{
+=une capacité durable
+~aucune capacité
+~une capacité en cours de développement
+~que le domaine n'a pas été évalué
+####L'échelle va de 1 (aucune capacité) à 5 (capacité durable).
+}
+
+::R4-Q3 Points d'entrée::Les capacités requises aux ports, aéroports et postes-frontières désignés sont décrites…{
+=dans l'annexe 1B du RSI
+~dans l'annexe 2 du RSI
+~uniquement dans les règles de l'Organisation de l'aviation civile internationale
+~dans aucun texte : chaque pays décide seul
+####L'annexe 1A porte sur la surveillance et l'action ; l'annexe 1B sur les points d'entrée désignés.
+}
+
+::R4-Q4 Plan national::Les recommandations issues de la JEE et des revues après action alimentent principalement…{
+=le plan d'action national pour la sécurité sanitaire
+~le budget de l'OMS
+~la liste des maladies toujours notifiables
+~les recommandations temporaires
+####Le plan d'action national pour la sécurité sanitaire est pluriannuel, chiffré et piloté par le gouvernement.
+}
+
+::R4-Q5 Complémentarité::Le SPAR et la JEE suffisent à savoir comment les capacités fonctionnent pendant une vraie riposte.{FALSE
+####Faux. Ils mesurent les capacités en entretien et sur pièces ; la revue après action et les exercices montrent leur fonctionnement réel.
+}

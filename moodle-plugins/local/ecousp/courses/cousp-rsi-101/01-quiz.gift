@@ -1,0 +1,37 @@
+// Quiz du module 1 : Origine, objet et principes du RSI.
+
+::R1-Q1 Entrée en vigueur::En quelle année le RSI (2005) est-il entré en vigueur ?{
+=2007
+~2005
+~1969
+~2016
+####Adopté le 23 mai 2005, il est entré en vigueur le 15 juin 2007.
+}
+
+::R1-Q2 Objet::Selon l'article 2, le RSI cherche à protéger la santé publique…{
+=par des mesures proportionnées aux risques, en évitant les entraves inutiles au trafic et au commerce internationaux
+~en fermant les frontières dès qu'une épidémie est signalée
+~en confiant à l'OMS la gestion directe des épidémies dans chaque pays
+~en limitant la surveillance à une liste de six maladies
+####Proportionnalité et équilibre entre santé publique et circulation des personnes et des biens : c'est le cœur de l'article 2.
+}
+
+::R1-Q3 Tous risques::Le RSI (2005) ne concerne que les maladies infectieuses.{FALSE
+####Faux. Il couvre tout danger important pour la santé humaine, quelle qu'en soit l'origine : biologique, chimique, radiologique ou nucléaire.
+}
+
+::R1-Q4 Principes::Lequel de ces principes figure à l'article 3 du RSI ?{
+=Le respect de la dignité, des droits de l'homme et des libertés fondamentales des personnes
+~La priorité absolue donnée au commerce international
+~L'obligation de fermer les frontières en cas d'urgence
+~La confidentialité totale des événements vis-à-vis de l'OMS
+####La mise en œuvre se fait dans le plein respect de la dignité, des droits de l'homme et des libertés fondamentales.
+}
+
+::R1-Q5 Amendements 2024::Quand les amendements au RSI adoptés en 2024 sont-ils entrés en vigueur ?{
+=Le 19 septembre 2025
+~Le 1er juin 2024
+~Le 1er janvier 2027
+~Ils ne sont pas encore en vigueur
+####Adoptés le 1er juin 2024, ils sont entrés en vigueur le 19 septembre 2025 pour les États Parties qui ne les ont pas rejetés.
+}

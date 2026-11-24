@@ -1,0 +1,82 @@
+{
+    "shortname": "COUSP-RSI-101",
+    "idnumber": "ecousp-rsi-101",
+    "fullname": "Le Règlement sanitaire international (2005) : l'essentiel",
+    "category": "Préparation et RSI",
+    "status": "published",
+    "lang": "fr",
+    "image": "couverture.jpg",
+    "summary": "<p>Ce que le Règlement sanitaire international (2005) exige des États : évaluer et notifier les événements, maintenir des capacités essentielles, respecter les droits des personnes. Le cours intègre les amendements de 2024, entrés en vigueur le 19 septembre 2025, dont la nouvelle notion d'urgence pandémique.</p><p>Cinq modules, un quiz par module et une évaluation finale avec cas pratiques sur l'instrument de décision de l'annexe 2. Certificat délivré après réussite de l'ensemble.</p>",
+    "catalogue": {
+        "access": "paid",
+        "languages": "fr",
+        "modality": "online",
+        "difficulty": "intermediate",
+        "hours": 5,
+        "audience": "Points focaux RSI, équipes de surveillance et des points d'entrée, cadres des COUSP, partenaires et étudiants en santé publique, en RDC et à l'international."
+    },
+    "price": {"amount": 10, "currency": "USD"},
+    "sections": [
+        {
+            "name": "Bienvenue",
+            "activities": [
+                {"type": "page", "idnumber": "rsi-00-presentation", "name": "Présentation du cours", "file": "00-presentation.html"}
+            ]
+        },
+        {
+            "name": "Module 1 : Origine et objet du RSI",
+            "summary": "<p>Pourquoi un règlement international, ce qu'il couvre et à qui il s'applique.</p>",
+            "activities": [
+                {"type": "page", "idnumber": "rsi-01-lecon", "name": "Leçon 1 : Origine, objet et principes", "file": "01-lecon.html"},
+                {"type": "quiz", "idnumber": "rsi-01-quiz", "name": "Quiz du module 1", "gift": "01-quiz.gift", "passpercent": 60, "intro": "<p>5 questions. Seuil de réussite : 60 %. Tentatives illimitées.</p>"}
+            ]
+        },
+        {
+            "name": "Module 2 : Évaluer et notifier",
+            "summary": "<p>Le point focal national RSI, l'instrument de décision de l'annexe 2 et la vérification.</p>",
+            "activities": [
+                {"type": "page", "idnumber": "rsi-02-lecon", "name": "Leçon 2 : Le point focal, l'annexe 2 et la notification", "file": "02-lecon.html"},
+                {"type": "quiz", "idnumber": "rsi-02-quiz", "name": "Quiz du module 2", "gift": "02-quiz.gift", "passpercent": 60, "intro": "<p>6 questions. Seuil de réussite : 60 %. Tentatives illimitées.</p>"}
+            ]
+        },
+        {
+            "name": "Module 3 : USPPI et urgence pandémique",
+            "summary": "<p>Comment l'OMS détermine une urgence de santé publique de portée internationale, et ce qui change avec les amendements de 2024.</p>",
+            "activities": [
+                {"type": "page", "idnumber": "rsi-03-lecon", "name": "Leçon 3 : USPPI, comité d'urgence et urgence pandémique", "file": "03-lecon.html"},
+                {"type": "quiz", "idnumber": "rsi-03-quiz", "name": "Quiz du module 3", "gift": "03-quiz.gift", "passpercent": 60, "intro": "<p>5 questions. Seuil de réussite : 60 %. Tentatives illimitées.</p>"}
+            ]
+        },
+        {
+            "name": "Module 4 : Capacités essentielles et suivi",
+            "summary": "<p>Les capacités que chaque État doit maintenir et les outils qui les mesurent.</p>",
+            "activities": [
+                {"type": "page", "idnumber": "rsi-04-lecon", "name": "Leçon 4 : Capacités essentielles, SPAR et JEE", "file": "04-lecon.html"},
+                {"type": "quiz", "idnumber": "rsi-04-quiz", "name": "Quiz du module 4", "gift": "04-quiz.gift", "passpercent": 60, "intro": "<p>5 questions. Seuil de réussite : 60 %. Tentatives illimitées.</p>"}
+            ]
+        },
+        {
+            "name": "Module 5 : Voyages, points d'entrée et droits",
+            "summary": "<p>Mesures de santé publique, points d'entrée, certificat de vaccination et droits des voyageurs.</p>",
+            "activities": [
+                {"type": "page", "idnumber": "rsi-05-lecon", "name": "Leçon 5 : Voyages, commerce et droits des personnes", "file": "05-lecon.html"},
+                {"type": "quiz", "idnumber": "rsi-05-quiz", "name": "Quiz du module 5", "gift": "05-quiz.gift", "passpercent": 60, "intro": "<p>5 questions. Seuil de réussite : 60 %. Tentatives illimitées.</p>"}
+            ]
+        },
+        {
+            "name": "Évaluation finale",
+            "summary": "<p>15 questions, dont des cas pratiques sur l'annexe 2. Seuil de réussite : 70 %, trois tentatives.</p>",
+            "activities": [
+                {"type": "quiz", "idnumber": "rsi-06-final", "name": "Évaluation finale", "gift": "06-evaluation-finale.gift", "passpercent": 70, "attempts": 3, "timelimitminutes": 40, "questionsperpage": 2, "intro": "<p>15 questions, 40 minutes, trois tentatives. Seuil de réussite : 70 %. La meilleure note est retenue.</p>"}
+            ]
+        },
+        {
+            "name": "Ressources",
+            "activities": [
+                {"type": "page", "idnumber": "rsi-07-sources", "name": "Sources et textes de référence", "file": "07-sources.html", "required": false},
+                {"type": "url", "idnumber": "rsi-07-texte", "name": "OMS : texte du RSI (2005), 3e édition", "url": "https://www.who.int/fr/publications-detail/9789241580496", "required": false},
+                {"type": "url", "idnumber": "rsi-07-amendements", "name": "OMS : texte consolidé avec les amendements de 2014, 2022 et 2024 (PDF)", "url": "https://apps.who.int/gb/bd/pdf_files/IHR_2014-2022-2024-fr.pdf", "required": false}
+            ]
+        }
+    ]
+}

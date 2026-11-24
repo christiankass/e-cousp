@@ -1,0 +1,82 @@
+{
+    "shortname": "COUSP-SGI-101",
+    "idnumber": "ecousp-sgi-101",
+    "fullname": "Le COUSP et le Système de gestion des incidents : les fondamentaux",
+    "category": "Gestion des incidents",
+    "status": "published",
+    "lang": "fr",
+    "image": "couverture.jpg",
+    "summary": "<p>Comprendre à quoi sert un Centre des Opérations d'Urgences de Santé Publique (COUSP), comment il s'organise selon le Système de gestion des incidents (SGI) et comment il passe de la veille à la riposte, puis à la désactivation.</p><p>Le cours suit le Cadre de l'OMS pour les centres d'opérations d'urgence de santé publique (2015) et le Règlement sanitaire international (2005). Cinq modules courts, un quiz à la fin de chaque module, une étude de cas et une évaluation finale. Le certificat est délivré après réussite de tous les quiz et de l'évaluation finale.</p>",
+    "catalogue": {
+        "access": "free",
+        "languages": "fr",
+        "modality": "online",
+        "difficulty": "beginner",
+        "hours": 6,
+        "audience": "Personnel des COUSP national et provinciaux, nouveaux membres des équipes de riposte, partenaires appelés à travailler avec un COUSP, en RDC et à l'international."
+    },
+    "sections": [
+        {
+            "name": "Bienvenue",
+            "activities": [
+                {"type": "page", "idnumber": "sgi-00-presentation", "name": "Présentation du cours", "file": "00-presentation.html"}
+            ]
+        },
+        {
+            "name": "Module 1 : Pourquoi un COUSP",
+            "summary": "<p>Les urgences de santé publique, les obligations du RSI (2005) et la raison d'être d'un centre des opérations.</p>",
+            "activities": [
+                {"type": "page", "idnumber": "sgi-01-lecon", "name": "Leçon 1 : Urgences de santé publique et rôle du COUSP", "file": "01-lecon.html"},
+                {"type": "quiz", "idnumber": "sgi-01-quiz", "name": "Quiz du module 1", "gift": "01-quiz.gift", "passpercent": 60, "intro": "<p>5 questions. Seuil de réussite : 60 %. Tentatives illimitées.</p>"}
+            ]
+        },
+        {
+            "name": "Module 2 : Le Système de gestion des incidents",
+            "summary": "<p>Les principes du SGI, ses cinq fonctions et la chaîne de commandement.</p>",
+            "activities": [
+                {"type": "page", "idnumber": "sgi-02-lecon", "name": "Leçon 2 : Principes et fonctions du SGI", "file": "02-lecon.html"},
+                {"type": "quiz", "idnumber": "sgi-02-quiz", "name": "Quiz du module 2", "gift": "02-quiz.gift", "passpercent": 60, "intro": "<p>6 questions. Seuil de réussite : 60 %. Tentatives illimitées.</p>"}
+            ]
+        },
+        {
+            "name": "Module 3 : Activer le COUSP et conduire la riposte",
+            "summary": "<p>Modes de fonctionnement, décision d'activation, plan d'action de l'incident et cycle opérationnel.</p>",
+            "activities": [
+                {"type": "page", "idnumber": "sgi-03-lecon", "name": "Leçon 3 : Activation et cycle opérationnel", "file": "03-lecon.html"},
+                {"type": "quiz", "idnumber": "sgi-03-quiz", "name": "Quiz du module 3", "gift": "03-quiz.gift", "passpercent": 60, "intro": "<p>6 questions. Seuil de réussite : 60 %. Tentatives illimitées.</p>"}
+            ]
+        },
+        {
+            "name": "Module 4 : Information, communication et partenaires",
+            "summary": "<p>Gérer l'information, produire un rapport de situation, communiquer et coordonner les partenaires.</p>",
+            "activities": [
+                {"type": "page", "idnumber": "sgi-04-lecon", "name": "Leçon 4 : Information, communication et coordination", "file": "04-lecon.html"},
+                {"type": "quiz", "idnumber": "sgi-04-quiz", "name": "Quiz du module 4", "gift": "04-quiz.gift", "passpercent": 60, "intro": "<p>5 questions. Seuil de réussite : 60 %. Tentatives illimitées.</p>"}
+            ]
+        },
+        {
+            "name": "Module 5 : Se préparer, s'exercer, apprendre",
+            "summary": "<p>Plans et procédures, exercices de simulation, revue après action et désactivation.</p>",
+            "activities": [
+                {"type": "page", "idnumber": "sgi-05-lecon", "name": "Leçon 5 : Préparation, exercices et désactivation", "file": "05-lecon.html"},
+                {"type": "quiz", "idnumber": "sgi-05-quiz", "name": "Quiz du module 5", "gift": "05-quiz.gift", "passpercent": 60, "intro": "<p>5 questions. Seuil de réussite : 60 %. Tentatives illimitées.</p>"}
+            ]
+        },
+        {
+            "name": "Évaluation finale",
+            "summary": "<p>Lisez l'étude de cas, puis passez l'évaluation finale. Seuil de réussite : 70 %, trois tentatives.</p>",
+            "activities": [
+                {"type": "page", "idnumber": "sgi-06-cas", "name": "Étude de cas : flambée de choléra dans la zone de santé de Kaloba", "file": "06-etude-de-cas.html"},
+                {"type": "quiz", "idnumber": "sgi-06-final", "name": "Évaluation finale", "gift": "06-evaluation-finale.gift", "passpercent": 70, "attempts": 3, "timelimitminutes": 40, "questionsperpage": 2, "intro": "<p>15 questions, 40 minutes, trois tentatives. Seuil de réussite : 70 %. La meilleure note est retenue.</p>"}
+            ]
+        },
+        {
+            "name": "Ressources",
+            "activities": [
+                {"type": "page", "idnumber": "sgi-07-sources", "name": "Sources et lectures complémentaires", "file": "07-sources.html", "required": false},
+                {"type": "url", "idnumber": "sgi-07-cadre-oms", "name": "OMS : Cadre pour un centre d'opérations d'urgence de santé publique (2015)", "url": "https://www.who.int/publications/i/item/framework-for-a-public-health-emergency-operations-centre", "required": false},
+                {"type": "url", "idnumber": "sgi-07-rsi", "name": "OMS : Règlement sanitaire international (2005)", "url": "https://www.who.int/fr/publications-detail/9789241580496", "required": false}
+            ]
+        }
+    ]
+}

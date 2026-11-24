@@ -1,0 +1,55 @@
+{
+    "shortname": "COUSP-SIMR-201",
+    "idnumber": "ecousp-simr-201",
+    "fullname": "Surveillance intégrée de la maladie et riposte (SIMR)",
+    "category": "Surveillance",
+    "status": "draft",
+    "lang": "fr",
+    "image": "couverture.jpg",
+    "summary": "<p>Détecter, notifier, analyser et riposter selon la stratégie SIMR de la Région africaine de l'OMS, du centre de santé à la province : maladies prioritaires, définitions de cas, seuils d'alerte et d'action, surveillance à base communautaire.</p>",
+    "catalogue": {
+        "access": "free",
+        "languages": "fr",
+        "modality": "online",
+        "difficulty": "intermediate",
+        "hours": 8,
+        "audience": "Infirmiers titulaires, agents de surveillance, équipes cadres de zone de santé et points focaux provinciaux."
+    },
+    "sections": [
+        {
+            "name": "Présentation",
+            "activities": [
+                {
+                    "type": "page",
+                    "idnumber": "simr-201-00-plan",
+                    "name": "Plan du cours et référentiels",
+                    "file": "00-plan.html"
+                }
+            ]
+        },
+        {
+            "name": "Module 1 : La stratégie SIMR et les maladies prioritaires",
+            "summary": "<p>Fonctions de la surveillance, maladies prioritaires en RDC, liens avec le RSI (2005).</p>"
+        },
+        {
+            "name": "Module 2 : Définitions de cas et surveillance à base communautaire",
+            "summary": "<p>Définitions standard et communautaires, rôle des relais communautaires.</p>"
+        },
+        {
+            "name": "Module 3 : Notification et transmission des données",
+            "summary": "<p>Notification immédiate et hebdomadaire, complétude et promptitude, outils électroniques.</p>"
+        },
+        {
+            "name": "Module 4 : Analyse et seuils",
+            "summary": "<p>Analyse par temps, lieu et personne ; seuils d'alerte et d'action.</p>"
+        },
+        {
+            "name": "Module 5 : Investigation et riposte",
+            "summary": "<p>Investigation des alertes, préparation et riposte, communication des résultats.</p>"
+        },
+        {
+            "name": "Évaluation finale",
+            "summary": "<p>Quiz de 15 questions et étude de cas.</p>"
+        }
+    ]
+}

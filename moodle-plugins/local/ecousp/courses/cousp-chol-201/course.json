@@ -1,0 +1,55 @@
+{
+    "shortname": "COUSP-CHOL-201",
+    "idnumber": "ecousp-chol-201",
+    "fullname": "Riposte aux flambées de choléra",
+    "category": "Maladies à potentiel épidémique",
+    "status": "draft",
+    "lang": "fr",
+    "image": "couverture.jpg",
+    "summary": "<p>Organiser la riposte à une flambée de choléra selon les orientations du Groupe spécial mondial de lutte contre le choléra (GTFCC) : surveillance et confirmation, prise en charge des cas, eau, hygiène et assainissement, vaccination orale, engagement communautaire.</p>",
+    "catalogue": {
+        "access": "free",
+        "languages": "fr",
+        "modality": "online",
+        "difficulty": "intermediate",
+        "hours": 6,
+        "audience": "Équipes de riposte provinciales et de zone de santé, cliniciens, équipes eau-hygiène-assainissement, partenaires."
+    },
+    "sections": [
+        {
+            "name": "Présentation",
+            "activities": [
+                {
+                    "type": "page",
+                    "idnumber": "chol-201-00-plan",
+                    "name": "Plan du cours et référentiels",
+                    "file": "00-plan.html"
+                }
+            ]
+        },
+        {
+            "name": "Module 1 : Le choléra, la maladie et l'épidémiologie",
+            "summary": "<p>Transmission, facteurs de risque, situation en RDC et dans la région.</p>"
+        },
+        {
+            "name": "Module 2 : Surveillance et confirmation",
+            "summary": "<p>Définitions de cas du GTFCC, tests de diagnostic rapide, confirmation par culture ou PCR.</p>"
+        },
+        {
+            "name": "Module 3 : Prise en charge des cas",
+            "summary": "<p>Réhydratation, centres et unités de traitement, prévention des infections.</p>"
+        },
+        {
+            "name": "Module 4 : Eau, hygiène, assainissement et vaccination",
+            "summary": "<p>Interventions ciblées autour des cas, vaccin oral contre le choléra.</p>"
+        },
+        {
+            "name": "Module 5 : Coordination et communication",
+            "summary": "<p>Organisation de la riposte avec le COUSP, communication sur les risques.</p>"
+        },
+        {
+            "name": "Évaluation finale",
+            "summary": "<p>Quiz de 15 questions et étude de cas.</p>"
+        }
+    ]
+}

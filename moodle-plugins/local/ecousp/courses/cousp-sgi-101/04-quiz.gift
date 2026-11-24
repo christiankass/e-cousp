@@ -1,0 +1,38 @@
+// Quiz du module 4 : Information, communication et coordination.
+
+::M4-Q1 Circuit::Remettez dans l'ordre : quelle étape vient juste après la collecte d'une alerte ?{
+=Sa vérification
+~Sa diffusion dans le rapport de situation
+~Son archivage
+~Sa publication sur les réseaux sociaux
+####Une alerte n'est pas un cas : elle est vérifiée avant d'être comptée, analysée ou diffusée.
+}
+
+::M4-Q2 Sitrep::Quels éléments doit contenir un rapport de situation ? (plusieurs réponses){
+~%25%Les points saillants
+~%25%La situation épidémiologique, avec la période couverte
+~%25%Les actions de riposte par pilier
+~%25%Les défis, les besoins et les prochaines étapes
+~%-100%La liste nominative des cas et de leurs contacts
+####Le rapport de situation diffusé largement ne contient que des chiffres agrégés. Les listes nominatives restent sur des canaux sécurisés.
+}
+
+::M4-Q3 Communication::Face à une rumeur qui se répand, la meilleure attitude est d'attendre d'avoir toutes les informations avant de communiquer.{FALSE
+####Faux. Les lignes directrices de l'OMS recommandent de communiquer tôt, en disant ce que l'on sait, ce que l'on ignore et ce que l'on fait.
+}
+
+::M4-Q4 Liaison::Une ONG propose d'organiser sa propre campagne de sensibilisation, avec ses propres messages, dans trois zones de santé. Que fait le chargé de liaison ?{
+=Il intègre l'offre au plan d'action commun et veille à ce que les messages soient ceux validés par le COUSP
+~Il accepte sans condition : toute aide est bonne à prendre
+~Il refuse : seules les équipes de l'État peuvent intervenir
+~Il demande à l'ONG de ne rien faire tant que l'épidémie n'est pas terminée
+####Un plan, une coordination, un dispositif de suivi : les partenaires apportent leurs moyens au plan commun.
+}
+
+::M4-Q5 Porte-parole::Au sein du SGI, qui valide les communiqués publics ?{
+=Le gestionnaire de l'incident
+~Chaque partenaire pour ses propres zones
+~Le responsable logistique
+~Le premier journaliste qui demande une interview
+####Le chargé de communication prépare les messages ; le gestionnaire de l'incident les valide.
+}

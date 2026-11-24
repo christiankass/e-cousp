@@ -635,3 +635,150 @@
         text-align: left;
     }
 }
+
+/* Course lessons imported from local/ecousp/courses (cli/import_courses.php). Plain CSS: the
+   pages also read well without theme_ecousp. Colours follow docs/DESIGN.md. */
+.ecousp-lesson {
+    max-width: 46rem;
+    color: #344054;
+    font-size: 1rem;
+    line-height: 1.65;
+}
+.ecousp-lesson h3 {
+    margin: 2rem 0 0.75rem;
+    color: #101828;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+.ecousp-lesson p,
+.ecousp-lesson ul,
+.ecousp-lesson ol {
+    margin-bottom: 1rem;
+}
+.ecousp-lesson li {
+    margin-bottom: 0.375rem;
+}
+.ecousp-lesson .ecousp-lesson-lead {
+    color: #101828;
+    font-size: 1.0625rem;
+}
+.ecousp-lesson .ecousp-objectives,
+.ecousp-lesson .ecousp-keypoints {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    border-radius: 16px;
+    background: #EEF4FF;
+}
+.ecousp-lesson .ecousp-keypoints {
+    border-left: 4px solid #0A58CA;
+}
+.ecousp-lesson .ecousp-objectives h3,
+.ecousp-lesson .ecousp-keypoints h3 {
+    margin-top: 0;
+    font-size: 1rem;
+}
+.ecousp-lesson .ecousp-objectives ul,
+.ecousp-lesson .ecousp-keypoints ul {
+    margin-bottom: 0;
+}
+.ecousp-lesson .ecousp-note {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    border: 1px solid #EAECF0;
+    border-radius: 16px;
+    background: #F9FAFB;
+}
+.ecousp-lesson .ecousp-note p:last-child {
+    margin-bottom: 0;
+}
+.ecousp-lesson .ecousp-callout {
+    padding: 0.75rem 1rem;
+    border-left: 4px solid #F2C200;
+    background: #FFFAEB;
+    color: #101828;
+}
+.ecousp-lesson .ecousp-sources {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #EAECF0;
+    color: #475467;
+    font-size: 0.875rem;
+}
+.ecousp-lesson .ecousp-sources h3 {
+    margin-top: 0;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.ecousp-lesson .ecousp-lesson-table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    margin: 1rem 0 1.5rem;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+}
+.ecousp-lesson .ecousp-lesson-table th,
+.ecousp-lesson .ecousp-lesson-table td {
+    padding: 0.625rem 0.75rem;
+    border-bottom: 1px solid #EAECF0;
+    vertical-align: top;
+    text-align: left;
+}
+.ecousp-lesson .ecousp-lesson-table th {
+    color: #101828;
+    font-weight: 600;
+    background: #F9FAFB;
+}
+.ecousp-lesson .ecousp-orgchart {
+    margin: 1.5rem 0;
+    text-align: center;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+.ecousp-lesson .ecousp-orgchart > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    position: relative;
+    padding-bottom: 1rem;
+}
+.ecousp-lesson .ecousp-orgchart > div:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0.125rem;
+    height: 0.75rem;
+    border-left: 2px solid #D0D5DD;
+}
+.ecousp-lesson .ecousp-orgchart span {
+    padding: 0.5rem 0.875rem;
+    border: 1px solid #D0D5DD;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #101828;
+}
+.ecousp-lesson .ecousp-orgchart-top span {
+    border-color: #0A58CA;
+    background: #0A58CA;
+    color: #FFFFFF;
+}
+.ecousp-lesson .ecousp-orgchart small {
+    display: block;
+    font-weight: 400;
+}
+.ecousp-lesson .ecousp-orgchart-staff span {
+    background: #EEF4FF;
+    border-color: #EEF4FF;
+    font-weight: 400;
+}
+.ecousp-lesson .ecousp-orgchart-row span {
+    flex: 1 1 8rem;
+    max-width: 11rem;
+}
+.ecousp-lesson .ecousp-cycle ol {
+    padding-left: 1.25rem;
+    border-left: 2px solid #EEF4FF;
+}

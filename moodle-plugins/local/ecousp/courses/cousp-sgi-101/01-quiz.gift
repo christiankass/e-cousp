@@ -1,0 +1,38 @@
+// Quiz du module 1 : Urgences de santé publique et rôle du COUSP.
+// Format GIFT (https://docs.moodle.org/fr/Format_GIFT). Les explications après #### s'affichent après la soumission.
+
+::M1-Q1 Définition::Selon le Cadre de l'OMS (2015), un centre d'opérations d'urgence de santé publique est avant tout…{
+=un lieu central de coordination de l'information opérationnelle et des ressources, au service de la gestion des urgences
+~une structure de soins qui prend en charge les cas graves pendant les épidémies
+~un laboratoire de référence chargé de confirmer les échantillons
+~une équipe de terrain qui se déplace dans les zones touchées
+####Le COUSP coordonne l'information et les ressources. Il ne remplace ni les soins, ni le laboratoire, ni les équipes de terrain.
+}
+
+::M1-Q2 Tous risques::L'approche « tous risques » signifie que…{
+=le COUSP s'organise autour de fonctions communes, utilisables quelle que soit la cause de l'urgence
+~le COUSP ne s'occupe que des maladies infectieuses
+~chaque type de risque dispose de son propre centre d'opérations, sans lien entre eux
+~le COUSP gère aussi la sécurité publique et l'ordre public
+####Épidémie, inondation ou accident chimique : diriger, analyser, agir, approvisionner, financer et communiquer restent nécessaires. Le COUSP organise ce socle commun.
+}
+
+::M1-Q3 Niveaux de décision::Qui fixe les orientations stratégiques et arbitre les priorités de la riposte ?{
+=Le groupe de décision politique (comité de pilotage)
+~Le responsable logistique du COUSP
+~Les équipes d'intervention rapide sur le terrain
+~Le point focal national RSI, seul
+####Le niveau stratégique (groupe de politique) oriente et arbitre ; le COUSP planifie et coordonne ; le terrain exécute.
+}
+
+::M1-Q4 Notification RSI::D'après le RSI (2005), dans quel délai un État Partie doit-il notifier à l'OMS un événement pouvant constituer une urgence de santé publique de portée internationale ?{
+=Dans les 24 heures suivant l'évaluation de l'événement
+~Dans les 7 jours suivant le premier cas
+~Dans le mois qui suit la confirmation par le laboratoire
+~Seulement si l'OMS en fait la demande
+####Article 6 du RSI (2005) : notification dans les 24 heures suivant l'évaluation, par l'intermédiaire du point focal national RSI.
+}
+
+::M1-Q5 Piliers::Une salle équipée d'écrans et de téléphones suffit à faire fonctionner un COUSP.{FALSE
+####Faux. Sans personnel formé et sans plans ni procédures, une salle équipée ne fonctionne pas comme un centre d'opérations.
+}

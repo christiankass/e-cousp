@@ -1,0 +1,38 @@
+// Quiz du module 3 : USPPI, comité d'urgence et urgence pandémique.
+
+::R3-Q1 Qui détermine::Qui détermine qu'un événement constitue une urgence de santé publique de portée internationale ?{
+=Le Directeur général de l'OMS, après avis du Comité d'urgence
+~L'Assemblée mondiale de la Santé, par un vote
+~Le pays où l'événement survient
+~Le Conseil de sécurité des Nations unies
+####Article 12 : le Directeur général détermine l'USPPI en consultant l'État concerné et le Comité d'urgence.
+}
+
+::R3-Q2 Recommandations temporaires::Les recommandations temporaires expirent après…{
+=trois mois, sauf prolongation
+~un mois
+~un an
+~jamais : elles sont permanentes
+####Article 15 : elles expirent après trois mois, peuvent être prolongées et prennent fin avec l'USPPI.
+}
+
+::R3-Q3 Contraignant::Les recommandations temporaires de l'OMS sont juridiquement contraignantes pour les États.{FALSE
+####Faux. Ce sont des avis ; mais un État qui prend des mesures plus restrictives doit respecter l'article 43.
+}
+
+::R3-Q4 RDC::Quelle USPPI concernait la riposte à la maladie à virus Ebola au Nord-Kivu et en Ituri ?{
+=Celle déclarée en juillet 2019 et levée en juin 2020
+~Celle déclarée en 2009
+~Celle déclarée en 2016
+~Aucune : cette épidémie n'a jamais été déclarée USPPI
+####L'épidémie d'Ebola dans l'est de la RDC a été déclarée USPPI le 17 juillet 2019 et levée le 26 juin 2020.
+}
+
+::R3-Q5 Urgence pandémique::Quelles caractéristiques définissent une urgence pandémique selon les amendements de 2024 ? (plusieurs réponses){
+~%25%Une maladie transmissible à large propagation géographique, ou à risque élevé de l'être
+~%25%Un dépassement, réel ou probable, des capacités des systèmes de santé
+~%25%Des perturbations socio-économiques importantes, réelles ou probables
+~%25%Le besoin d'une action internationale rapide, équitable et coordonnée
+~%-100%Un nombre de décès supérieur à un million
+####L'urgence pandémique est une USPPI qui remplit ces quatre conditions. Aucun seuil chiffré de décès n'est fixé.
+}
