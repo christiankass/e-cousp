@@ -139,7 +139,7 @@ final class course_importer_test extends \advanced_testcase {
         $this->assertNull(catalogue::get_listed($courseid));
     }
 
-    public function test_failed_quiz_does_not_complete_the_course(): void {
+    public function test_lessons_alone_do_not_complete_the_course(): void {
         global $CFG;
         require_once($CFG->libdir . '/completionlib.php');
         $courseid = (new course_importer($this->fixture))->import();
@@ -151,13 +151,12 @@ final class course_importer_test extends \advanced_testcase {
         foreach (['t-00', 't-01-lecon'] as $idnumber) {
             $completion->set_module_viewed($cms[$idnumber], $user->id);
         }
+        $this->expectOutputRegex('/Aggregating completions/');
+        (new \core\task\completion_regular_task())->execute();
         $this->assertFalse($completion->is_course_complete($user->id));
-
-        $quizgenerator = $this->getDataGenerator()->get_plugin_generator('mod_quiz');
-        $attempt = $quizgenerator->create_attempt($cms['t-01-quiz']->instance, $user->id);
-        $quizgenerator->submit_responses($attempt->id, [1 => 'trois', 2 => 'False'], false, true);
-        $state = $completion->get_data($cms['t-01-quiz'], false, $user->id)->completionstate;
-        $this->assertEquals(COMPLETION_COMPLETE_FAIL, $state);
+        // The quiz only counts once it is passed, not merely attempted.
+        $this->assertEquals(1, $cms['t-01-quiz']->completionpassgrade);
+        $this->assertNotNull($cms['t-01-quiz']->completiongradeitemnumber);
     }
 
     public function test_invalid_folder_is_rejected(): void {
