@@ -353,8 +353,9 @@ class course_importer {
             'completionminattempts' => 0,
         ];
         // Review options: answers and explanations are shown once the attempt is submitted.
-        foreach (['attempt', 'correctness', 'maxmarks', 'marks', 'specificfeedback', 'generalfeedback',
-                'rightanswer', 'overallfeedback'] as $option) {
+        $options = ['attempt', 'correctness', 'maxmarks', 'marks', 'specificfeedback', 'generalfeedback',
+            'rightanswer', 'overallfeedback'];
+        foreach ($options as $option) {
             $settings[$option . 'during'] = in_array($option, ['attempt', 'maxmarks']) ? 1 : 0;
             foreach (['immediately', 'open', 'closed'] as $when) {
                 $settings[$option . $when] = 1;
@@ -434,8 +435,8 @@ class course_importer {
         $ok = $format->importpreprocess() && $format->importprocess() && $format->importpostprocess();
         $output = ob_get_clean();
         if (!$ok) {
-            throw new \moodle_exception('error', 'error', '', null,
-                'GIFT import failed for ' . $activity['gift'] . ': ' . trim(strip_tags($output)));
+            $message = 'GIFT import failed for ' . $activity['gift'] . ': ' . trim(strip_tags($output));
+            throw new \moodle_exception('error', 'error', '', null, $message);
         }
         foreach ($format->questionids as $questionid) {
             quiz_add_quiz_question($questionid, $quiz, 0);

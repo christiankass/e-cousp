@@ -76,8 +76,12 @@ final class course_importer_test extends \advanced_testcase {
         $this->assertEquals(1, $cms['t-01-quiz']->completionpassgrade);
 
         // Course completion: the two lessons and the quiz, not the link.
-        $criteria = $DB->get_fieldset_select('course_completion_criteria', 'moduleinstance',
-            'course = ? AND criteriatype = ?', [$courseid, COMPLETION_CRITERIA_TYPE_ACTIVITY]);
+        $criteria = $DB->get_fieldset_select(
+            'course_completion_criteria',
+            'moduleinstance',
+            'course = ? AND criteriatype = ?',
+            [$courseid, COMPLETION_CRITERIA_TYPE_ACTIVITY]
+        );
         sort($criteria);
         $expected = [$cms['t-00']->id, $cms['t-01-lecon']->id, $cms['t-01-quiz']->id];
         sort($expected);
