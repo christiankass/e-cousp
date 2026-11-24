@@ -1,0 +1,57 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template paygw_ecousp/simulate
+
+    Test mode: simulated operator or bank screen.
+
+    Example context (json):
+    {
+        "actionurl": "#", "sesskey": "abc", "ismobile": true, "method": "M-Pesa", "methodkey": "mpesa",
+        "phone": "+243 81 ••• 4567", "amount": "USD 25.00", "description": "Prévention et contrôle des infections",
+        "reference": "ECP-261124-ABC123", "istest": true, "email": "a@example.org"
+    }
+}}
+<div class="paygw-ecousp">
+    {{> paygw_ecousp/test_notice }}
+    <div class="paygw-ecousp-sim">
+        <p class="paygw-ecousp-sim-operator">{{method}}</p>
+        {{#ismobile}}
+        <h2 class="paygw-ecousp-h2">{{#str}}simulate_mobile_title, paygw_ecousp{{/str}}</h2>
+        <p>{{#str}}simulate_mobile_desc, paygw_ecousp, {{phone}}{{/str}}</p>
+        {{/ismobile}}
+        {{^ismobile}}
+        <h2 class="paygw-ecousp-h2">{{#str}}simulate_card_title, paygw_ecousp{{/str}}</h2>
+        <p>{{#str}}simulate_card_desc, paygw_ecousp{{/str}}</p>
+        <div class="paygw-ecousp-field">
+            <label for="paygw-ecousp-card">{{#str}}simulate_cardnumber, paygw_ecousp{{/str}}</label>
+            <input id="paygw-ecousp-card" class="form-control" value="4242 4242 4242 4242" readonly>
+        </div>
+        {{/ismobile}}
+        <dl class="paygw-ecousp-lines">
+            <div><dt>{{#str}}col_description, paygw_ecousp{{/str}}</dt><dd>{{description}}</dd></div>
+            <div><dt>{{#str}}col_reference, paygw_ecousp{{/str}}</dt><dd class="paygw-ecousp-mono">{{reference}}</dd></div>
+            <div class="paygw-ecousp-total"><dt>{{#str}}summary_total, paygw_ecousp{{/str}}</dt><dd>{{amount}}</dd></div>
+        </dl>
+        <form method="post" action="{{actionurl}}" class="paygw-ecousp-sim-actions">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <button type="submit" name="action" value="approve" class="btn btn-primary btn-lg">{{#str}}simulate_approve, paygw_ecousp{{/str}}</button>
+            <button type="submit" name="action" value="decline" class="btn btn-outline-secondary">{{#str}}simulate_decline, paygw_ecousp{{/str}}</button>
+            <button type="submit" name="action" value="cancel" class="btn btn-link">{{#str}}simulate_cancel, paygw_ecousp{{/str}}</button>
+        </form>
+    </div>
+</div>

@@ -33,6 +33,10 @@ jobs:
             plugin: theme/ecousp
             # The theme uses the catalogue of local_ecousp.
             extra: local/ecousp
+          - php: '8.3'
+            moodle-branch: 'MOODLE_405_STABLE'
+            plugin: payment/gateway/ecousp
+            extra: ''
 
     steps:
       - name: Check out repository

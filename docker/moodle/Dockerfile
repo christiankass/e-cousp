@@ -37,6 +37,7 @@ RUN mkdir -p /var/www/langpacks \
 COPY docker/moodle/config.php /var/www/moodle/config.php
 COPY moodle-plugins/local/ecousp /var/www/moodle/local/ecousp
 COPY moodle-plugins/theme/ecousp /var/www/moodle/theme/ecousp
+COPY moodle-plugins/payment/gateway/ecousp /var/www/moodle/payment/gateway/ecousp
 
 RUN mkdir -p /var/www/moodledata \
     && chown -R www-data:www-data /var/www/moodledata

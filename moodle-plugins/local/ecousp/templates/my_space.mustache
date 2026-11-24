@@ -36,7 +36,11 @@
         "certificates": [{"title": "Surveillance épidémiologique", "code": "7KQ2M-XH4PD", "date": "Obtenu le 12 octobre 2026",
             "cover": 2, "downloadurl": "#", "verifyurl": "#", "linkedinurl": "#"}],
         "hascompleted": false,
-        "hassuggestions": false
+        "hassuggestions": false,
+        "haspayments": true,
+        "payments": [{"description": "Prévention et contrôle des infections", "date": "24/11/26, 10:12", "method": "M-Pesa",
+            "istest": true, "amount": "USD 25.00", "status": "Payé", "statuskey": "success", "issuccess": true,
+            "ispending": false, "receipturl": "#", "returnurl": "#"}]
     }
 }}
 <div class="ecousp-myspace-page">
@@ -123,6 +127,30 @@
         </div>
     </section>
     {{/hascompleted}}
+
+    {{#haspayments}}
+    <section class="ecousp-myspace-section" id="ecousp-payments" aria-labelledby="ecousp-payments-title">
+        <h2 id="ecousp-payments-title">{{#str}}myspace_payments, local_ecousp{{/str}}</h2>
+        <ul class="ecousp-pay-list">
+            {{#payments}}
+            <li class="ecousp-pay-item">
+                <div class="ecousp-pay-body">
+                    <h3>{{description}}</h3>
+                    <p class="ecousp-cert-meta">{{date}}<span>{{method}}</span>{{#istest}}<span>{{#str}}myspace_payment_test, local_ecousp{{/str}}</span>{{/istest}}</p>
+                </div>
+                <div class="ecousp-pay-amount">
+                    <strong>{{amount}}</strong>
+                    <span class="paygw-ecousp-status paygw-ecousp-status-{{statuskey}}">{{status}}</span>
+                </div>
+                <div class="ecousp-pay-cta">
+                    {{#issuccess}}<a href="{{receipturl}}">{{#str}}myspace_payment_receipt, local_ecousp{{/str}}</a>{{/issuccess}}
+                    {{#ispending}}<a href="{{returnurl}}">{{#str}}myspace_payment_follow, local_ecousp{{/str}}</a>{{/ispending}}
+                </div>
+            </li>
+            {{/payments}}
+        </ul>
+    </section>
+    {{/haspayments}}
     {{/islearnview}}
 
     {{#isteachview}}
