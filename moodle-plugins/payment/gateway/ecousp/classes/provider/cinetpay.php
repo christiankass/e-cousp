@@ -179,7 +179,7 @@ class cinetpay extends base {
      * @return string
      */
     public static function clean_description(string $description): string {
-        $clean = trim(preg_replace('/[^\p{L}\p{N} .,\'-]+/u', ' ', $description));
+        $clean = trim(preg_replace(['/[^\p{L}\p{N} .,\'-]+/u', '/\s+/u'], ' ', $description));
         return \core_text::substr($clean !== '' ? $clean : 'e-COUSP', 0, 100);
     }
 

@@ -86,7 +86,7 @@ class pricing {
      */
     public static function get_currency_options(): array {
         $wanted = array_filter(array_map('trim', explode(',', (string) get_config('local_ecousp', 'currencies'))));
-        $supported = \core_payment\helper::get_supported_currencies();
+        $supported = get_string_manager()->get_list_of_currencies();
         $options = [];
         foreach ($wanted ?: ['USD', 'CDF'] as $code) {
             $code = strtoupper($code);

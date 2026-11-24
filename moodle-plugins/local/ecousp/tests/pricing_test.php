@@ -32,6 +32,11 @@ final class pricing_test extends \advanced_testcase {
      * @return int
      */
     protected function account(): int {
+        global $DB;
+        // The e-COUSP gateway, when installed, has already created the COUSP account.
+        if ($id = $DB->get_field('payment_accounts', 'id', ['idnumber' => 'ecousp', 'archived' => 0])) {
+            return (int) $id;
+        }
         $account = new \core_payment\account(0, (object) ['name' => 'COUSP', 'idnumber' => 'ecousp',
             'contextid' => \context_system::instance()->id, 'enabled' => 1]);
         $account->create();
