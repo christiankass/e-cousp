@@ -33,4 +33,8 @@ $observers = [
         'eventname' => '\core\event\user_updated',
         'callback' => '\local_ecousp\observer::user_changed',
     ],
+    [
+        'eventname' => '\core\event\course_completed',
+        'callback' => '\local_ecousp\observer::course_completed',
+    ],
 ];

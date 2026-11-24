@@ -95,8 +95,11 @@ Thème enfant de Boost, version 0.3.1, style « institutionnel clair » choisi s
 
 ## Plugin `local_ecousp`
 
-Ce que contient la version 0.5.0 :
+Ce que contient la version 0.6.0 :
 
+- **Certificats de réussite avec code QR** : délivrés automatiquement quand Moodle marque une formation comme terminée (et rattrapés chaque heure par la tâche « Délivrer les certificats de réussite manquants »). PDF A4 paysage en français avec sous-titres anglais, logo INSP, nom du titulaire, formation, date, durée, signataire, numéro unique (ex. `7KQ2M-XH4PD`) et code QR. L'apprenant reçoit une notification (e-mail et cloche) et retrouve ses certificats dans *Mon espace* (téléchargement, lien de vérification, ajout à LinkedIn).
+- **Page publique de vérification** `local/ecousp/verify.php` (lien « Vérifier un certificat » en pied de page) : sans compte, même hors de la RDC ; elle affiche si le certificat est authentique, révoqué ou inconnu, avec le titulaire, la formation et la date. Non indexée par les moteurs de recherche.
+- **Registre des certificats** `local/ecousp/certificates.php` (Administration du site > Rapports, capacité `local/ecousp:managecertificates`) : recherche, téléchargement, révocation avec motif interne, rétablissement. Émetteur, nom et fonction du signataire se règlent dans les réglages du plugin.
 - **Ouverte à l'international** : le pays est le champ « Pays » standard de Moodle et chacun garde son propre fuseau horaire (préférence Moodle). La province ne concerne que les personnes qui travaillent en RDC.
 - **Champs de profil COUSP** (catégorie « COUSP » du profil) : province (liste des 26 provinces, facultative, pour la RDC), organisation (ministère, zone de santé, organisation internationale, partenaire…) et service. Ils apparaissent à l'inscription, dans le profil et dans l'import d'utilisateurs par fichier CSV (`country`, `profile_field_ecouspprovince`, `profile_field_ecousporganisation`, `profile_field_ecouspservice`).
 - **Cohortes provinciales** « Province : … » (une par province), remplies automatiquement d'après la province du profil des comptes situés en RDC : à la création du compte, à chaque modification du profil et chaque nuit (tâche planifiée « Synchroniser les cohortes provinciales »). Leurs membres ne se modifient pas à la main. Elles servent par exemple à inscrire toute une province à une formation (méthode d'inscription « Synchronisation des cohortes »).
@@ -133,7 +136,6 @@ moodle-plugin-ci phpunit
 
 ## Prochaines étapes
 
-1. Certificats avec QR code et page publique de vérification.
-2. Passerelle de paiement manuel puis prestataire carte et mobile money (mode test).
-3. Chaîne vidéo multi-débit (HLS 240p à 720p) et piste audio.
-4. Configuration de production : TLS, sauvegardes chiffrées (restic), supervision.
+1. Passerelle de paiement manuel puis prestataire carte et mobile money (mode test).
+2. Chaîne vidéo multi-débit (HLS 240p à 720p) et piste audio.
+3. Configuration de production : TLS, sauvegardes chiffrées (restic), supervision.

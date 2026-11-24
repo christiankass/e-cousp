@@ -32,4 +32,13 @@ class observer {
     public static function user_changed(\core\event\base $event): void {
         cohorts::sync_user((int) $event->relateduserid);
     }
+
+    /**
+     * Issue the completion certificate as soon as Moodle marks the course completed.
+     *
+     * @param \core\event\course_completed $event
+     */
+    public static function course_completed(\core\event\course_completed $event): void {
+        certificate::issue((int) $event->relateduserid, (int) $event->courseid);
+    }
 }

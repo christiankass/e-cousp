@@ -17,6 +17,7 @@
 namespace local_ecousp\output;
 
 use local_ecousp\catalogue;
+use local_ecousp\certificate;
 use local_ecousp\review_manager;
 use moodle_url;
 use renderable;
@@ -208,17 +209,47 @@ class my_space implements renderable, templatable {
                 }
             }
         }
+        $certificates = array_map([$this, 'certificate_row'], array_values(certificate::for_user($this->userid)));
         return [
             'stats' => [
                 ['value' => count($inprogress), 'label' => get_string('myspace_stat_inprogress', 'local_ecousp')],
                 ['value' => count($completed), 'label' => get_string('myspace_stat_completed', 'local_ecousp')],
+                ['value' => count($certificates), 'label' => get_string('myspace_stat_certificates', 'local_ecousp')],
             ],
+            'hascertificates' => !empty($certificates),
+            'certificates' => $certificates,
             'hasinprogress' => !empty($inprogress),
             'inprogress' => $inprogress,
             'hascompleted' => !empty($completed),
             'completed' => $completed,
             'hassuggestions' => !empty($suggestions),
             'suggestions' => $suggestions,
+        ];
+    }
+
+    /**
+     * Row of a certificate of the learner: download, verification link, LinkedIn.
+     *
+     * @param \stdClass $cert
+     * @return array
+     */
+    protected function certificate_row(\stdClass $cert): array {
+        global $DB;
+        $course = $DB->get_record('course', ['id' => $cert->courseid], 'id, category');
+        $context = $course ? \context_course::instance($course->id, IGNORE_MISSING) : null;
+        return [
+            'title' => s($cert->coursename),
+            'code' => $cert->code,
+            'date' => get_string(
+                'myspace_certificate_date',
+                'local_ecousp',
+                userdate($cert->timecompleted, get_string('strftimedate', 'langconfig'))
+            ),
+            'image' => $context ? (catalogue::course_image_url($context) ?: false) : false,
+            'cover' => $course ? catalogue::cover_style((int) $course->category) : 1,
+            'downloadurl' => certificate::download_url($cert->code)->out(false),
+            'verifyurl' => certificate::verify_url($cert->code)->out(false),
+            'linkedinurl' => certificate::linkedin_url($cert),
         ];
     }
 

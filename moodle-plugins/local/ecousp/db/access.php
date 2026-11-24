@@ -96,4 +96,13 @@ $capabilities = [
             'manager' => CAP_ALLOW,
         ],
     ],
+    // Certificate register: see every certificate, download, revoke and restore.
+    'local/ecousp:managecertificates' => [
+        'riskbitmask' => RISK_PERSONAL,
+        'captype' => 'write',
+        'contextlevel' => CONTEXT_SYSTEM,
+        'archetypes' => [
+            'manager' => CAP_ALLOW,
+        ],
+    ],
 ];

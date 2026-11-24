@@ -1,0 +1,99 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ecousp/verify
+
+    Public verification of a completion certificate: result of the search, then the form.
+
+    Example context (json):
+    {
+        "formaction": "#",
+        "code": "7KQ2M-XH4PD",
+        "searched": true,
+        "isvalid": true,
+        "issuer": "Institut national de santé publique",
+        "checkedat": "23 novembre 2026, 20:15",
+        "hasfacts": true,
+        "facts": [
+            {"label": "Titulaire", "value": "Amani Kabila", "strong": true},
+            {"label": "Formation", "value": "Système de Gestion des Incidents", "url": "#"},
+            {"label": "Numéro", "value": "7KQ2M-XH4PD", "mono": true}
+        ]
+    }
+}}
+<div class="ecousp-verify-page">
+    <div class="ecousp-verify-main">
+        {{#searched}}
+        <section class="ecousp-verify-result {{#isvalid}}is-valid{{/isvalid}}{{#isrevoked}}is-revoked{{/isrevoked}}{{#isunknown}}is-unknown{{/isunknown}}" role="status" aria-labelledby="ecousp-verify-status">
+            <header class="ecousp-verify-status">
+                <span class="ecousp-verify-icon" aria-hidden="true">
+                    {{#isvalid}}{{#pix}} i/checkedcircle, core {{/pix}}{{/isvalid}}
+                    {{#isrevoked}}{{#pix}} i/invalid, core {{/pix}}{{/isrevoked}}
+                    {{#isunknown}}{{#pix}} i/warning, core {{/pix}}{{/isunknown}}
+                </span>
+                <div>
+                    <h2 id="ecousp-verify-status">
+                        {{#isvalid}}{{#str}} verify_valid, local_ecousp {{/str}}{{/isvalid}}
+                        {{#isrevoked}}{{#str}} verify_revoked, local_ecousp {{/str}}{{/isrevoked}}
+                        {{#isunknown}}{{#str}} verify_unknown, local_ecousp {{/str}}{{/isunknown}}
+                    </h2>
+                    <p>
+                        {{#isvalid}}{{#str}} verify_valid_desc, local_ecousp {{/str}}{{/isvalid}}
+                        {{#isrevoked}}{{#str}} verify_revoked_desc, local_ecousp, {{revokeddate}} {{/str}}{{/isrevoked}}
+                        {{#isunknown}}{{#str}} verify_unknown_desc, local_ecousp {{/str}}{{/isunknown}}
+                    </p>
+                </div>
+            </header>
+            {{#hasfacts}}
+            <dl class="ecousp-verify-facts">
+                {{#facts}}
+                <div class="{{#strong}}is-strong{{/strong}}">
+                    <dt>{{label}}</dt>
+                    <dd class="{{#mono}}is-mono{{/mono}}">{{#url}}<a href="{{url}}">{{{value}}}</a>{{/url}}{{^url}}{{{value}}}{{/url}}</dd>
+                </div>
+                {{/facts}}
+            </dl>
+            {{/hasfacts}}
+            <p class="ecousp-verify-checked">{{#str}} verify_checkedat, local_ecousp, {{checkedat}} {{/str}}</p>
+        </section>
+        {{/searched}}
+
+        <form class="ecousp-verify-form" method="get" action="{{formaction}}" role="search">
+            <label for="ecousp-verify-code">
+                {{#searched}}{{#str}} verify_another, local_ecousp {{/str}}{{/searched}}
+                {{^searched}}{{#str}} verify_codelabel, local_ecousp {{/str}}{{/searched}}
+            </label>
+            <div class="ecousp-verify-field">
+                <input type="text" id="ecousp-verify-code" name="code" class="form-control" value="{{^searched}}{{code}}{{/searched}}"
+                    placeholder="7KQ2M-XH4PD" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false"
+                    aria-describedby="ecousp-verify-help" {{^searched}}required{{/searched}}>
+                <button type="submit" class="btn btn-primary">{{#str}} verify_submit, local_ecousp {{/str}}</button>
+            </div>
+            <p id="ecousp-verify-help" class="ecousp-verify-help">{{#str}} verify_codehelp, local_ecousp {{/str}}</p>
+        </form>
+    </div>
+
+    <aside class="ecousp-verify-aside" aria-labelledby="ecousp-verify-how">
+        <h2 id="ecousp-verify-how">{{#str}} verify_how, local_ecousp {{/str}}</h2>
+        <ol>
+            <li>{{#str}} verify_how1, local_ecousp {{/str}}</li>
+            <li>{{#str}} verify_how2, local_ecousp {{/str}}</li>
+            <li>{{#str}} verify_how3, local_ecousp {{/str}}</li>
+        </ol>
+        <p>{{#str}} verify_issuedby, local_ecousp, {{issuer}} {{/str}}</p>
+    </aside>
+</div>

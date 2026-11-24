@@ -65,3 +65,4 @@ Ce document fixe les règles visuelles de la plateforme. Toute nouvelle page (ce
 | 2026-11-09 | Inter auto-hébergée | Lisible, chiffres tabulaires, et pas de dépendance à Google Fonts depuis la RDC. |
 | 2026-11-10 | Passe design-taste-frontend | Vraie photo dans l'accueil, sous-titre de 20 mots, étapes sans cartes numérotées, « Nouveau » sorti des photos, plus de violet. |
 | 2026-11-10 | Création de ce document | Skill /design — formaliser le système existant avant certificats et paiements. |
+| 2026-11-23 | Certificats et page de vérification | PDF blanc, Inter, liseré bleu et jaune du drapeau comme seule décoration ; page de vérification en résultat + formulaire, un seul bouton principal. |
