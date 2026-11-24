@@ -1,0 +1,37 @@
+// Quiz du module 5 : Voyages, commerce et droits des personnes.
+
+::R5-Q1 Article 43::Un pays refuse l'entrée des voyageurs venant d'un pays touché par une épidémie. Dans quel délai doit-il communiquer à l'OMS la justification de santé publique de cette mesure ?{
+=48 heures après sa mise en œuvre
+~24 heures avant sa mise en œuvre
+~7 jours après sa mise en œuvre
+~Il n'a pas à se justifier
+####Article 43 : pour une mesure qui entrave de manière importante le trafic international, justification à l'OMS dans les 48 heures.
+}
+
+::R5-Q2 Retard::Au sens de l'article 43, retarder des voyageurs de plus de combien d'heures constitue une entrave importante au trafic international ?{
+=24 heures
+~2 heures
+~12 heures
+~72 heures
+####Un refus d'entrée ou de départ, ou un retard de plus de 24 heures, est une entrave importante.
+}
+
+::R5-Q3 Fièvre jaune::Le certificat international de vaccination contre la fièvre jaune est valable…{
+=à vie, à partir de 10 jours après la vaccination
+~10 ans, à partir du jour de la vaccination
+~à vie, à partir du jour de la vaccination
+~5 ans, renouvelables par un rappel obligatoire
+####Annexe 7, amendée en 2014 (en vigueur depuis le 11 juillet 2016) : validité à vie, 10 jours après la vaccination.
+}
+
+::R5-Q4 Droits::Lesquelles de ces obligations s'appliquent aux voyageurs placés en quarantaine ? (plusieurs réponses){
+~%33.33333%Leur fournir nourriture, eau, hébergement et soins médicaux appropriés
+~%33.33333%Tenir compte de leur sexe et de leurs préoccupations socioculturelles ou religieuses
+~%33.33333%Protéger la confidentialité de leurs données de santé
+~%-100%Publier leur nom pour informer la population
+####Article 32 : dignité, droits fondamentaux, besoins de base. Article 45 : confidentialité des données personnelles.
+}
+
+::R5-Q5 Consentement::En dehors des situations prévues par le RSI, un examen médical, une vaccination ou une mesure de prophylaxie ne peuvent être pratiqués sur un voyageur sans son consentement éclairé.{TRUE
+####Vrai. Les mesures sont les moins intrusives possible et nécessitent en principe le consentement éclairé.
+}

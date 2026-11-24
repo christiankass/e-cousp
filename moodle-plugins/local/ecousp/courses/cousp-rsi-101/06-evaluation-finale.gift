@@ -1,0 +1,122 @@
+// Évaluation finale du cours COUSP-RSI-101. 15 questions, seuil 70 %.
+// Les cas pratiques (EF-A*) portent sur l'instrument de décision de l'annexe 2. Situations fictives.
+
+::EF-01 Objet::Quel est l'objet du RSI (2005) ?{
+=Prévenir et maîtriser la propagation internationale des maladies par des mesures proportionnées, sans entraves inutiles au trafic et au commerce
+~Organiser la prise en charge médicale des voyageurs dans tous les pays
+~Fixer la liste des vaccins obligatoires dans chaque pays
+~Remplacer les lois de santé publique nationales
+####Article 2 : protection de la santé publique, proportionnalité, équilibre avec le trafic et le commerce internationaux.
+}
+
+::EF-02 États Parties::Combien d'États Parties le RSI (2005) compte-t-il ?{
+=196
+~194
+~54
+~150
+####Les 194 États Membres de l'OMS, plus le Liechtenstein et le Saint-Siège.
+}
+
+::EF-03 Délais::Associez chaque obligation à son délai.{
+=Évaluer au niveau national un signalement d'événement urgent -> 48 heures
+=Notifier à l'OMS après l'évaluation -> 24 heures
+=Justifier à l'OMS une mesure supplémentaire qui entrave le trafic -> 48 heures après sa mise en œuvre
+=Durée des recommandations temporaires, sauf prolongation -> 3 mois
+####Annexe 1 (48 h), article 6 (24 h), article 43 (48 h), article 15 (3 mois).
+}
+
+::EF-04 Comité d'urgence::Le Comité d'urgence du RSI…{
+=conseille le Directeur général sur la détermination, le maintien ou la fin d'une USPPI et sur les recommandations temporaires
+~décide seul de déclarer une USPPI
+~est composé des ministres de la Santé des pays touchés
+~fixe les sanctions contre les pays qui ne notifient pas
+####Le Comité d'urgence est composé d'experts ; la décision appartient au Directeur général.
+}
+
+::EF-05 Urgence pandémique::Depuis les amendements de 2024, l'urgence pandémique est…{
+=une USPPI causée par une maladie transmissible à large propagation, qui dépasse ou menace de dépasser les systèmes de santé et exige une action internationale coordonnée
+~un synonyme d'USPPI
+~une catégorie réservée aux maladies respiratoires
+~déclarée automatiquement dès qu'une maladie touche trois pays
+####Elle constitue le niveau d'alerte le plus élevé du RSI, déterminé par le Directeur général selon la même procédure que l'USPPI.
+}
+
+::EF-06 Capacités::Laquelle de ces capacités ne fait PAS partie des capacités essentielles du RSI ?{
+=La fabrication nationale de tous les vaccins utilisés dans le pays
+~La surveillance des événements de santé publique
+~Les capacités de laboratoire
+~Les capacités aux points d'entrée désignés
+####Les capacités essentielles portent sur la détection, l'évaluation, la notification et la riposte, pas sur la production industrielle.
+}
+
+::EF-07 Outils de suivi::Lequel de ces outils est volontaire ?{
+=L'évaluation externe conjointe (JEE)
+~Le rapport annuel d'autoévaluation (SPAR)
+~La notification des événements répondant aux critères de l'annexe 2
+~La désignation d'un point focal national RSI
+####Seule la JEE est volontaire parmi ces propositions. Les trois autres sont des obligations du Règlement.
+}
+
+::EF-08 Fièvre jaune::Une voyageuse a été vaccinée contre la fièvre jaune en 2009. Son certificat est-il encore valable en 2026 ?{
+=Oui : depuis 2016, le certificat est valable à vie, y compris pour les vaccinations antérieures
+~Non : il a expiré au bout de 10 ans
+~Seulement si elle a reçu un rappel
+~Seulement pour entrer dans les pays d'Afrique
+####L'annexe 7 amendée rend le certificat valable à vie, y compris pour les certificats délivrés avant l'entrée en vigueur de l'amendement.
+}
+
+::EF-09 Article 43::Un État veut imposer une quarantaine de 14 jours à tous les voyageurs venant d'un pays touché. Quelles conditions le RSI pose-t-il ? (plusieurs réponses){
+~%33.33333%La mesure doit être fondée sur des principes scientifiques et des données probantes
+~%33.33333%Elle ne doit pas être plus restrictive que d'autres mesures raisonnablement disponibles offrant la même protection
+~%33.33333%Sa justification de santé publique doit être communiquée à l'OMS dans les 48 heures
+~%-100%Elle doit être approuvée au préalable par le pays d'origine des voyageurs
+####Article 43 : fondement scientifique, proportionnalité, information de l'OMS dans les 48 heures.
+}
+
+::EF-A1 Polio::Cas pratique. Un poliovirus sauvage est isolé chez un enfant paralysé, dans une province où aucun cas n'a été détecté depuis des années. Que faire ?{
+=Notifier à l'OMS : la polio due à un poliovirus sauvage est toujours notifiable, dès un seul cas
+~Appliquer les quatre questions de l'annexe 2 et notifier seulement si deux réponses sont positives
+~Attendre un deuxième cas pour confirmer la flambée
+~Informer seulement les pays voisins
+####Variole, polio sauvage, grippe humaine à nouveau sous-type et SRAS : un seul cas suffit à rendre la notification obligatoire.
+}
+
+::EF-A2 Fièvre jaune::Cas pratique. Trois cas confirmés de fièvre jaune, dont un décès, sont détectés dans une ville commerçante reliée par avion à plusieurs capitales. La couverture vaccinale locale est faible. Que faire ?{
+=Appliquer l'instrument de décision : gravité et risque de propagation internationale sont présents, donc notifier dans les 24 heures suivant l'évaluation
+~Ne rien notifier : la fièvre jaune n'est pas couverte par le RSI
+~Notifier seulement si l'OMS le demande
+~Notifier après 30 jours si l'épidémie continue
+####La fièvre jaune impose l'utilisation de l'instrument. Ici, au moins deux réponses positives : notification.
+}
+
+::EF-A3 Grippe saisonnière::Cas pratique. L'activité de la grippe saisonnière augmente à la période habituelle, sans gravité inhabituelle, avec les souches attendues. Faut-il notifier l'événement à l'OMS au titre de l'annexe 2 ?{
+=Non : ni grave ni inhabituel, et sans risque particulier de propagation ou de restriction, l'événement ne remplit pas deux critères
+~Oui : toute grippe doit être notifiée dès le premier cas
+~Oui : toute hausse de cas doit être notifiée
+~Non : la grippe n'est jamais concernée par le RSI
+####Seule la grippe humaine causée par un nouveau sous-type est toujours notifiable. La grippe saisonnière habituelle relève de la surveillance de routine.
+}
+
+::EF-A4 Chimique::Cas pratique. Une fuite dans une usine provoque des intoxications collectives près d'un fleuve frontalier ; la rivière alimente en eau des villages du pays voisin. Le RSI s'applique-t-il ?{
+=Oui : le RSI couvre les événements chimiques, et l'événement doit être évalué avec l'instrument de l'annexe 2
+~Non : le RSI ne couvre que les maladies infectieuses
+~Non : il relève uniquement du ministère de l'Environnement
+~Oui, mais seulement s'il y a plus de 100 décès
+####Approche « tous risques » : gravité et risque de propagation internationale invitent à notifier.
+}
+
+::EF-A5 Vérification::Cas pratique. Un média international annonce des décès inexpliqués dans un district. L'OMS demande au point focal de vérifier l'information. Que doit-il faire ?{
+=Accuser réception et transmettre les informations disponibles dans les 24 heures, puis compléter
+~Ignorer la demande tant que le laboratoire n'a pas conclu
+~Démentir publiquement l'information sans enquête
+~Répondre dans le mois qui suit
+####Article 10 : réponse dans les 24 heures, même si l'investigation se poursuit.
+}
+
+::EF-A6 Droits::Cas pratique. À un poste-frontière, des voyageurs suspects sont isolés en attente d'évaluation. Lesquelles de ces pratiques respectent le RSI ? (plusieurs réponses){
+~%33.33333%Leur fournir de l'eau, de la nourriture et un abri
+~%33.33333%Leur expliquer la mesure dans une langue qu'ils comprennent
+~%33.33333%Conserver leurs données de santé de façon confidentielle
+~%-100%Afficher leurs noms et photos au poste-frontière
+####Article 32 : dignité et besoins de base. Article 45 : confidentialité des données personnelles.
+}

@@ -1,0 +1,45 @@
+// Quiz du module 2 : Principes et fonctions du SGI.
+
+::M2-Q1 Fonctions::Laquelle de ces fonctions ne fait PAS partie des cinq fonctions du SGI décrites par l'OMS ?{
+=Recherche clinique
+~Opérations
+~Planification
+~Finances et administration
+####Les cinq fonctions sont la gestion, les opérations, la planification, la logistique, les finances et l'administration.
+}
+
+::M2-Q2 Rapport de situation::Quelle section prépare le rapport de situation et le plan d'action de l'incident ?{
+=La planification
+~La logistique
+~Les opérations
+~Les finances et l'administration
+####La planification collecte et analyse l'information, anticipe, et rédige le plan d'action et les rapports.
+}
+
+::M2-Q3 Étendue de contrôle::Combien de personnes un responsable devrait-il encadrer directement, idéalement ?{
+=5
+~2
+~12
+~20
+####L'étendue de contrôle recommandée va de 3 à 7 personnes, idéalement 5. Au-delà, on crée un niveau intermédiaire.
+}
+
+::M2-Q4 Unité de commandement::Le principe d'unité de commandement signifie que chaque personne rend compte à un seul responsable.{TRUE
+####Vrai. Chacun sait à qui il rend compte, ce qui évite les instructions contradictoires.
+}
+
+::M2-Q5 Opérations::Associez chaque tâche à la section du SGI qui en a la charge.{
+=Vaccination riposte dans les zones touchées -> Opérations
+=Acheminement des intrants vers les zones de santé -> Logistique
+=Analyse des données et cartographie des cas -> Planification
+=Paiement des indemnités des équipes -> Finances et administration
+####Opérations : interventions. Logistique : moyens. Planification : information et analyse. Finances et administration : coûts et paiements.
+}
+
+::M2-Q6 Gestionnaire::Le gestionnaire de l'incident est désigné…{
+=pour une période donnée, sur la base de ses compétences en gestion de la riposte
+~automatiquement : c'est toujours la personne la plus haut gradée présente
+~par les partenaires financiers de la riposte
+~par vote des équipes de terrain
+####Le SGI s'appuie sur les fonctions et les compétences, pas sur le seul rang hiérarchique.
+}

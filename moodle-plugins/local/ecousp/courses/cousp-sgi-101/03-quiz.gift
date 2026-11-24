@@ -1,0 +1,45 @@
+// Quiz du module 3 : Activation et cycle opérationnel.
+
+::M3-Q1 Mode alerte::Un événement vient d'être détecté et fait l'objet d'une évaluation rapide des risques. Dans quel mode se trouve normalement le COUSP ?{
+=Alerte
+~Veille
+~Activation complète
+~Désactivation
+####En mode alerte, l'équipe est renforcée, le risque est évalué et l'éventuelle activation est préparée.
+}
+
+::M3-Q2 Critères::Lequel de ces éléments n'est PAS un critère habituel de la décision d'activation ?{
+=Le nombre de journalistes présents au COUSP
+~La gravité de l'événement
+~Le risque de propagation
+~Les capacités de riposte disponibles
+####L'activation repose sur l'évaluation des risques : gravité, ampleur, propagation, complexité, capacités, obligations RSI.
+}
+
+::M3-Q3 Grades ERF::Les grades du Cadre d'intervention d'urgence de l'OMS (ERF)…{
+=organisent le niveau d'appui de l'OMS et ne remplacent pas la décision nationale d'activation
+~sont fixés par le ministère de la Santé de chaque pays
+~vont du grade 1 au grade 5
+~ne concernent que les catastrophes naturelles
+####Les grades 1 à 3 servent à l'OMS à calibrer sa propre riposte. L'activation du COUSP reste une décision nationale.
+}
+
+::M3-Q4 Objectif SMART::Quel objectif est formulé de façon SMART ?{
+=D'ici au 15 mars, 100 % des cas suspects notifiés à Kaloba sont isolés dans les 24 heures suivant leur détection.
+~Améliorer la prise en charge des cas.
+~Renforcer la surveillance dans la province.
+~Faire tout le nécessaire pour arrêter l'épidémie au plus vite.
+####Spécifique, mesurable, atteignable, réaliste et daté : seul le premier objectif remplit ces conditions.
+}
+
+::M3-Q5 Plan d'action::Le plan d'action de l'incident est rédigé une seule fois, au début de la riposte, et reste valable jusqu'à la fin.{FALSE
+####Faux. Il couvre une période opérationnelle (24 heures au début, souvent une semaine ensuite) et est revu à chaque cycle.
+}
+
+::M3-Q6 Activation précoce::Pourquoi recommande-t-on souvent d'activer tôt, quitte à activer partiellement ?{
+=Parce qu'une activation précoce et limitée coûte peu et peut être levée, alors qu'un retard est difficile à rattraper
+~Parce que les financements ne sont versés qu'après l'activation complète
+~Parce que le RSI impose l'activation complète dès le premier cas suspect
+~Parce que l'activation dispense de faire une évaluation des risques
+####Activer tôt et de façon proportionnée permet de prendre l'événement de vitesse. La désactivation est toujours possible.
+}

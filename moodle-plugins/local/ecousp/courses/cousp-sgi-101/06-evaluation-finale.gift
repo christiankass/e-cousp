@@ -1,0 +1,123 @@
+// Évaluation finale du cours COUSP-SGI-101. 15 questions, seuil 70 %.
+// Les questions EF-C* portent sur l'étude de cas « Kaloba » (scénario fictif).
+
+::EF-01 Rôle du COUSP::Quel énoncé décrit le mieux le rôle d'un COUSP ?{
+=Coordonner l'information et les ressources pour soutenir les décisions et la riposte
+~Soigner les patients atteints pendant une épidémie
+~Remplacer les programmes de santé pendant toute la durée de l'urgence
+~Contrôler le travail des partenaires internationaux
+####Le COUSP coordonne ; il ne remplace ni les soins ni les programmes.
+}
+
+::EF-02 Cinq fonctions::Quelle liste correspond aux cinq fonctions du SGI selon l'OMS ?{
+=Gestion, opérations, planification, logistique, finances et administration
+~Gestion, surveillance, laboratoire, vaccination, communication
+~Direction, secrétariat, comptabilité, transport, sécurité
+~Prévention, détection, riposte, rétablissement, évaluation
+####Les cinq fonctions sont la gestion, les opérations, la planification, la logistique, les finances et l'administration.
+}
+
+::EF-03 Étendue de contrôle::Le responsable de la vaccination doit superviser 14 équipes. Que recommande le SGI ?{
+=Nommer des superviseurs intermédiaires, chacun encadrant un nombre raisonnable d'équipes
+~Superviser les 14 équipes directement pour gagner du temps
+~Confier la supervision au gestionnaire de l'incident
+~Réduire le nombre d'équipes à 5
+####L'étendue de contrôle recommandée est de 3 à 7 personnes : au-delà, on crée un niveau intermédiaire.
+}
+
+::EF-04 Unité de commandement::Un épidémiologiste reçoit des consignes à la fois du chef des opérations et d'un représentant d'un partenaire. Quel principe du SGI est menacé ?{
+=L'unité de commandement
+~La terminologie commune
+~La gestion par objectifs
+~La structure modulable
+####Chaque personne rend compte à un seul responsable, sinon les consignes se contredisent.
+}
+
+::EF-05 RSI::Selon le RSI (2005), qui sert d'interlocuteur permanent entre le pays et l'OMS pour les notifications ?{
+=Le point focal national RSI
+~Le gestionnaire de l'incident en activité
+~Le représentant de l'OMS dans le pays
+~Le ministre de la Santé, en personne
+####Chaque État Partie désigne un point focal national RSI, joignable à tout moment.
+}
+
+::EF-06 Exercice fonctionnel::Le COUSP fonctionne une journée entière comme s'il était activé, face à un scénario simulé, sans déployer d'équipes sur le terrain. C'est…{
+=un exercice fonctionnel
+~un exercice sur table
+~un exercice grandeur nature
+~une orientation
+####L'exercice fonctionnel teste le fonctionnement du centre ; l'exercice grandeur nature mobilise aussi le terrain.
+}
+
+::EF-07 Plan d'action::Que contient le plan d'action de l'incident ? (plusieurs réponses){
+~%25%La période opérationnelle couverte
+~%25%Les objectifs de la période
+~%25%Les tâches et leurs responsables
+~%25%Les ressources affectées et à mobiliser
+~%-100%Le bilan financier définitif de la riposte
+####Le plan d'action couvre une période : situation, objectifs, tâches, organigramme, ressources, communication, sécurité.
+}
+
+::EF-08 Revue après action::Quand organiser de préférence la revue après action ?{
+=Dans les mois qui suivent la fin de la riposte, idéalement dans les trois mois
+~Avant l'activation, pour vérifier les plans
+~Un an après, pour avoir du recul
+~Seulement si la riposte a échoué
+####Tenue rapidement, quand les souvenirs sont frais, elle transforme l'expérience en plan d'amélioration.
+}
+
+::EF-C1 Mode alerte::Étude de cas, jour 1. Quels éléments justifiaient le passage du COUSP provincial en mode alerte ? (plusieurs réponses){
+~%33.33333%Des cas groupés de diarrhée aqueuse aiguë sévère, avec des décès
+~%33.33333%Une zone lacustre à forte mobilité, avec un marché fréquenté par des voisins et un pays frontalier
+~%33.33333%Le début de la saison des pluies
+~%-100%Le fait qu'une radio locale en parle
+####La rumeur à la radio est un signal à vérifier et à traiter par la communication ; elle ne justifie pas à elle seule l'alerte. Les cas groupés avec décès, la mobilité et la saison, si.
+}
+
+::EF-C2 Activation partielle::Étude de cas, jour 3. Pourquoi une activation partielle, et non complète ?{
+=L'événement dépasse les moyens ordinaires mais reste circonscrit : on active seulement les fonctions nécessaires, quitte à monter en puissance
+~Parce que le RSI interdit l'activation complète pour le choléra
+~Parce que l'activation complète n'est possible qu'au niveau national
+~Parce que le laboratoire n'avait pas encore confirmé le choléra
+####La structure du SGI est modulable : on active ce qui est utile, et l'on réévalue à chaque période opérationnelle.
+}
+
+::EF-C3 Objectifs::Étude de cas, jour 4. L'objectif « ouvrir d'ici à vendredi 18 h un centre de traitement du choléra de 30 lits près du port » est…{
+=SMART : spécifique, mesurable et daté
+~trop vague pour figurer dans un plan d'action
+~un objectif stratégique, qui relève du comité de pilotage seul
+~un objectif financier, qui relève de la section finances
+####Il dit quoi, combien, où et pour quand : il peut être suivi et évalué à la fin de la période.
+}
+
+::EF-C4 ONG::Étude de cas, jour 4. Comment le COUSP traite-t-il l'offre de l'ONG médicale de gérer le centre de traitement ?{
+=Le chargé de liaison l'intègre au plan d'action : l'ONG gère le centre selon les protocoles nationaux et rend compte au chef des opérations
+~L'ONG gère le centre de façon indépendante, avec ses propres indicateurs
+~Le COUSP refuse : le centre doit être géré par l'État seulement
+~La décision est reportée à la revue après action
+####Un plan, une coordination, un dispositif de suivi : les partenaires apportent leurs moyens au plan commun.
+}
+
+::EF-C5 Chiffres::Étude de cas, jour 4. Une agence demande « les chiffres officiels » pour son propre bulletin. Quelle est la meilleure réponse ?{
+=Lui transmettre le rapport de situation validé et l'inviter à citer ces chiffres, avec leur date
+~Lui transmettre la liste nominative des cas pour qu'elle fasse ses propres calculs
+~Refuser tant que l'épidémie n'est pas terminée
+~Laisser chaque partenaire estimer ses propres chiffres
+####Le rapport de situation validé donne à tous la même image. Les listes nominatives ne circulent pas hors des canaux sécurisés.
+}
+
+::EF-C6 Jour 10::Étude de cas, jour 10. La flambée s'étend à une zone voisine. Sur quoi le comité de pilotage doit-il fonder sa décision de passer, ou non, en activation complète ?{
+=Une nouvelle évaluation des risques : ampleur, tendance, propagation, complexité et capacités de la province
+~Le nombre de partenaires présents dans la province
+~L'avis de la radio locale
+~La date prévue de la revue après action
+####Les mêmes critères qu'à l'activation initiale s'appliquent : la décision est réévaluée avec les données du rapport de situation.
+}
+
+::EF-C7 Retour en veille::Étude de cas, semaine 9. Avant de revenir en mode veille, que doit faire le COUSP en plus de fermer le centre de traitement ? (plusieurs réponses){
+~%33.33333%Transférer les activités restantes aux programmes habituels
+~%33.33333%Archiver le journal des décisions, les rapports et les données
+~%33.33333%Programmer une revue après action et suivre ses recommandations
+~%-100%Supprimer les données pour libérer de l'espace
+####La désactivation libère les fonctions, transfère les activités, archive les documents et prépare la revue après action.
+}

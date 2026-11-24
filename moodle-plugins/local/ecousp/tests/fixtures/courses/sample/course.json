@@ -1,0 +1,21 @@
+{
+    "shortname": "TEST-IMPORT-1",
+    "idnumber": "test-import-1",
+    "fullname": "Cours d'essai de l'import",
+    "category": "Catégorie d'essai",
+    "status": "published",
+    "summary": "<p>Résumé d'essai.</p>",
+    "catalogue": {"access": "free", "languages": "fr", "modality": "online", "difficulty": "beginner", "hours": 1.5, "audience": "Testeurs."},
+    "sections": [
+        {"name": "Bienvenue", "activities": [
+            {"type": "page", "idnumber": "t-00", "name": "Présentation", "file": "lecon.html"}
+        ]},
+        {"name": "Module 1", "summary": "<p>Premier module.</p>", "activities": [
+            {"type": "page", "idnumber": "t-01-lecon", "name": "Leçon 1", "file": "lecon.html"},
+            {"type": "quiz", "idnumber": "t-01-quiz", "name": "Quiz 1", "gift": "quiz.gift", "passpercent": 50}
+        ]},
+        {"name": "Ressources", "activities": [
+            {"type": "url", "idnumber": "t-02-url", "name": "Lien", "url": "https://www.who.int/", "required": false}
+        ]}
+    ]
+}

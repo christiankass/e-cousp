@@ -1,0 +1,37 @@
+// Quiz du module 5 : Préparation, exercices et désactivation.
+
+::M5-Q1 PON::Quel document décrit concrètement comment se déroule la production du rapport de situation ?{
+=Une procédure opérationnelle normalisée
+~Le Règlement sanitaire international
+~La fiche de poste du responsable logistique
+~Le budget annuel du COUSP
+####Les procédures opérationnelles normalisées décrivent le « comment » des tâches récurrentes du COUSP.
+}
+
+::M5-Q2 Drill::Le COUSP appelle toute son équipe à 22 h pour vérifier combien de personnes sont joignables en une heure. De quel type d'exercice s'agit-il ?{
+=Un exercice d'entraînement (drill)
+~Un exercice sur table
+~Un exercice grandeur nature
+~Une orientation
+####Un exercice d'entraînement teste une seule procédure, ici le rappel du personnel, en conditions réelles.
+}
+
+::M5-Q3 Familles::Associez chaque exercice à sa famille.{
+=Exercice sur table -> Exercice de discussion
+=Orientation -> Exercice de discussion
+=Exercice fonctionnel -> Exercice opérationnel
+=Exercice grandeur nature -> Exercice opérationnel
+####Les exercices de discussion se déroulent autour d'une table ; les exercices opérationnels mettent en mouvement des personnes et des moyens.
+}
+
+::M5-Q4 Désactivation::Le plan de désactivation se prépare…{
+=dès l'activation, par la section planification
+~quand le dernier cas est guéri
+~après la revue après action
+~uniquement si le bailleur le demande
+####Les critères de désactivation sont fixés à l'avance et le plan se prépare dès le début de la riposte.
+}
+
+::M5-Q5 RAA::La revue après action sert surtout à identifier les personnes responsables des erreurs commises pendant la riposte.{FALSE
+####Faux. Elle est menée sans recherche de coupables : son but est d'améliorer la prochaine riposte.
+}

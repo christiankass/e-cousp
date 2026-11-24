@@ -60,6 +60,16 @@ docker compose exec --user www-data php php admin/cli/purge_caches.php
 
 L'installation du thème le met en thème du site et ajoute « Catalogue » au menu principal.
 
+### Cours du COUSP
+
+Les premiers vrais cours (Système de gestion des incidents, Règlement sanitaire international, et quatre plans de cours en brouillon) sont livrés sous forme de fichiers dans `moodle-plugins/local/ecousp/courses/`. Pour les importer, sur un poste de test comme en production :
+
+```bash
+docker compose exec --user www-data php php local/ecousp/cli/import_courses.php
+```
+
+La commande peut être relancée sans créer de doublons ; `--update` applique les corrections apportées aux fichiers. Format des fichiers et règles de rédaction : [docs/contenus.md](docs/contenus.md).
+
 ### Formations et comptes de démonstration
 
 Pour voir la plateforme avec du contenu sur un poste de test (jamais en production) :
