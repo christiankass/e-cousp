@@ -67,10 +67,14 @@ if (in_array($filters['status'], ['pending', 'success', 'failed', 'cancelled'], 
     $where[] = 't.status = :status';
     $params['status'] = $filters['status'];
 }
+[$testsql, $testparams] = $DB->get_in_or_equal(transaction::TEST_PROVIDERS, SQL_PARAMS_NAMED, 'testprov');
 if ($filters['mode'] === 'test') {
-    $where[] = "t.provider = 'simulation'";
+    $where[] = "t.provider $testsql";
+    $params += $testparams;
 } else if ($filters['mode'] === 'live') {
-    $where[] = "t.provider <> 'simulation'";
+    [$livesql, $liveparams] = $DB->get_in_or_equal(transaction::TEST_PROVIDERS, SQL_PARAMS_NAMED, 'liveprov', false);
+    $where[] = "t.provider $livesql";
+    $params += $liveparams;
 }
 $where = implode(' AND ', $where);
 $userfields = \core_user\fields::for_name()->get_sql('u', false, '', '', false)->selects;
@@ -87,7 +91,10 @@ $row = function (stdClass $record): array {
         'method' => get_string('method_' . $record->method, 'paygw_ecousp'),
         'amount' => helper::get_cost_as_string((float) $record->amount, $record->currency),
         'status' => get_string('status_' . $record->status, 'paygw_ecousp'),
-        'mode' => get_string($record->provider === 'simulation' ? 'mode_test' : 'mode_live', 'paygw_ecousp'),
+        'mode' => get_string(
+            in_array($record->provider, transaction::TEST_PROVIDERS, true) ? 'mode_test' : 'mode_live',
+            'paygw_ecousp'
+        ),
         'providerref' => (string) $record->providerref,
     ];
 };
@@ -106,18 +113,27 @@ if ($download !== '') {
 $total = $DB->count_records_sql("SELECT COUNT(1) FROM $from WHERE $where", $params);
 $rows = [];
 foreach ($DB->get_records_sql($sql, $params, $page * $perpage, $perpage) as $record) {
-    $rows[] = $row($record) + ['statuskey' => $record->status, 'istest' => $record->provider === 'simulation',
+    $rows[] = $row($record) + ['statuskey' => $record->status,
+        'istest' => in_array($record->provider, transaction::TEST_PROVIDERS, true),
         'receipturl' => (new moodle_url('/payment/gateway/ecousp/receipt.php', ['ref' => $record->reference]))->out(false)];
 }
 
 // Totals of successful payments, by currency and mode.
 $totals = [];
-$sums = $DB->get_records_sql("SELECT t.currency, CASE WHEN t.provider = 'simulation' THEN 1 ELSE 0 END AS istest,
-                                     COUNT(1) AS payments, SUM(t.amount) AS amount
-                                FROM {" . transaction::TABLE . "} t
-                               WHERE t.status = 'success'
-                            GROUP BY t.currency, CASE WHEN t.provider = 'simulation' THEN 1 ELSE 0 END
-                            ORDER BY istest, t.currency", []);
+$sums = [];
+$records = $DB->get_recordset_sql("SELECT t.currency, t.provider, COUNT(1) AS payments, SUM(t.amount) AS amount
+                                     FROM {" . transaction::TABLE . "} t
+                                    WHERE t.status = 'success'
+                                 GROUP BY t.currency, t.provider");
+foreach ($records as $record) {
+    $istest = in_array($record->provider, transaction::TEST_PROVIDERS, true) ? 1 : 0;
+    $key = $istest . $record->currency;
+    $sums[$key] = $sums[$key] ?? (object) ['currency' => $record->currency, 'istest' => $istest, 'payments' => 0, 'amount' => 0];
+    $sums[$key]->payments += (int) $record->payments;
+    $sums[$key]->amount += (float) $record->amount;
+}
+$records->close();
+ksort($sums);
 foreach ($sums as $sum) {
     $totals[] = [
         'amount' => helper::get_cost_as_string((float) $sum->amount, $sum->currency),

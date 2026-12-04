@@ -57,13 +57,11 @@ class provider implements
             'status' => 'privacy:metadata:tx:status',
             'timecreated' => 'privacy:metadata:tx:timecreated',
         ], 'privacy:metadata:tx');
-        $collection->add_external_location_link('cinetpay', [
-            'firstname' => 'privacy:metadata:cinetpay:firstname',
-            'lastname' => 'privacy:metadata:cinetpay:lastname',
-            'email' => 'privacy:metadata:cinetpay:email',
-            'phone' => 'privacy:metadata:cinetpay:phone',
-            'amount' => 'privacy:metadata:cinetpay:amount',
-        ], 'privacy:metadata:cinetpay');
+        $collection->add_external_location_link('pawapay', [
+            'phone' => 'privacy:metadata:pawapay:phone',
+            'amount' => 'privacy:metadata:pawapay:amount',
+            'reference' => 'privacy:metadata:pawapay:reference',
+        ], 'privacy:metadata:pawapay');
         return $collection;
     }
 

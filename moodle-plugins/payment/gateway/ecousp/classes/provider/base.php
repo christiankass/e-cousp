@@ -51,10 +51,14 @@ abstract class base {
      * @return base
      */
     public static function for_config(array $config): base {
-        if (($config['provider'] ?? 'simulation') === 'cinetpay') {
-            return new cinetpay($config);
+        switch ($config['provider'] ?? 'simulation') {
+            case 'pawapay':
+                return new pawapay($config);
+            case 'pawapaysandbox':
+                return new pawapay($config, true);
+            default:
+                return new simulation($config);
         }
-        return new simulation($config);
     }
 
     /**
@@ -70,6 +74,15 @@ abstract class base {
      * @return bool
      */
     abstract public function is_test(): bool;
+
+    /**
+     * Payment methods this provider can take.
+     *
+     * @return string[]
+     */
+    public static function supported_methods(): array {
+        return \paygw_ecousp\gateway::METHODS;
+    }
 
     /**
      * Starts a payment and tells where to send the payer next.

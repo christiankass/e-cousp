@@ -20,7 +20,9 @@ namespace paygw_ecousp;
  * e-COUSP payment gateway: mobile money (M-Pesa, Orange Money, Airtel Money) and bank cards.
  *
  * Each payment account chooses a provider: the built-in simulation (test mode, no money
- * moves) or CinetPay, an aggregator that serves the DRC and the rest of Africa.
+ * moves) or PawaPay, a mobile money aggregator that serves the DRC and the rest of Africa,
+ * in its sandbox or in production. PawaPay takes no cards: with it, the card method is
+ * not offered.
  *
  * @package    paygw_ecousp
  * @copyright  2026 COUSP RDC
@@ -52,7 +54,8 @@ class gateway extends \core_payment\gateway {
 
         $mform->addElement('select', 'provider', get_string('provider', 'paygw_ecousp'), [
             'simulation' => get_string('provider_simulation', 'paygw_ecousp'),
-            'cinetpay' => get_string('provider_cinetpay', 'paygw_ecousp'),
+            'pawapaysandbox' => get_string('provider_pawapaysandbox', 'paygw_ecousp'),
+            'pawapay' => get_string('provider_pawapay', 'paygw_ecousp'),
         ]);
         $mform->addHelpButton('provider', 'provider', 'paygw_ecousp');
         $mform->setDefault('provider', 'simulation');
@@ -64,17 +67,13 @@ class gateway extends \core_payment\gateway {
         }
         $mform->addGroup($group, 'methods', get_string('methods', 'paygw_ecousp'), '<br>');
         $mform->addHelpButton('methods', 'methods', 'paygw_ecousp');
+        // PawaPay takes no cards.
+        $mform->hideIf('methods[card]', 'provider', 'in', ['pawapay', 'pawapaysandbox']);
 
-        foreach (['cinetpayapikey', 'cinetpaysiteid', 'cinetpaysecret'] as $field) {
-            $mform->addElement(
-                $field === 'cinetpaysiteid' ? 'text' : 'passwordunmask',
-                $field,
-                get_string($field, 'paygw_ecousp')
-            );
-            $mform->setType($field, PARAM_RAW_TRIMMED);
-            $mform->addHelpButton($field, $field, 'paygw_ecousp');
-            $mform->hideIf($field, 'provider', 'neq', 'cinetpay');
-        }
+        $mform->addElement('passwordunmask', 'pawapaytoken', get_string('pawapaytoken', 'paygw_ecousp'));
+        $mform->setType('pawapaytoken', PARAM_RAW_TRIMMED);
+        $mform->addHelpButton('pawapaytoken', 'pawapaytoken', 'paygw_ecousp');
+        $mform->hideIf('pawapaytoken', 'provider', 'eq', 'simulation');
     }
 
     /**
@@ -97,23 +96,32 @@ class gateway extends \core_payment\gateway {
         if (!array_filter((array) ($data->methods ?? []))) {
             $errors['methods'] = get_string('errornomethod', 'paygw_ecousp');
         }
-        if (($data->provider ?? '') === 'cinetpay' && (empty($data->cinetpayapikey) || empty($data->cinetpaysiteid))) {
-            $errors['enabled'] = get_string('gatewaycannotbeenabled', 'payment');
+        $provider = (string) ($data->provider ?? 'simulation');
+        if (in_array($provider, ['pawapay', 'pawapaysandbox'], true)) {
+            if (empty($data->pawapaytoken)) {
+                $errors['enabled'] = get_string('gatewaycannotbeenabled', 'payment');
+            }
+            if (!self::enabled_methods((array) $data)) {
+                $errors['methods'] = get_string('errornomobilemethod', 'paygw_ecousp');
+            }
         }
     }
 
     /**
      * Payment methods offered by a gateway configuration.
      *
+     * Only the methods the provider can take: PawaPay takes no cards.
+     *
      * @param array $config Gateway configuration of an account.
      * @return string[]
      */
     public static function enabled_methods(array $config): array {
         $chosen = (array) ($config['methods'] ?? []);
-        if (!$chosen) {
-            return self::METHODS;
-        }
-        return array_values(array_filter(self::METHODS, fn($method) => !empty($chosen[$method])));
+        $supported = provider\base::for_config($config)::supported_methods();
+        return array_values(array_filter(
+            self::METHODS,
+            fn($method) => in_array($method, $supported, true) && (!$chosen || !empty($chosen[$method]))
+        ));
     }
 
     /**
