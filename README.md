@@ -4,6 +4,8 @@ Académie des Urgences de Santé Publique : plateforme LMS bilingue (français, 
 
 La plateforme repose sur **Moodle 4.5 LTS**, complété par le plugin `local_ecousp` qui porte les besoins propres au COUSP et par le thème `theme_ecousp` (identité visuelle, page d'accueil). Les choix sont expliqués dans le [document de cadrage technique](https://claude.ai/artifact/6gnycB9HhNZgAso2E9GDSy) et résumés dans [docs/architecture.md](docs/architecture.md).
 
+**Documentation complète** (présentation, installation, guides de l'apprenant, du formateur, de la validation, du suivi et de l'administrateur, référence technique, mise en ligne, FAQ) : [docs/README.md](docs/README.md).
+
 > e‑COUSP RDC est une plateforme de **formation**. Elle ne doit jamais contenir de données de patients, de listes nominatives de cas ni d'informations opérationnelles réelles non validées.
 
 ## Démarrage en local
