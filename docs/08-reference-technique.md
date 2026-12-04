@@ -182,9 +182,10 @@ Moyen de paiement branché sur l'API de paiement de Moodle (`core_payment`) et l
 | `classes/gateway.php` | Déclaration du moyen de paiement, devises, formulaire de configuration du compte (prestataire, clé) |
 | `classes/transaction.php` | Une tentative de paiement (table `paygw_ecousp_tx`) et ses changements d'état |
 | `classes/provider/base.php` | Interface commune des prestataires |
-| `classes/provider/simulation.php` | Mode test : écran simulé, aucun argent |
-| `classes/provider/…` | Prestataire réel PawaPay (bac à sable et production) |
+| `classes/provider/simulation.php` | Mode test (`simulation`) : écran simulé, aucun argent |
+| `classes/provider/pawapay.php` | PawaPay : bac à sable (`pawapaysandbox`) et paiements réels (`pawapay`), jeton API `pawapaytoken` ; paiement direct, l'apprenant valide avec son code PIN sur son téléphone |
 | `classes/task/check_pending.php` | Toutes les 10 minutes : relit les paiements en attente, annule ceux de plus de 24 h |
+| `db/upgrade.php` | Remet en mode test un compte encore réglé sur l'ancien prestataire CinetPay |
 | `classes/setup.php`, `cli/setup.php` | Active le moyen de paiement et `enrol_fee`, crée le compte « COUSP : paiements des formations » en mode test |
 | `checkout.php` | Page de paiement (choix du moyen, numéro) |
 | `simulate.php` | Écran du mode test (confirmer, refuser, annuler) |
