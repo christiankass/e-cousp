@@ -35,7 +35,7 @@ require_login(null, false);
 gateway::setup_page($PAGE, get_string('simulate_title', 'paygw_ecousp'));
 
 $tx = transaction::get_by_reference($reference);
-if (!$tx || (int) $tx->get('userid') !== (int) $USER->id || !$tx->is_test()) {
+if (!$tx || (int) $tx->get('userid') !== (int) $USER->id || !$tx->is_simulation()) {
     throw new moodle_exception('errortransaction', 'paygw_ecousp');
 }
 $returnurl = new moodle_url('/payment/gateway/ecousp/return.php', ['ref' => $reference]);

@@ -106,7 +106,7 @@ Thème enfant de Boost, version 0.3.1, style « institutionnel clair » choisi s
 
 ## Paiements `paygw_ecousp`
 
-Formations payantes par M-Pesa, Orange Money, Airtel Money ou carte bancaire, en mode test par défaut (aucun argent ne circule) et prêtes pour CinetPay. Le prix se fixe dans la fiche catalogue de la formation ; l'apprenant paie depuis la fiche de présentation, reçoit un reçu et retrouve ses paiements dans « Mon espace ». Registre des paiements dans Administration du site > Rapports. Détails, passage aux paiements réels et sécurité : [docs/paiements.md](docs/paiements.md). Données d'exemple : `local/ecousp/cli/demo_payments.php`.
+Formations payantes par M-Pesa, Orange Money, Airtel Money ou carte bancaire, en mode test par défaut (aucun argent ne circule) et prêtes pour PawaPay (mobile money ; essai possible dans le bac à sable PawaPay, la carte bancaire reste en mode test). Le prix se fixe dans la fiche catalogue de la formation ; l'apprenant paie depuis la fiche de présentation, reçoit un reçu et retrouve ses paiements dans « Mon espace ». Registre des paiements dans Administration du site > Rapports. Détails, passage aux paiements réels et sécurité : [docs/paiements.md](docs/paiements.md). Données d'exemple : `local/ecousp/cli/demo_payments.php`.
 
 ## Plugin `local_ecousp`
 

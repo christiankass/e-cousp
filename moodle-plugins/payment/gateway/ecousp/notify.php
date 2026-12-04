@@ -15,31 +15,31 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Notification URL called by CinetPay when the state of a payment changes.
+ * Callback URL called by PawaPay when a payment reaches its final state.
  *
- * The notification only tells which payment changed: its state is always read again
- * from the CinetPay API before anything is delivered.
+ * The callback only tells which payment changed: its state is always read again from
+ * the PawaPay API before anything is delivered, so a forged callback validates nothing.
+ * Set this URL in the PawaPay dashboard (deposits callback URL).
  *
  * @package    paygw_ecousp
  * @copyright  2026 COUSP RDC
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-// phpcs:ignore moodle.Files.RequireLogin.Missing -- Called by CinetPay, not by a user.
+// phpcs:ignore moodle.Files.RequireLogin.Missing -- Called by PawaPay, not by a user.
 define('NO_MOODLE_COOKIES', true);
 require_once(__DIR__ . '/../../../config.php');
 
 use paygw_ecousp\transaction;
 
-$reference = optional_param('cpm_trans_id', '', PARAM_ALPHANUMEXT);
-$tx = $reference !== '' ? transaction::get_by_reference($reference) : null;
-if ($tx && $tx->get('provider') === 'cinetpay') {
-    $provider = $tx->get_provider_instance();
-    $token = (string) ($_SERVER['HTTP_X_TOKEN'] ?? '');
-    if (!$provider->verify_token($_POST, $token)) {
-        debugging('paygw_ecousp: notification without a valid x-token for ' . $reference, DEBUG_DEVELOPER);
+$body = json_decode((string) file_get_contents('php://input'), true);
+$depositid = is_array($body) ? clean_param((string) ($body['depositId'] ?? ''), PARAM_ALPHANUMEXT) : '';
+if ($depositid !== '') {
+    // While a payment is pending, its provider reference is the PawaPay deposit id.
+    $tx = transaction::get_record(['providerref' => $depositid, 'status' => transaction::STATUS_PENDING]);
+    if ($tx && in_array($tx->get('provider'), ['pawapay', 'pawapaysandbox'], true)) {
+        $tx->refresh();
     }
-    $tx->refresh();
 }
-// CinetPay checks this URL with a GET request when the site is configured.
+// PawaPay counts the callback as delivered on HTTP 200, and retries otherwise.
 echo 'OK';

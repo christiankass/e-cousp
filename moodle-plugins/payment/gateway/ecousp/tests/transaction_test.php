@@ -17,17 +17,17 @@
 namespace paygw_ecousp;
 
 use paygw_ecousp\provider\base as provider;
-use paygw_ecousp\provider\cinetpay;
+use paygw_ecousp\provider\pawapay;
 
 /**
- * Tests of the payment flow: checkout, delivery of the course, CinetPay answers.
+ * Tests of the payment flow: checkout, delivery of the course, PawaPay answers.
  *
  * @package    paygw_ecousp
  * @category   test
  * @copyright  2026 COUSP RDC
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \paygw_ecousp\transaction
- * @covers     \paygw_ecousp\provider\cinetpay
+ * @covers     \paygw_ecousp\provider\pawapay
  * @covers     \paygw_ecousp\setup
  */
 final class transaction_test extends \advanced_testcase {
@@ -117,10 +117,29 @@ final class transaction_test extends \advanced_testcase {
     public function test_real_payments_blocked_until_enabled(): void {
         $this->resetAfterTest();
         set_config('enablerealpayments', 0, 'local_ecousp');
-        [, $fee] = $this->paid_course(['provider' => 'cinetpay', 'cinetpayapikey' => 'k', 'cinetpaysiteid' => '1']);
+        [, $fee] = $this->paid_course(['provider' => 'pawapay', 'pawapaytoken' => 't']);
         $user = $this->getDataGenerator()->create_user();
         $this->expectException(\moodle_exception::class);
         transaction::create_for('enrol_fee', 'fee', $fee->id, $user->id, 'mpesa', '243812345678', 'Logistique');
+    }
+
+    public function test_pawapay_sandbox_is_a_test_without_cards(): void {
+        $this->resetAfterTest();
+        set_config('enablerealpayments', 0, 'local_ecousp');
+        [, $fee] = $this->paid_course(['provider' => 'pawapaysandbox', 'pawapaytoken' => 't']);
+        $user = $this->getDataGenerator()->create_user();
+        // The sandbox moves no money, so it works before real payments are enabled.
+        $tx = transaction::create_for('enrol_fee', 'fee', $fee->id, $user->id, 'airtel', '243973456789', 'Logistique');
+        $this->assertSame('pawapaysandbox', $tx->get('provider'));
+        $this->assertTrue($tx->is_test());
+        $this->assertFalse($tx->is_simulation());
+
+        // PawaPay takes no cards: the card is not offered, even when ticked.
+        $config = ['provider' => 'pawapay', 'methods' => array_fill_keys(gateway::METHODS, 1)];
+        $this->assertSame(['mpesa', 'orange', 'airtel'], gateway::enabled_methods($config));
+        $this->assertSame(gateway::METHODS, gateway::enabled_methods(['provider' => 'simulation']));
+        $this->expectException(\moodle_exception::class);
+        transaction::create_for('enrol_fee', 'fee', $fee->id, $user->id, 'card', null, 'Logistique');
     }
 
     public function test_pending_payment_expires(): void {
@@ -167,76 +186,131 @@ final class transaction_test extends \advanced_testcase {
         $this->assertSame('+243 81 ••• 5678', transaction::mask_phone('243812345678'));
     }
 
-    public function test_cinetpay_check_validates_amount_and_currency(): void {
-        $this->resetAfterTest();
-        set_config('enablerealpayments', 1, 'local_ecousp');
-        [$course, $fee] = $this->paid_course(['provider' => 'cinetpay', 'cinetpayapikey' => 'k', 'cinetpaysiteid' => '1',
-            'cinetpaysecret' => 's']);
-        $user = $this->getDataGenerator()->create_user();
-        $tx = transaction::create_for('enrol_fee', 'fee', $fee->id, $user->id, 'mpesa', '243812345678', 'Logistique');
-        $this->assertSame('cinetpay', $tx->get('provider'));
-
-        $provider = new class (['cinetpayapikey' => 'k', 'cinetpaysiteid' => '1', 'cinetpaysecret' => 's']) extends cinetpay {
-            /** @var array Next answer. */
-            public array $answer = [];
+    /**
+     * PawaPay provider whose API calls are recorded and answered by the test.
+     *
+     * @param bool $sandbox
+     * @return pawapay
+     */
+    protected function fake_pawapay(bool $sandbox = false): pawapay {
+        return new class (['pawapaytoken' => 't'], $sandbox) extends pawapay {
+            /** @var array Next answer: HTTP code and body. */
+            public array $answer = [200, []];
             /** @var array Requests sent. */
             public array $sent = [];
 
             /**
              * Records the request and returns the prepared answer.
              *
-             * @param string $url
-             * @param array $data
+             * @param string $method
+             * @param string $path
+             * @param array|null $data
              * @return array
              */
-            protected function post(string $url, array $data): array {
-                $this->sent[] = [$url, $data];
+            protected function request(string $method, string $path, ?array $data = null): array {
+                $this->sent[] = [$method, $path, $data];
                 return $this->answer;
             }
         };
+    }
 
-        $provider->answer = ['code' => '201', 'data' => ['payment_url' => 'https://checkout.cinetpay.com/payment/x',
-            'payment_token' => 'tok']];
+    public function test_pawapay_start_and_check(): void {
+        $this->resetAfterTest();
+        set_config('enablerealpayments', 1, 'local_ecousp');
+        [, $fee] = $this->paid_course(['provider' => 'pawapay', 'pawapaytoken' => 't']);
+        $user = $this->getDataGenerator()->create_user();
+        $tx = transaction::create_for('enrol_fee', 'fee', $fee->id, $user->id, 'mpesa', '243813456789', 'Logistique');
+        $this->assertSame('pawapay', $tx->get('provider'));
+        $this->assertFalse($tx->is_test());
+        $depositid = pawapay::deposit_id($tx->get('reference'));
+
+        $provider = $this->fake_pawapay();
+        $provider->answer = [200, ['depositId' => $depositid, 'status' => 'ACCEPTED']];
         $url = $provider->start($tx);
-        $this->assertSame('https://checkout.cinetpay.com/payment/x', $url->out(false));
-        $this->assertSame('MOBILE_MONEY', $provider->sent[0][1]['channels']);
-        $this->assertSame($tx->get('reference'), $provider->sent[0][1]['transaction_id']);
-        $this->assertEquals(25, $provider->sent[0][1]['amount']);
+        $this->assertStringContainsString('/payment/gateway/ecousp/return.php', $url->out(false));
+        [$method, $path, $sent] = $provider->sent[0];
+        $this->assertSame(['POST', '/v2/deposits'], [$method, $path]);
+        $this->assertSame($depositid, $sent['depositId']);
+        $this->assertSame(['type' => 'MMO', 'accountDetails' => ['phoneNumber' => '243813456789',
+            'provider' => 'VODACOM_MPESA_COD']], $sent['payer']);
+        $this->assertSame(['25', 'USD'], [$sent['amount'], $sent['currency']]);
+        $this->assertMatchesRegularExpression('/^[a-zA-Z0-9 ]{4,22}$/', $sent['customerMessage']);
+        $this->assertSame($tx->get('reference'), $sent['clientReferenceId']);
+        // While pending, the deposit id is kept so that the callback finds the payment.
+        $this->assertSame($depositid, (new transaction($tx->get('id')))->get('providerref'));
 
-        $provider->answer = ['code' => '662', 'data' => ['status' => 'WAITING_FOR_CUSTOMER_PAYMENT']];
+        $provider->answer = [200, ['status' => 'FOUND', 'data' => ['depositId' => $depositid, 'status' => 'PROCESSING']]];
         $this->assertSame(provider::PENDING, $provider->check($tx)['status']);
+        $this->assertSame(['GET', '/v2/deposits/' . $depositid], array_slice($provider->sent[1], 0, 2));
 
-        $provider->answer = ['code' => '00', 'data' => ['status' => 'ACCEPTED', 'amount' => '5', 'currency' => 'USD']];
+        $provider->answer = [200, ['status' => 'FOUND', 'data' => ['status' => 'COMPLETED', 'amount' => '5.00',
+            'currency' => 'USD']]];
         $this->assertSame(provider::FAILED, $provider->check($tx)['status'], 'A smaller amount is refused');
 
-        $provider->answer = ['code' => '00', 'data' => ['status' => 'ACCEPTED', 'amount' => '25', 'currency' => 'CDF']];
+        $provider->answer = [200, ['status' => 'FOUND', 'data' => ['status' => 'COMPLETED', 'amount' => '25.00',
+            'currency' => 'CDF']]];
         $this->assertSame(provider::FAILED, $provider->check($tx)['status'], 'Another currency is refused');
 
-        $provider->answer = ['code' => '00', 'data' => ['status' => 'ACCEPTED', 'amount' => '25', 'currency' => 'USD',
-            'operator_id' => 'MP123']];
+        $provider->answer = [200, ['status' => 'FOUND', 'data' => ['status' => 'COMPLETED', 'amount' => '25.00',
+            'currency' => 'USD', 'providerTransactionId' => 'MP123']]];
         $result = $provider->check($tx);
         $this->assertSame(provider::SUCCESS, $result['status']);
         $this->assertSame('MP123', $result['providerref']);
 
-        $provider->answer = ['code' => '600', 'data' => ['status' => 'REFUSED']];
+        $provider->answer = [200, ['status' => 'FOUND', 'data' => ['status' => 'FAILED',
+            'failureReason' => ['failureCode' => 'INSUFFICIENT_BALANCE']]]];
+        $this->assertSame([provider::FAILED, 'INSUFFICIENT_BALANCE'], array_values(array_intersect_key(
+            $provider->check($tx),
+            ['status' => 1, 'message' => 1]
+        )));
+
+        // Unknown to PawaPay: still pending at first, failed once it can no longer arrive.
+        $provider->answer = [200, ['status' => 'NOT_FOUND']];
+        $this->assertSame(provider::PENDING, $provider->check($tx)['status']);
+        $tx->set('timecreated', time() - HOURSECS);
         $this->assertSame(provider::FAILED, $provider->check($tx)['status']);
 
-        $provider->answer = ['code' => '608', 'description' => 'Bad key'];
+        // No answer at all: nothing is decided.
+        $provider->answer = [0, []];
+        $this->assertSame(provider::PENDING, $provider->check($tx)['status']);
+
+        // Applying the success enrols the learner and keeps the operator reference.
+        $tx = new transaction($tx->get('id'));
+        $tx->apply_result(['status' => provider::SUCCESS, 'providerref' => 'MP123']);
+        $this->assertTrue(is_enrolled(\context_course::instance($fee->courseid), $user));
+        $this->assertSame('MP123', $tx->get('providerref'));
+
+        $provider->answer = [400, ['status' => 'REJECTED', 'failureReason' => ['failureCode' => 'INVALID_PHONE_NUMBER']]];
         $this->expectException(\moodle_exception::class);
+        $this->expectExceptionMessageMatches('/INVALID_PHONE_NUMBER/');
         $provider->start($tx);
     }
 
-    public function test_cinetpay_token_and_amounts(): void {
-        $provider = new cinetpay(['cinetpaysecret' => 'secret']);
-        $post = ['cpm_site_id' => '1', 'cpm_trans_id' => 'ECP-1', 'cpm_amount' => '100'];
-        $token = hash_hmac('sha256', '1ECP-1100', 'secret');
-        $this->assertTrue($provider->verify_token($post, $token));
-        $this->assertFalse($provider->verify_token($post, 'forged'));
-        $this->assertFalse((new cinetpay([]))->verify_token($post, $token));
+    public function test_pawapay_deposit_id_and_amounts(): void {
+        $this->resetAfterTest();
+        $id = pawapay::deposit_id('ECP-261204-ABC123');
+        $this->assertMatchesRegularExpression('/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/', $id);
+        $this->assertSame($id, pawapay::deposit_id('ECP-261204-ABC123'), 'Always the same id for a payment');
+        $this->assertNotSame($id, pawapay::deposit_id('ECP-261204-ABC124'));
 
-        $this->assertSame(50000, cinetpay::format_amount(49998, 'CDF'));
-        $this->assertSame(25.5, cinetpay::format_amount(25.5, 'USD'));
-        $this->assertSame('Formation Ebola', cinetpay::clean_description('Formation <Ebola>'));
+        $pattern = '/^([0]|([1-9][0-9]{0,17}))([.][0-9]{0,3}[1-9])?$/';
+        foreach (
+            [[25, 'USD', '25'], [25.5, 'USD', '25.5'], [25.25, 'USD', '25.25'], [10.999, 'USD', '11'],
+                [50000, 'CDF', '50000'], [49998.4, 'CDF', '49999']] as [$amount, $currency, $expected]
+        ) {
+            $formatted = pawapay::format_amount($amount, $currency);
+            $this->assertSame($expected, $formatted);
+            $this->assertMatchesRegularExpression($pattern, $formatted);
+        }
+    }
+
+    public function test_pawapay_unknown_operator_is_refused(): void {
+        $this->resetAfterTest();
+        [, $fee] = $this->paid_course();
+        $user = $this->getDataGenerator()->create_user();
+        $tx = transaction::create_for('enrol_fee', 'fee', $fee->id, $user->id, 'card', null, 'Logistique');
+        $this->expectException(\moodle_exception::class);
+        $this->fake_pawapay(true)->start($tx);
     }
 
     public function test_privacy_export_and_delete(): void {

@@ -40,6 +40,9 @@ class transaction extends \core\persistent {
     /** @var string Abandoned by the payer, or expired. */
     const STATUS_CANCELLED = 'cancelled';
 
+    /** @var string[] Providers with which no money moves. */
+    const TEST_PROVIDERS = ['simulation', 'pawapaysandbox'];
+
     /** @var int A pending payment older than this is considered abandoned. */
     const EXPIRY = DAYSECS;
 
@@ -184,6 +187,15 @@ class transaction extends \core\persistent {
      * @return bool
      */
     public function is_test(): bool {
+        return in_array($this->get('provider'), self::TEST_PROVIDERS, true);
+    }
+
+    /**
+     * Whether the transaction is answered on the simulated operator screen.
+     *
+     * @return bool
+     */
+    public function is_simulation(): bool {
         return $this->get('provider') === 'simulation';
     }
 
