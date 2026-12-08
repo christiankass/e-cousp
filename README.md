@@ -128,7 +128,7 @@ Ce que contient la version 0.6.0 :
 - **Mon espace** `local/ecousp/espace.php`, dans le menu principal des personnes connectées (il remplace « Tableau de bord » et « Mes cours ») :
   - *Mes apprentissages* : formations en cours avec leur progression, formations terminées, et des suggestions du catalogue tant que l'apprenant n'en suit aucune ;
   - *Espace formateur*, pour les personnes qui enseignent dans au moins une formation ou peuvent en créer : formations animées avec leur état de validation, le nombre d'apprenants et des raccourcis (participants, notes, achèvement, fiche catalogue, validation), bouton « Créer une formation ».
-- **Création de compte par e-mail** activée à l'installation et à la mise à jour (réglage Moodle `registerauth`).
+- **Création de compte par e-mail** activée à l'installation et à la mise à jour (réglages Moodle `registerauth` et `authloginviaemail` : on se connecte avec son adresse e-mail, même si elle contient « + » ou une apostrophe). Après le premier profil (nom, prénom), l'apprenant arrive sur *Mon espace*.
 
 - **Page de présentation** `local/ecousp/course.php` de chaque formation du catalogue : description, programme (sections et activités), public cible, formateurs, et bouton adapté (s'inscrire, continuer, ou formation réservée).
 - **Catalogue public** `local/ecousp/catalogue.php` : formations publiées, filtres par thématique, langue, niveau, format et type d'accès, recherche par mot-clé. Les formations réservées n'apparaissent qu'aux personnes inscrites.

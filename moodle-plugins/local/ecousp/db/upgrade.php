@@ -118,5 +118,13 @@ function xmldb_local_ecousp_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026112401, 'local', 'ecousp');
     }
 
+    if ($oldversion < 2026120800) {
+        // Fresh installs lost "log in with the e-mail address": Moodle applies its default
+        // settings after the plugins are installed. Accounts whose address has characters
+        // not allowed in usernames (+, ') could not log in.
+        \local_ecousp\signup::enable();
+        upgrade_plugin_savepoint(true, 2026120800, 'local', 'ecousp');
+    }
+
     return true;
 }

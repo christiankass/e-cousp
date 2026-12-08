@@ -46,6 +46,42 @@ class signup {
     }
 
     /**
+     * Remember that the user is filling in their profile for the first time.
+     *
+     * New accounts have no name: Moodle sends them to the profile form at first login,
+     * then to the "Preferences" page once it is saved. The flag set here lets
+     * {@see self::after_profile_setup()} send them on to their learning space instead.
+     */
+    public static function mark_profile_setup(): void {
+        global $PAGE, $SESSION, $USER;
+        if (!isloggedin() || isguestuser() || !$PAGE->has_set_url()) {
+            return;
+        }
+        $editurl = new \moodle_url('/user/edit.php');
+        if ($PAGE->url->compare($editurl, URL_MATCH_BASE) && user_not_fully_set_up($USER, true)) {
+            $SESSION->local_ecousp_profilesetup = 1;
+        }
+    }
+
+    /**
+     * After the first profile is saved, go to "My space" rather than to "Preferences".
+     *
+     * Called on every page that requires login; only acts once, right after the save.
+     * (Moodle has already replaced the page asked before login by the profile form.)
+     */
+    public static function after_profile_setup(): void {
+        global $SCRIPT, $SESSION, $USER;
+        if (empty($SESSION->local_ecousp_profilesetup) || user_not_fully_set_up($USER, true)) {
+            return;
+        }
+        unset($SESSION->local_ecousp_profilesetup);
+        if ($SCRIPT !== '/user/preferences.php') {
+            return;
+        }
+        redirect(new \moodle_url('/local/ecousp/espace.php'));
+    }
+
+    /**
      * Short sign-up form: the e-mail address is typed once and becomes the username,
      * the city is not asked.
      *
