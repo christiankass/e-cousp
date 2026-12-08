@@ -51,7 +51,7 @@
     gap: .25rem .75rem;
     align-items: baseline;
     background: var(--pe-warningbg);
-    border: 1px solid #fedf89;
+    border: 0;
     color: var(--pe-warning);
     border-radius: 8px;
     padding: .75rem 1rem;
@@ -347,19 +347,6 @@
     margin-bottom: 1.5rem;
 }
 
-.paygw-ecousp-result-success {
-    border-top: 4px solid var(--pe-success);
-}
-
-.paygw-ecousp-result-pending {
-    border-top: 4px solid var(--pe-warning);
-}
-
-.paygw-ecousp-result-failed,
-.paygw-ecousp-result-cancelled {
-    border-top: 4px solid var(--pe-error);
-}
-
 /* Status badges (real state, so they carry colour). */
 .paygw-ecousp-status {
     display: inline-block;
@@ -392,7 +379,7 @@
 
 .paygw-ecousp-tag {
     display: inline-block;
-    border: 1px solid #fedf89;
+    background: var(--pe-warningbg);
     color: var(--pe-warning);
     border-radius: 9999px;
     padding: 0 .5rem;
@@ -403,7 +390,6 @@
 /* Receipt. */
 .paygw-ecousp-receipt {
     max-width: 640px;
-    border-top: 4px solid var(--pe-blue);
 }
 
 .paygw-ecousp-receipt-head {

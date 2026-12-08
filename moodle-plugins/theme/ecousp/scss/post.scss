@@ -405,10 +405,6 @@ button:focus-visible {
     li {
         border-top: 2px solid $ecousp-line;
         padding-top: 1.25rem;
-
-        &:first-child {
-            border-top-color: $primary;
-        }
     }
 
     h3 {
@@ -1189,7 +1185,7 @@ button:focus-visible {
 
 .ecousp-state-published {
     background: #ECFDF3;
-    border-color: #ABEFC6;
+    border-color: transparent;
     color: $ecousp-green;
 }
 
@@ -1198,7 +1194,7 @@ button:focus-visible {
 .ecousp-state-validated,
 .ecousp-state-approved {
     background: #FFFAEB;
-    border-color: #FEDF89;
+    border-color: transparent;
     color: #B54708;
 }
 
@@ -1520,4 +1516,32 @@ button:focus-visible {
             width: 100%;
         }
     }
+}
+
+// Pas de bordures colorées (demande du COUSP, décembre 2026) : les encadrés gardent
+// leur fond teinté, sans liseré bleu, jaune, vert ou rouge autour.
+.alert,
+.que .formulation,
+.que .outcome,
+.que .comment,
+.que .info {
+    border-color: transparent;
+}
+
+.que .info {
+    background: $ecousp-soft;
+}
+
+.course-content .current::before {
+    border-left: 0;
+}
+
+.courseindex .courseindex-item.pageitem,
+.listitem[data-selected='1'] {
+    border-left-color: transparent;
+}
+
+.activity-information .badge,
+.completion-info .badge {
+    border-color: transparent;
 }
