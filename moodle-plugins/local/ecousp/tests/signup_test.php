@@ -46,6 +46,63 @@ final class signup_test extends \advanced_testcase {
     }
 
     /**
+     * An address with characters dropped from the username (+, ') still logs in, by e-mail.
+     */
+    public function test_login_with_email_not_username(): void {
+        global $CFG;
+        $this->resetAfterTest();
+        set_config('authloginviaemail', 0);
+        signup::enable();
+        $this->assertSame('1', (string) $CFG->authloginviaemail);
+
+        $email = 'Marie.Ilunga+cousp@Example.org';
+        $user = $this->getDataGenerator()->create_user([
+            'auth' => 'email',
+            'email' => $email,
+            'username' => signup::username_from_email($email),
+            'password' => 'Motdepasse-123!',
+        ]);
+        $reason = null;
+        $loggedin = authenticate_user_login(\core_text::strtolower($email), 'Motdepasse-123!', false, $reason, false);
+        $this->assertNotFalse($loggedin);
+        $this->assertEquals($user->id, $loggedin->id);
+    }
+
+    /**
+     * Saving the profile for the first time leads to "My space", once.
+     */
+    public function test_after_profile_setup(): void {
+        global $PAGE, $SCRIPT, $SESSION;
+        $this->resetAfterTest();
+        $user = $this->getDataGenerator()->create_user(['firstname' => '', 'lastname' => '']);
+        $this->setUser($user);
+        $PAGE->set_url('/user/edit.php', ['id' => $user->id]);
+        signup::mark_profile_setup();
+        $this->assertNotEmpty($SESSION->local_ecousp_profilesetup);
+
+        // Profile still incomplete: nothing happens.
+        signup::after_profile_setup();
+        $this->assertNotEmpty($SESSION->local_ecousp_profilesetup);
+
+        // Names saved, Moodle shows "Preferences": go to "My space" instead.
+        global $USER;
+        $USER->firstname = 'Marie';
+        $USER->lastname = 'Ilunga';
+        $SCRIPT = '/user/preferences.php';
+        try {
+            signup::after_profile_setup();
+            $this->fail('No redirect');
+        } catch (\moodle_exception $e) {
+            $this->assertSame('redirecterrordetected', $e->errorcode);
+        }
+        $this->assertEmpty($SESSION->local_ecousp_profilesetup ?? null);
+
+        // Later visits to "Preferences" are left alone.
+        signup::after_profile_setup();
+        $this->assertDebuggingNotCalled();
+    }
+
+    /**
      * The username made from the e-mail address is valid and free.
      */
     public function test_username_from_email(): void {

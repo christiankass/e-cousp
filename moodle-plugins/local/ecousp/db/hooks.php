@@ -29,4 +29,8 @@ $callbacks = [
         'hook' => \core\hook\navigation\primary_extend::class,
         'callback' => [\local_ecousp\hook_callbacks::class, 'primary_extend'],
     ],
+    [
+        'hook' => \core\hook\output\before_standard_head_html_generation::class,
+        'callback' => [\local_ecousp\hook_callbacks::class, 'before_standard_head_html'],
+    ],
 ];

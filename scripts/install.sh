@@ -40,6 +40,8 @@ docker compose exec -T --user www-data php php admin/cli/cfg.php --name=enablebl
 # L'installation remet les réglages par défaut après celle des plugins : on rétablit
 # ceux du COUSP (création de compte par e-mail, accueil e-COUSP pour les visiteurs).
 docker compose exec -T --user www-data php php admin/cli/cfg.php --name=registerauth --set=email
+docker compose exec -T --user www-data php php admin/cli/cfg.php --name=authloginviaemail --set=1
+docker compose exec -T --user www-data php php admin/cli/cfg.php --name=emailchangeconfirmation --set=1
 docker compose exec -T --user www-data php php admin/cli/cfg.php --name=defaulthomepage --set=0
 docker compose exec -T --user www-data php php admin/cli/cfg.php --name=frontpage --set=
 docker compose exec -T --user www-data php php admin/cli/cfg.php --name=frontpageloggedin --set=

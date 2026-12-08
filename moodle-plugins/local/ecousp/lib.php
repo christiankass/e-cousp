@@ -64,3 +64,18 @@ function local_ecousp_extend_navigation_course(navigation_node $navigation, stdC
 function local_ecousp_extend_signup_form($mform): void {
     \local_ecousp\signup::extend_form($mform);
 }
+
+/**
+ * After the first profile is saved, go to "My space", see {@see \local_ecousp\signup::after_profile_setup()}.
+ *
+ * @param stdClass|int|null $courseorid
+ * @param bool $autologinguest
+ * @param cm_info|stdClass|null $cm
+ * @param bool $setwantsurltome
+ * @param bool $preventredirect
+ */
+function local_ecousp_after_require_login($courseorid, $autologinguest, $cm, $setwantsurltome, $preventredirect): void {
+    if (!$preventredirect && !during_initial_install()) {
+        \local_ecousp\signup::after_profile_setup();
+    }
+}

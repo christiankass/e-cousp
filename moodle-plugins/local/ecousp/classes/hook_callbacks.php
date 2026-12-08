@@ -65,4 +65,16 @@ class hook_callbacks {
             new \pix_icon('i/report', '')
         );
     }
+
+    /**
+     * Every page: notice when a new account opens the profile form for the first time.
+     *
+     * @param \core\hook\output\before_standard_head_html_generation $hook
+     */
+    public static function before_standard_head_html(\core\hook\output\before_standard_head_html_generation $hook): void {
+        if (during_initial_install()) {
+            return;
+        }
+        signup::mark_profile_setup();
+    }
 }
