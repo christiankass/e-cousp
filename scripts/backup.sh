@@ -25,11 +25,11 @@ git log -1 --format='%H %s' > "$WORK/version.txt" 2>/dev/null || true
 [ -s "$WORK/base.dump" ] || { echo "Échec : base.dump vide" >&2; exit 1; }
 
 # Copies hebdomadaire et mensuelle (liens physiques : pas d'espace en plus).
-[ "$(date +%u)" = 7 ] && cp -al "$WORK" "$DEST/weekly/$STAMP"
-[ "$(date +%d)" = 01 ] && cp -al "$WORK" "$DEST/monthly/$STAMP"
+if [ "$(date +%u)" = 7 ]; then cp -al "$WORK" "$DEST/weekly/$STAMP"; fi
+if [ "$(date +%d)" = 01 ]; then cp -al "$WORK" "$DEST/monthly/$STAMP"; fi
 
 prune() { # dossier, nombre à garder
-    ls -1d "$1"/*/ 2>/dev/null | sort | head -n -"$2" | xargs -r rm -rf
+    find "$1" -mindepth 1 -maxdepth 1 -type d | sort | head -n -"$2" | xargs -r rm -rf
 }
 prune "$DEST/daily" 7
 prune "$DEST/weekly" 4

@@ -131,8 +131,8 @@ jobs:
             bash repo/scripts/deploy-vps.sh
       - name: Site answers through Caddy and nothing else is exposed
         run: |
-          curl -fsS http://localhost/login/index.php | grep -q 'e-COUSP'
-          curl -fsS http://localhost/ | grep -q 'e-COUSP'
+          curl -fsS http://localhost/login/index.php -o /tmp/p.html && grep -q 'e-COUSP' /tmp/p.html
+          curl -fsS http://localhost/ -o /tmp/h.html && grep -q 'e-COUSP' /tmp/h.html
           cd /opt/e-cousp
           sudo docker compose ps
           test "$(sudo docker compose ps --format '{{.Service}} {{.Publishers}}' | grep -v '^caddy' | grep -c '0.0.0.0')" = 0
@@ -144,7 +144,7 @@ jobs:
           sudo ECOUSP_BACKUP_DIR=/tmp/ecousp-backups /opt/e-cousp/scripts/backup.sh
           sudo ls -l /tmp/ecousp-backups/daily/*/
           sudo /opt/e-cousp/scripts/update-vps.sh
-          curl -fsS http://localhost/login/index.php | grep -q 'e-COUSP'
+          curl -fsS http://localhost/login/index.php -o /tmp/p.html && grep -q 'e-COUSP' /tmp/p.html
       - name: Logs on failure
         if: failure()
         run: cd /opt/e-cousp && sudo docker compose logs --tail=80
