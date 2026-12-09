@@ -19,6 +19,7 @@ Elle s'adresse à quatre publics : les personnes qui **utilisent** la plateforme
 | 9 | [Préparer la mise en ligne](09-mise-en-ligne.md) | Informaticien, direction | Liste de contrôle pour la production |
 | 10 | [Questions fréquentes et dépannage](10-faq.md) | Tous | Réponses courtes aux problèmes courants |
 | 11 | [Déployer sur un serveur (VPS)](11-deploiement-vps.md) | Informaticien | Installer la production sur un VPS Ubuntu en une commande, HTTPS, sauvegardes, mises à jour, restauration |
+| 12 | [Installer sur Windows Server](12-installation-windows-server.md) | Informaticien | Installation native (IIS, PHP, PostgreSQL) à côté d'autres applications, sans Docker |
 | – | [Glossaire](glossaire.md) | Tous | Les termes du COUSP et de Moodle utilisés dans cette documentation |
 
 ## Documents thématiques

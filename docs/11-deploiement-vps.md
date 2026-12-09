@@ -14,7 +14,7 @@ Ce guide installe e-COUSP en production sur un serveur virtuel (VPS), par exempl
 
 ### Pourquoi pas Windows Server
 
-e-COUSP tourne dans des conteneurs Docker **Linux**. Sur Windows Server, ces conteneurs demandent WSL 2 ou Hyper-V, donc la virtualisation imbriquée, que les VPS Contabo n'offrent pas (seulement les serveurs dédiés et VDS). Il faut donc un VPS sous Linux. Chez Contabo : panneau client, le VPS, menu **⋮ > Reinstall**, image **Ubuntu 24.04**. La réinstallation **efface tout** le contenu du serveur.
+e-COUSP tourne dans des conteneurs Docker **Linux**. Sur Windows Server, ces conteneurs demandent WSL 2 ou Hyper-V, donc la virtualisation imbriquée, que les VPS Contabo n'offrent pas (seulement les serveurs dédiés et VDS). Il faut donc soit un VPS sous Linux (chez Contabo : panneau client, le VPS, menu **⋮ > Reinstall**, image **Ubuntu 24.04** ; la réinstallation **efface tout** le contenu du serveur), soit l'installation native décrite dans [Installer sur Windows Server](12-installation-windows-server.md).
 
 ## Installation (une seule fois)
 
