@@ -122,6 +122,6 @@ final class my_space_test extends \advanced_testcase {
         $data = $this->export($user->id);
         $this->assertTrue($data['isteachview']);
         $this->assertFalse($data['hasteaching']);
-        $this->assertStringContainsString('/course/edit.php', $data['createurl']);
+        $this->assertStringContainsString('/local/ecousp/cours.php', $data['createurl']);
     }
 }

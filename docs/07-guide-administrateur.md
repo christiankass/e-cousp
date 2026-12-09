@@ -69,10 +69,23 @@ Les rôles COUSP sont créés à l'installation. Correspondance complète des pr
 | Relecteur scientifique | `ecousp_reviewer` | Catégorie ou formation | Relecture des formations soumises |
 | Coordonnateur provincial de formation | `ecousp_provcoordinator` | **Système** (la province vient de son profil) | Tableau de bord provincial |
 | Responsable pédagogique COUSP | `ecousp_pedagogicallead` | Système ou catégorie | Validation, approbation, publication, tableau de bord global |
-| Enseignant | `editingteacher` | Formation | Formateur |
+| Formateur e-COUSP | `ecousp_trainer` | **Système** (donné par la page Formateurs) | Crée ses formations depuis Mon espace, sans accès à l'administration |
+| Enseignant | `editingteacher` | Formation | Formateur d'une formation (donné automatiquement à celui qui la crée) |
 | Gestionnaire | `manager` | Système | Administrateur fonctionnel : a toutes les capacités COUSP |
 
 Attribuer un rôle système : **Administration du site > Utilisateurs > Permissions > Attribuer des rôles système**. Attribuer un rôle de catégorie : dans la catégorie de cours, **Plus > Attribuer des rôles**.
+
+### Formateurs
+
+Les formateurs n'ont **pas** accès à l'administration. Page **Demandes de formateur** : Administration du site > Utilisateurs > Comptes > Demandes de formateur, ou bouton **Demandes de formateur** dans l'espace formateur des gestionnaires et responsables pédagogiques (capacité `local/ecousp:managetrainers`).
+
+![Demandes de formateur](images/demandes-formateur.jpg)
+
+- **Demandes en attente** : accepter (message facultatif) ou refuser (motif obligatoire, envoyé à la personne, qui peut redemander).
+- **Nommer formateur** : saisir l'adresse e-mail d'un compte existant ; la personne devient formateur tout de suite et reçoit un message.
+- **Retirer le rôle** (motif obligatoire) : la personne ne peut plus créer de formation ; ses formations restent en place.
+
+Un formateur crée des formations dans toutes les thématiques. Elles restent masquées jusqu'à leur publication par le circuit de validation, et leur contenu est verrouillé pendant la validation.
 
 ### Sécurité des comptes à privilèges
 
@@ -93,7 +106,7 @@ Une cohorte « Province : … » par province (identifiant `ecousp_prov_CODE`), 
 
 ### Délivrance
 
-Automatique dès que Moodle marque une formation comme terminée. Une tâche planifiée (« Délivrer les certificats de réussite manquants », chaque heure) rattrape les oublis, par exemple si l'achèvement a été calculé pendant une coupure. L'apprenant est notifié par e-mail et dans la cloche.
+Selon la fiche de chaque formation : **automatique** dès que Moodle marque la formation comme terminée (cours importés, réglage par défaut des anciens cours), ou **par le formateur** depuis la page Apprenants et notes, avec la note et le nom du formateur imprimés (certificat de réussite ou diplôme). Dans le second cas, l'achèvement ne délivre rien tout seul. Une tâche planifiée (« Délivrer les certificats de réussite manquants », chaque heure) rattrape les oublis, par exemple si l'achèvement a été calculé pendant une coupure. L'apprenant est notifié par e-mail et dans la cloche.
 
 ### Registre des certificats
 

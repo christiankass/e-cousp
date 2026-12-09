@@ -2,61 +2,85 @@
 
 Ce guide s'adresse aux personnes qui conçoivent et animent des formations. Il suppose de savoir se connecter et utiliser la plateforme comme apprenant ([guide de l'apprenant](03-guide-apprenant.md)).
 
-Pour devenir formateur, un administrateur vous attribue le rôle **Enseignant** dans une formation, ou le droit de créer des formations dans une catégorie.
+Le formateur **n'a jamais accès à l'administration du site**. Tout se fait depuis **Mon espace > Espace formateur** : créer la formation, la remplir, la soumettre à validation, noter les apprenants et leur délivrer le certificat ou le diplôme.
+
+## Devenir formateur
+
+Deux chemins, au choix du COUSP :
+
+1. **La personne en fait la demande.** Avec son compte e-COUSP, elle ouvre **Mon espace** et clique sur **Devenir formateur** (encadré « Enseigner sur e-COUSP » en bas de la page). Elle indique son organisation, sa fonction, ses domaines d'expertise, la formation qu'elle souhaite créer et sa motivation. Le COUSP est prévenu par message ; elle reçoit la réponse par message et par e-mail.
+2. **L'administrateur la nomme directement**, par son adresse e-mail (voir le [guide de l'administrateur](07-guide-administrateur.md#formateurs)).
+
+![Formulaire « Devenir formateur »](images/devenir-formateur.jpg)
+
+Une fois acceptée, la personne a le rôle **Formateur e-COUSP** : l'onglet **Espace formateur** et le bouton **Créer une formation** apparaissent dans Mon espace.
 
 ## L'espace formateur
-
-Dans **Mon espace**, l'onglet **Espace formateur** apparaît dès que vous enseignez dans au moins une formation ou pouvez en créer.
 
 ![Espace formateur](images/espace-formateur.jpg)
 
 Pour chaque formation animée :
 
-- son **état de validation** (brouillon, en relecture, publiée…) ;
-- le **nombre d'apprenants** ;
-- des raccourcis : **Participants**, **Notes**, **Achèvement** (progression de chaque apprenant), **Fiche catalogue**, **Validation**, **Modifier le contenu**.
+- son **état de validation** (brouillon, en relecture, publiée…) et le nombre d'**apprenants** ;
+- **Gérer la formation** : ouvre l'atelier de la formation ;
+- des raccourcis : **Participants**, **Apprenants et notes**, **Suivi de l'achèvement**, **Fiche catalogue**, **Validation institutionnelle**.
 
-En haut de l'espace : **Créer une formation** et, si des formations attendent votre action, **Formations à valider**.
-
-## Deux façons de produire une formation
-
-| Méthode | Quand l'utiliser |
-| --- | --- |
-| **Dans Moodle**, avec l'éditeur de cours | Formation animée par un formateur, contenus qui évoluent souvent, devoirs, forums, classes virtuelles |
-| **En fichiers**, importés par une commande | Cours de référence du COUSP, relus comme du texte et reconstruits à l'identique sur chaque installation |
-
-La méthode en fichiers est décrite dans [contenus.md](contenus.md) (format `course.json`, leçons HTML, quiz GIFT, commande `import_courses.php`). Le reste de ce guide suit la méthode dans Moodle.
-
-## Créer une formation dans Moodle
+## Créer une formation
 
 1. **Mon espace > Espace formateur > Créer une formation**.
-2. Renseigner le **nom complet**, le **nom abrégé** (code, par exemple `COUSP-SIMR-201`), la **catégorie** (thématique), le **résumé** (affiché dans le catalogue) et l'**image** du cours (960 × 600 conseillé ; sans image, une couverture de couleur est générée).
-3. Dans **Achèvement**, activer le suivi d'achèvement : il est indispensable pour le certificat.
-4. Enregistrer, puis activer le **mode édition** pour ajouter les sections (modules) et les activités.
+2. Remplir la fiche : **titre**, **thématique**, **résumé** (affiché dans le catalogue), **photo de couverture** (960 × 600 conseillé), **public cible**, **durée estimée**, **niveau**, **langue**.
+3. Choisir le **document délivré** (certificat de réussite ou diplôme) et sa **délivrance** :
+   - **Délivré par le formateur, après notation** (par défaut) : vous notez vos apprenants et délivrez vous-même le document ;
+   - **Automatique** : le certificat part dès que l'apprenant a lu toutes les leçons obligatoires et réussi tous les quiz obligatoires.
+4. **Créer la formation**. Le code de la formation (par exemple `FORM-IEC-2026-01`) est attribué automatiquement.
 
 La formation reste **invisible du catalogue** tant qu'elle n'est pas publiée par le circuit de validation.
 
-### Activités conseillées
+## L'atelier de la formation
 
-| Activité Moodle | Usage COUSP |
-| --- | --- |
-| Page | Leçon (700 à 1 200 mots, lisible sur téléphone) |
-| Test (quiz) | Quiz de module, évaluation finale ; ajouter une explication à chaque question |
-| Fichier, URL | Documents de référence, sources |
-| Devoir | Production à rendre, corrigée par le formateur |
-| Forum | Échanges entre apprenants |
-| SCORM | Modules produits avec un outil auteur (à tester : Moodle ne gère qu'une partie du séquencement SCORM 2004) |
+![Atelier de la formation](images/atelier-formation.jpg)
 
-Les blocs de mise en forme des leçons (objectifs, remarque, à retenir, sources…) sont listés dans [contenus.md](contenus.md#leçons-html). Règles de contenu : études de cas fictives, aucune donnée de patient, sources citées.
+L'atelier montre la formation module par module :
 
-### Achèvement et certificat
+- **Ajouter un module** : titre et courte introduction (par exemple « Module 1 : Confirmer l'alerte ») ;
+- dans chaque module, **Ajouter :**
 
-Le certificat est délivré quand Moodle marque la formation comme **terminée**. Il faut donc :
+| Type | Ce que vous saisissez | Achèvement si « Obligatoire » |
+| --- | --- | --- |
+| **Leçon** | Le texte, mis en forme dans l'éditeur (titres, listes, tableaux, images) | L'apprenant l'a ouverte |
+| **Vidéo** | L'adresse YouTube ou Vimeo et des notes : la vidéo est lue dans la plateforme | L'apprenant l'a ouverte |
+| **Document** | Un fichier (PDF de préférence, 50 Mo au plus) | L'apprenant l'a ouvert |
+| **Quiz** | Les questions à choix multiple, une par une (énoncé, 2 à 4 réponses, la bonne réponse, une explication), la note de réussite et le nombre de tentatives | L'apprenant l'a réussi |
+| **Devoir** | Les consignes, la date limite et le barème ; l'apprenant rend un texte ou des fichiers | L'apprenant l'a rendu |
+| **Lien** | Une adresse externe (site de l'OMS, guide en ligne) | Facultatif par défaut |
 
-1. pour chaque activité qui compte, régler **Achèvement d'activité** (par exemple « afficher » pour une page, « note de passage » pour un quiz) ;
-2. dans **Plus > Achèvement de cours**, exiger l'achèvement de ces activités.
+![Créer un quiz](images/creer-quiz.jpg)
 
-Ne pas rendre obligatoires les sources et liens utiles.
+Chaque élément se **modifie** ou se **supprime** depuis l'atelier. Pour un quiz, **Questions** ouvre l'éditeur de questions de Moodle (autres types de questions, banque de questions). Pour un devoir, **Corriger** ouvre la correction.
+
+L'achèvement de la formation est réglé tout seul : la formation est terminée quand tous les éléments **Obligatoires** sont faits. Il n'y a rien à paramétrer.
+
+Règles de contenu : études de cas fictives, aucune donnée de patient, sources citées. Les blocs de mise en forme des leçons sont listés dans [contenus.md](contenus.md#leçons-html).
+
+### Formations en fichiers
+
+Les cours de référence du COUSP peuvent aussi être écrits en fichiers et importés par une commande (format `course.json`, leçons HTML, quiz GIFT, commande `import_courses.php`) : voir [contenus.md](contenus.md). Cette méthode est réservée à l'équipe technique.
+
+## Noter les apprenants et délivrer le certificat ou le diplôme
+
+Depuis l'atelier ou l'espace formateur : **Apprenants et notes**.
+
+![Apprenants et notes](images/apprenants-notes.jpg)
+
+Pour chaque apprenant : sa **progression**, ses **résultats** aux quiz et devoirs (en vert s'il atteint la note de réussite, en rouge sinon), la **note du formateur** sur 20, la **note finale** de la formation et l'état de son document.
+
+1. Saisir les **notes du formateur** et **Enregistrer les notes**. Elles sont aussi dans le carnet de notes de Moodle (élément « Note du formateur »).
+2. **Délivrer** : le certificat ou le diplôme est créé avec un numéro unique et un code QR. La note imprimée est votre note sur 20 ; sans note de votre part, c'est la note finale de la formation. L'apprenant est prévenu et le retrouve dans **Mon espace > Mes certificats**.
+3. En cas d'erreur, **Révoquer** (motif obligatoire) puis délivrer de nouveau : un nouveau numéro est attribué.
+
+![Diplôme délivré par le formateur](images/diplome.jpg)
+
+Le document porte deux signatures : le coordonnateur du COUSP et le formateur. N'importe qui peut en vérifier l'authenticité en scannant le code QR.
 
 ## La fiche catalogue
 
@@ -88,8 +112,8 @@ Repasser en **Gratuite** ou **Réservée** désactive le paiement. Le détail es
 
 Toute formation passe par le **circuit de validation institutionnelle** avant d'être publiée.
 
-1. Menu de la formation : **Plus > Validation institutionnelle**.
-2. **Soumettre à validation**, avec un commentaire facultatif pour les relecteurs.
+1. Dans l'atelier : **Soumettre à validation**, avec un message facultatif pour les relecteurs (ou menu de la formation : **Plus > Validation institutionnelle**).
+2. Pendant la validation, le contenu ne peut plus être modifié.
 3. Suivre l'état dans l'espace formateur. En cas de refus, le commentaire du relecteur indique quoi corriger : la formation revient en brouillon, il suffit de corriger et de soumettre à nouveau.
 
 Après publication, pour modifier une formation en profondeur, **Lancer une révision** (commentaire obligatoire) : elle repasse en brouillon et refait le circuit. Le détail est dans le [guide de la validation](05-guide-validation.md).
@@ -99,6 +123,6 @@ Après publication, pour modifier une formation en profondeur, **Lancer une rév
 - **Participants > Inscrire des utilisateurs** : inscription individuelle.
 - **Méthode d'inscription « Synchronisation des cohortes »** : inscrit d'un coup toute une province (cohorte « Province : Nord-Kivu », par exemple). Les nouveaux membres de la cohorte sont inscrits automatiquement.
 - **Achèvement** (raccourci de l'espace formateur) : qui a terminé quoi.
-- **Notes** : résultats aux quiz et devoirs.
+- **Apprenants et notes** : résultats aux quiz et devoirs, note du formateur, certificats et diplômes.
 
 Pour un suivi par province ou par pays, voir le [guide du suivi](06-guide-suivi.md) (réservé aux coordonnateurs et au responsable pédagogique).

@@ -53,6 +53,24 @@ class certificate {
     /** @var string Unknown number. */
     public const STATUS_UNKNOWN = 'unknown';
 
+    /** @var string Issued automatically when the course is completed. */
+    public const MODE_AUTO = 'auto';
+
+    /** @var string Issued by the trainer, after grading. */
+    public const MODE_TRAINER = 'trainer';
+
+    /** @var string[] Issue modes of a course. */
+    public const MODES = [self::MODE_AUTO, self::MODE_TRAINER];
+
+    /** @var string Certificate of achievement. */
+    public const DOCTYPE_CERTIFICATE = 'certificate';
+
+    /** @var string Diploma. */
+    public const DOCTYPE_DIPLOMA = 'diploma';
+
+    /** @var string[] Kinds of document. */
+    public const DOCTYPES = [self::DOCTYPE_CERTIFICATE, self::DOCTYPE_DIPLOMA];
+
     /**
      * A new unique number, e.g. 7KQ2M-XH4PD (about 49 bits of randomness).
      *
@@ -110,6 +128,11 @@ class certificate {
         if (!$timecompleted || !$user || !$course || $courseid == SITEID) {
             return null;
         }
+        $rules = self::course_rules($courseid);
+        if ($rules->certmode === self::MODE_TRAINER) {
+            // The trainer issues it from the learners page, after grading.
+            return null;
+        }
         $record = (object) [
             'code' => self::generate_code(),
             'userid' => $userid,
@@ -123,6 +146,10 @@ class certificate {
             'timerevoked' => 0,
             'revokedby' => 0,
             'revokedreason' => null,
+            'doctype' => $rules->doctype,
+            'grade' => null,
+            'issuedby' => 0,
+            'issuername' => null,
         ];
         $record->id = $DB->insert_record(self::TABLE, $record);
         audit::log('certificate', 'issue', (int) $record->id, $record->code);
@@ -130,6 +157,94 @@ class certificate {
             self::notify($record, $user);
         }
         return $record;
+    }
+
+    /**
+     * Certificate rules of a course: issue mode and kind of document.
+     *
+     * @param int $courseid
+     * @return \stdClass certmode, doctype.
+     */
+    public static function course_rules(int $courseid): \stdClass {
+        global $DB;
+        $meta = $DB->get_record('local_ecousp_course_meta', ['courseid' => $courseid], 'certmode, doctype');
+        return (object) [
+            'certmode' => $meta && in_array($meta->certmode, self::MODES, true) ? $meta->certmode : self::MODE_AUTO,
+            'doctype' => $meta && in_array($meta->doctype, self::DOCTYPES, true) ? $meta->doctype : self::DOCTYPE_CERTIFICATE,
+        ];
+    }
+
+    /**
+     * The trainer issues the certificate or diploma of a learner, with the final grade.
+     *
+     * Completion is not required: the trainer judges, after the tests and assignments.
+     * A learner holds one document per course; a revoked one is issued again with a new number.
+     *
+     * @param int $userid Learner.
+     * @param int $courseid
+     * @param string $grade Final grade printed on the document, '' for none.
+     * @param bool $notify
+     * @return \stdClass The certificate.
+     */
+    public static function award(int $userid, int $courseid, string $grade = '', bool $notify = true): \stdClass {
+        global $DB, $USER;
+        $context = \context_course::instance($courseid);
+        require_capability('local/ecousp:issuecertificates', $context);
+        if (!is_enrolled($context, $userid, '', true)) {
+            throw new \moodle_exception('award_notenrolled', 'local_ecousp');
+        }
+        $existing = $DB->get_record(self::TABLE, ['userid' => $userid, 'courseid' => $courseid]);
+        if ($existing && empty($existing->timerevoked)) {
+            return $existing;
+        }
+        $user = $DB->get_record('user', ['id' => $userid, 'deleted' => 0], '*', MUST_EXIST);
+        $course = $DB->get_record('course', ['id' => $courseid], '*', MUST_EXIST);
+        $timecompleted = (int) $DB->get_field_select(
+            'course_completions',
+            'MAX(timecompleted)',
+            'userid = :userid AND course = :courseid AND timecompleted > 0',
+            ['userid' => $userid, 'courseid' => $courseid]
+        );
+        $record = (object) [
+            'code' => self::generate_code(),
+            'userid' => $userid,
+            'courseid' => $courseid,
+            'fullname' => fullname($user, true),
+            'coursename' => format_string($course->fullname, true, ['context' => $context, 'escape' => false]),
+            'durationminutes' => (int) $DB->get_field('local_ecousp_course_meta', 'durationminutes', ['courseid' => $courseid]),
+            'timecompleted' => $timecompleted ?: time(),
+            'timecreated' => time(),
+            'timerevoked' => 0,
+            'revokedby' => 0,
+            'revokedreason' => null,
+            'doctype' => self::course_rules($courseid)->doctype,
+            'grade' => \core_text::substr(trim($grade), 0, 50) ?: null,
+            'issuedby' => (int) $USER->id,
+            'issuername' => fullname($USER, true),
+        ];
+        if ($existing) {
+            // Revoked earlier: the old number stays unknown, a new one is issued.
+            $DB->delete_records(self::TABLE, ['id' => $existing->id]);
+            audit::log('certificate', 'replace', (int) $existing->id, $existing->code);
+        }
+        $record->id = $DB->insert_record(self::TABLE, $record);
+        audit::log('certificate', 'award', (int) $record->id, $record->code);
+        if ($notify) {
+            self::notify($record, $user);
+        }
+        return $record;
+    }
+
+    /**
+     * Name of the document: "Certificate of achievement" or "Diploma".
+     *
+     * @param \stdClass $certificate
+     * @param string|null $lang
+     * @return string
+     */
+    public static function title(\stdClass $certificate, ?string $lang = null): string {
+        $key = ($certificate->doctype ?? '') === self::DOCTYPE_DIPLOMA ? 'diploma_title' : 'certificate_title';
+        return get_string_manager()->get_string($key, 'local_ecousp', null, $lang);
     }
 
     /**
@@ -146,9 +261,12 @@ class certificate {
                   JOIN {user} u ON u.id = cc.userid AND u.deleted = 0
                   JOIN {course} c ON c.id = cc.course
              LEFT JOIN {" . self::TABLE . "} cert ON cert.userid = cc.userid AND cert.courseid = cc.course
-                 WHERE cc.timecompleted > 0 AND cert.id IS NULL AND c.id <> :siteid";
+             LEFT JOIN {local_ecousp_course_meta} m ON m.courseid = cc.course
+                 WHERE cc.timecompleted > 0 AND cert.id IS NULL AND c.id <> :siteid
+                       AND (m.certmode IS NULL OR m.certmode <> :trainermode)";
         $count = 0;
-        foreach ($DB->get_records_sql($sql, ['siteid' => SITEID], 0, $limit) as $row) {
+        $params = ['siteid' => SITEID, 'trainermode' => self::MODE_TRAINER];
+        foreach ($DB->get_records_sql($sql, $params, 0, $limit) as $row) {
             if (self::issue((int) $row->userid, (int) $row->course, $notify)) {
                 $count++;
             }
@@ -259,6 +377,11 @@ class certificate {
     public static function can_download(\stdClass $certificate): bool {
         global $USER;
         if (has_capability('local/ecousp:managecertificates', \context_system::instance())) {
+            return true;
+        }
+        // The trainer of the course, to check or print the documents they issued.
+        $context = \context_course::instance((int) $certificate->courseid, IGNORE_MISSING);
+        if ($context && has_capability('local/ecousp:issuecertificates', $context)) {
             return true;
         }
         return (int) $certificate->userid === (int) $USER->id && empty($certificate->timerevoked);

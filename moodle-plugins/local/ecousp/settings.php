@@ -32,6 +32,13 @@ $ADMIN->add('reports', new admin_externalpage(
     'local/ecousp:managecertificates'
 ));
 
+$ADMIN->add('accounts', new admin_externalpage(
+    'local_ecousp_trainers',
+    get_string('trainers_title', 'local_ecousp'),
+    new moodle_url('/local/ecousp/formateurs.php'),
+    'local/ecousp:managetrainers'
+));
+
 if ($hassiteconfig) {
     $settings = new admin_settingpage('local_ecousp', get_string('pluginname', 'local_ecousp'));
 

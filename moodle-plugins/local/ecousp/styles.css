@@ -769,3 +769,439 @@
     padding-left: 1.25rem;
     border-left: 2px solid #EAECF0;
 }
+
+/* Trainer space: become a trainer, requests, course workshop, learners and grades. */
+.ecousp-builder-page {
+    max-width: 72rem;
+    margin: 0 auto;
+    color: #344054;
+}
+
+.ecousp-builder-page.ecousp-narrow {
+    max-width: 52rem;
+}
+
+.ecousp-builder-page .ecousp-lead {
+    font-size: 1.0625rem;
+    color: #475467;
+    max-width: 46rem;
+}
+
+.ecousp-muted {
+    color: #667085;
+}
+
+.ecousp-inline span + span::before {
+    content: "";
+    display: inline-block;
+    width: .75rem;
+}
+
+.ecousp-steps {
+    padding-left: 1.25rem;
+    margin: 0 0 2rem;
+}
+
+.ecousp-steps li + li {
+    margin-top: .35rem;
+}
+
+.ecousp-panel {
+    background: #f9fafb;
+    border-radius: 1rem;
+    padding: 1.75rem;
+}
+
+.ecousp-panel h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #101828;
+}
+
+.ecousp-facts {
+    display: grid;
+    grid-template-columns: minmax(10rem, max-content) minmax(0, 1fr);
+    gap: .5rem 1.5rem;
+    margin: 1rem 0 0;
+}
+
+.ecousp-facts dt {
+    font-weight: 600;
+    color: #475467;
+}
+
+.ecousp-facts dd {
+    margin: 0;
+    color: #101828;
+}
+
+.ecousp-count {
+    display: inline-block;
+    min-width: 1.75rem;
+    padding: .1rem .5rem;
+    border-radius: 999px;
+    background: #eef4ff;
+    color: #0a58ca;
+    font-size: .875rem;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Requests and trainers. */
+.ecousp-request-list,
+.ecousp-people,
+.ecousp-modules,
+.ecousp-activities,
+.ecousp-results {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.ecousp-request {
+    background: #f9fafb;
+    border-radius: 1rem;
+    padding: 1.5rem;
+}
+
+.ecousp-request + .ecousp-request {
+    margin-top: 1rem;
+}
+
+.ecousp-request-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.ecousp-request-head h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin: 0 0 .25rem;
+}
+
+.ecousp-decision {
+    margin-top: 1.25rem;
+    max-width: 40rem;
+}
+
+.ecousp-decision label,
+.ecousp-grant label,
+.ecousp-revoke label {
+    font-weight: 600;
+    font-size: .875rem;
+    margin-bottom: .35rem;
+}
+
+.ecousp-decision-actions {
+    display: flex;
+    gap: .5rem;
+    margin-top: .75rem;
+}
+
+.ecousp-people > li {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: .9rem 0;
+    border-bottom: 1px solid #eaecf0;
+}
+
+.ecousp-people > li > div {
+    display: flex;
+    flex-direction: column;
+}
+
+.ecousp-revoke summary {
+    color: #b42318;
+    cursor: pointer;
+    font-size: .875rem;
+}
+
+.ecousp-revoke[open] {
+    min-width: 18rem;
+}
+
+.ecousp-grant {
+    margin-bottom: 1.5rem;
+    max-width: 40rem;
+}
+
+.ecousp-grant-row {
+    display: flex;
+    gap: .5rem;
+    margin-bottom: .35rem;
+}
+
+/* Course workshop. */
+.ecousp-workshop-head {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.ecousp-workshop-head .ecousp-teach-thumb {
+    flex: 0 0 10rem;
+    height: 6.25rem;
+}
+
+.ecousp-workshop-title h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #101828;
+    margin: .25rem 0 .5rem;
+}
+
+.ecousp-workshop-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    background: #f9fafb;
+    border-radius: 1rem;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.ecousp-workshop-status > div {
+    flex: 1 1 22rem;
+}
+
+.ecousp-reject {
+    margin-top: .5rem;
+    color: #b42318;
+}
+
+.ecousp-submit-form {
+    display: flex;
+    gap: .5rem;
+    flex: 1 1 26rem;
+}
+
+.ecousp-module {
+    border: 1px solid #eaecf0;
+    border-radius: 1rem;
+    padding: 1.25rem 1.5rem;
+}
+
+.ecousp-module + .ecousp-module {
+    margin-top: 1rem;
+}
+
+.ecousp-module-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.ecousp-module-head h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #101828;
+    margin: 0;
+}
+
+.ecousp-module-summary {
+    color: #475467;
+    font-size: .9375rem;
+    margin-top: .35rem;
+}
+
+.ecousp-module-summary p:last-child {
+    margin-bottom: 0;
+}
+
+.ecousp-module-tools,
+.ecousp-activity-tools {
+    display: flex;
+    gap: 1rem;
+    font-size: .875rem;
+    white-space: nowrap;
+}
+
+.ecousp-activities {
+    margin-top: 1rem;
+}
+
+.ecousp-activities > li {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    padding: .7rem 0;
+    border-top: 1px solid #eaecf0;
+}
+
+.ecousp-activity-kind {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .8125rem;
+    font-weight: 600;
+    color: #475467;
+}
+
+.ecousp-activity-kind .ecousp-kind-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.ecousp-activity-kind .icon {
+    margin: 0;
+    color: #0a58ca;
+}
+
+.ecousp-activity-name a {
+    color: #101828;
+    font-weight: 600;
+}
+
+.ecousp-tag {
+    display: inline-block;
+    margin-left: .5rem;
+    padding: .05rem .5rem;
+    border-radius: 999px;
+    background: #eef4ff;
+    color: #0a58ca;
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+.ecousp-module-empty {
+    margin: 1rem 0 0;
+}
+
+.ecousp-add-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #eaecf0;
+}
+
+.ecousp-add-row > span {
+    font-size: .875rem;
+    font-weight: 600;
+    color: #475467;
+    margin-right: .25rem;
+}
+
+/* Learners and grades. */
+.ecousp-learners-stats {
+    margin: 1.5rem 0 .5rem;
+}
+
+.ecousp-learners-table th {
+    font-size: .8125rem;
+    font-weight: 600;
+    color: #475467;
+    white-space: nowrap;
+}
+
+.ecousp-learners-table td {
+    vertical-align: top;
+    font-size: .9375rem;
+}
+
+.ecousp-progress {
+    width: 7rem;
+    height: .375rem;
+    border-radius: 999px;
+    background: #eaecf0;
+    overflow: hidden;
+    margin: .5rem 0 .35rem;
+}
+
+.ecousp-progress span {
+    display: block;
+    height: 100%;
+    background: #0a58ca;
+}
+
+.ecousp-results li {
+    display: flex;
+    justify-content: space-between;
+    gap: .75rem;
+    font-size: .875rem;
+}
+
+.ecousp-ok {
+    color: #067647;
+    font-weight: 600;
+}
+
+.ecousp-ko {
+    color: #b42318;
+}
+
+.ecousp-learners-table .ecousp-grade-input {
+    width: 5rem;
+}
+
+.ecousp-cert-cell a {
+    margin-right: .75rem;
+    font-size: .875rem;
+}
+
+.ecousp-learners-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.ecousp-myspace-section.ecousp-invite {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    background: #f9fafb;
+    border-radius: 1rem;
+    padding: 1.5rem 1.75rem;
+    margin-top: 2rem;
+}
+
+.ecousp-myspace-section.ecousp-invite h2 {
+    font-size: 1.125rem;
+    margin-bottom: .25rem;
+}
+
+@media (max-width: 767.98px) {
+    .ecousp-workshop-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ecousp-activities > li {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .35rem;
+    }
+
+    .ecousp-submit-form,
+    .ecousp-grant-row {
+        flex-direction: column;
+    }
+
+    .ecousp-facts {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .15rem;
+    }
+
+    .ecousp-facts dd {
+        margin-bottom: .5rem;
+    }
+}
+
+.ecousp-grant-row .btn,
+.ecousp-submit-form .btn {
+    white-space: nowrap;
+}

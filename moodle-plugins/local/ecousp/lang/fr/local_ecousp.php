@@ -205,10 +205,10 @@ $string['myspace_completed'] = 'Formations terminées';
 $string['myspace_completedbadge'] = 'Terminée';
 $string['myspace_continue'] = 'Continuer';
 $string['myspace_create'] = 'Créer une formation';
-$string['myspace_editcourse'] = 'Modifier le contenu';
+$string['myspace_editcourse'] = 'Gérer la formation';
 $string['myspace_editprofile'] = 'Compléter mon profil';
 $string['myspace_empty_learn'] = 'Vous ne suivez encore aucune formation. Choisissez-en une dans le catalogue : l\'inscription aux formations gratuites est immédiate.';
-$string['myspace_empty_teach'] = 'Aucune formation ne vous est encore confiée. Un administrateur vous ajoute comme formateur dans une formation, ou vous donne le droit d\'en créer.';
+$string['myspace_empty_teach'] = 'Vous n\'avez encore aucune formation. Cliquez sur « Créer une formation » pour commencer : vous la construisez module par module, puis vous la soumettez à validation.';
 $string['myspace_explore'] = 'Explorer le catalogue';
 $string['myspace_hello'] = 'Bonjour {$a}';
 $string['myspace_hidden'] = 'Masquée aux apprenants';
@@ -351,3 +351,245 @@ $string['price'] = 'Prix';
 $string['price_help'] = 'Prix de la formation pour un accès payant ou mixte. Il est appliqué à la méthode « Inscription après paiement » du cours, reliée au compte de paiement du COUSP. Une formation payante ne peut plus être rejointe gratuitement (l\'auto-inscription est désactivée).';
 $string['price_noaccount'] = 'Aucun compte de paiement n\'existe encore. Créez-en un dans Administration du site > Généralités > Paiements > Comptes de paiement.';
 $string['price_required'] = 'Saisissez un prix supérieur à zéro pour une formation payante.';
+
+// Espace formateur sans administration (0.9.0).
+$string['award_notenrolled'] = 'Cette personne n\'est pas inscrite à la formation.';
+$string['builder_activity_intro'] = 'Courte description (facultatif)';
+$string['builder_activity_name'] = 'Titre';
+$string['builder_activitycount'] = '{$a} activité(s)';
+$string['builder_add'] = 'Ajouter :';
+$string['builder_add_assign'] = 'Ajouter le devoir';
+$string['builder_add_file'] = 'Ajouter le document';
+$string['builder_add_lesson'] = 'Ajouter la leçon';
+$string['builder_add_link'] = 'Ajouter le lien';
+$string['builder_add_quiz'] = 'Créer le quiz';
+$string['builder_add_video'] = 'Ajouter la vidéo';
+$string['builder_addsection'] = 'Ajouter un module';
+$string['builder_assign_duedate'] = 'À rendre avant le';
+$string['builder_assign_grade'] = 'Noté sur';
+$string['builder_assign_gradeerror'] = 'Saisissez une note maximale entre 1 et 100.';
+$string['builder_assign_instructions'] = 'Consignes';
+$string['builder_badurl'] = 'Saisissez une adresse complète qui commence par https://';
+$string['builder_certmode'] = 'Délivrance';
+$string['builder_certmode_auto'] = 'Automatique quand l\'apprenant a tout terminé';
+$string['builder_certmode_help'] = 'Délivré par le formateur : vous notez les apprenants dans la page « Apprenants et notes » et vous délivrez vous-même le document à ceux qui ont réussi.
+
+Automatique : le document est délivré dès que l\'apprenant a lu toutes les leçons obligatoires et réussi tous les quiz obligatoires. Vous pouvez aussi le délivrer à la main.';
+$string['builder_certmode_trainer'] = 'Délivré par le formateur, après notation';
+$string['builder_certrule_auto'] = '{$a} automatique';
+$string['builder_certrule_trainer'] = '{$a} délivré par le formateur';
+$string['builder_confirm_activity'] = 'Supprimer « {$a} » ? Les réponses et notes des apprenants pour cette activité seront perdues.';
+$string['builder_confirm_section'] = 'Supprimer le module « {$a} » et toutes ses activités ?';
+$string['builder_course_catalogue'] = 'Présentation dans le catalogue';
+$string['builder_course_category'] = 'Thématique';
+$string['builder_course_certificate'] = 'Certificat ou diplôme';
+$string['builder_course_create'] = 'Créer la formation';
+$string['builder_course_created'] = 'La formation est créée. Ajoutez maintenant vos modules et vos contenus.';
+$string['builder_course_edit'] = 'Fiche de la formation';
+$string['builder_course_fullname'] = 'Titre de la formation';
+$string['builder_course_general'] = 'La formation';
+$string['builder_course_hours'] = 'Durée estimée (heures)';
+$string['builder_course_image'] = 'Photo de couverture';
+$string['builder_course_image_help'] = 'Image JPG ou PNG, de préférence 960 × 600 pixels. Sans photo, une couverture de couleur est utilisée.';
+$string['builder_course_intro'] = 'Renseignez la fiche de votre formation. Elle reste invisible des apprenants tant qu\'elle n\'est pas validée et publiée par le COUSP.';
+$string['builder_course_new'] = 'Nouvelle formation';
+$string['builder_course_summary'] = 'Résumé';
+$string['builder_course_summary_help'] = 'Deux à quatre phrases : à quoi sert la formation et ce que l\'apprenant saura faire à la fin. Ce texte est affiché dans le catalogue.';
+$string['builder_deleted'] = '« {$a} » est supprimé.';
+$string['builder_doctype'] = 'Document délivré';
+$string['builder_edit_lesson'] = 'Modifier la leçon';
+$string['builder_edit_link'] = 'Modifier le lien';
+$string['builder_edit_video'] = 'Modifier la vidéo';
+$string['builder_file_file'] = 'Fichier';
+$string['builder_file_file_help'] = 'PDF, Word, PowerPoint, Excel, image, son ou vidéo, 50 Mo au plus. Préférez le PDF : il s\'ouvre sur tous les téléphones.';
+$string['builder_grade_assign'] = 'Corriger';
+$string['builder_help_assign'] = 'Un devoir demande à l\'apprenant de rendre un travail (texte ou fichier). Vous le corrigez et le notez depuis « Corriger ».';
+$string['builder_help_file'] = 'Déposez un document de référence : support de cours, protocole, fiche technique.';
+$string['builder_help_lesson'] = 'Rédigez la leçon directement ici. Vous pouvez mettre des titres, des listes, des tableaux et insérer des images.';
+$string['builder_help_link'] = 'Lien vers une ressource externe : site de l\'OMS, guide en ligne, article.';
+$string['builder_help_quiz'] = 'Écrivez vos questions à choix multiple : l\'énoncé, deux à quatre réponses et la bonne réponse. La correction est automatique.';
+$string['builder_help_video'] = 'Collez l\'adresse d\'une vidéo YouTube ou Vimeo : elle s\'affiche directement dans la leçon.';
+$string['builder_kind_assign'] = 'Devoir';
+$string['builder_kind_file'] = 'Document';
+$string['builder_kind_lesson'] = 'Leçon';
+$string['builder_kind_link'] = 'Lien';
+$string['builder_kind_quiz'] = 'Quiz';
+$string['builder_kind_video'] = 'Vidéo';
+$string['builder_lastreject'] = 'Dernier retour des relecteurs :';
+$string['builder_lesson_content'] = 'Contenu de la leçon';
+$string['builder_lesson_content_help'] = 'Conseil : 700 à 1 200 mots par leçon, des paragraphes courts, lisibles sur téléphone. Citez vos sources. Aucune donnée de patient.';
+$string['builder_link_url'] = 'Adresse (URL)';
+$string['builder_locked'] = 'Cette formation est en cours de validation ou publiée : son contenu ne peut plus être modifié. Demandez une révision depuis la page Validation.';
+$string['builder_nosection'] = 'Votre formation est vide. Commencez par ajouter un module, puis ses leçons et son quiz.';
+$string['builder_notsimple'] = 'Cette activité se modifie dans l\'éditeur de Moodle.';
+$string['builder_preview'] = 'Voir comme un apprenant';
+$string['builder_questions'] = 'Questions';
+$string['builder_quiz_addquestions'] = 'Ajouter 2 questions';
+$string['builder_quiz_answer'] = 'Réponse {$a}';
+$string['builder_quiz_attempts'] = 'Nombre de tentatives';
+$string['builder_quiz_correct'] = 'Bonne réponse';
+$string['builder_quiz_emptycorrect'] = 'La bonne réponse choisie est vide.';
+$string['builder_quiz_feedback'] = 'Explication montrée après la réponse (facultatif)';
+$string['builder_quiz_noquestion'] = 'Écrivez au moins une question.';
+$string['builder_quiz_notext'] = 'Écrivez l\'énoncé de la question.';
+$string['builder_quiz_pass'] = 'Note de réussite (%)';
+$string['builder_quiz_passerror'] = 'Saisissez un pourcentage entre 0 et 100.';
+$string['builder_quiz_qtext'] = 'Énoncé';
+$string['builder_quiz_question'] = 'Question {$a}';
+$string['builder_quiz_timelimit'] = 'Durée limite (minutes)';
+$string['builder_quiz_timelimit_help'] = '0 pour aucune limite de temps.';
+$string['builder_quiz_twoanswers'] = 'Proposez au moins deux réponses.';
+$string['builder_required'] = 'Obligatoire';
+$string['builder_required_assign'] = 'Le devoir doit être rendu pour terminer la formation';
+$string['builder_required_file'] = 'Le document doit être ouvert pour terminer la formation';
+$string['builder_required_lesson'] = 'La leçon doit être lue pour terminer la formation';
+$string['builder_required_link'] = 'Le lien doit être ouvert pour terminer la formation';
+$string['builder_required_quiz'] = 'Le quiz doit être réussi pour terminer la formation';
+$string['builder_required_tag'] = 'Obligatoire';
+$string['builder_required_video'] = 'La vidéo doit être ouverte pour terminer la formation';
+$string['builder_section_default'] = 'Module {$a}';
+$string['builder_section_edit'] = 'Modifier le module';
+$string['builder_section_empty'] = 'Ce module ne contient encore rien.';
+$string['builder_section_general'] = 'Présentation';
+$string['builder_section_name'] = 'Titre du module';
+$string['builder_section_summary'] = 'Introduction du module (facultatif)';
+$string['builder_sheet'] = 'Fiche de la formation';
+$string['builder_statehelp_approved'] = 'Approuvée : elle sera publiée sous peu.';
+$string['builder_statehelp_archived'] = 'Archivée : elle n\'est plus proposée aux apprenants.';
+$string['builder_statehelp_draft'] = 'Brouillon : construisez vos modules et contenus, puis soumettez la formation à validation. Elle reste invisible des apprenants jusqu\'à sa publication.';
+$string['builder_statehelp_published'] = 'Publiée : les apprenants peuvent s\'inscrire. Pour modifier le contenu, demandez une révision depuis la page Validation.';
+$string['builder_statehelp_reviewed'] = 'En validation pédagogique : le contenu ne peut pas être modifié pendant la validation.';
+$string['builder_statehelp_submitted'] = 'Soumise : les relecteurs examinent votre formation. Le contenu ne peut pas être modifié pendant la validation.';
+$string['builder_statehelp_validated'] = 'En approbation institutionnelle : le contenu ne peut pas être modifié pendant la validation.';
+$string['builder_submit'] = 'Soumettre à validation';
+$string['builder_submit_comment'] = 'Message pour les relecteurs (facultatif)';
+$string['builder_submit_empty'] = 'Ajoutez au moins une activité avant de soumettre la formation.';
+$string['builder_submitted'] = 'La formation est soumise. Vous serez informé de la décision des relecteurs.';
+$string['builder_title'] = 'Atelier de la formation';
+$string['builder_video_notes'] = 'Notes sous la vidéo (facultatif)';
+$string['builder_video_url'] = 'Adresse de la vidéo';
+$string['builder_video_url_help'] = 'Adresse YouTube (https://www.youtube.com/watch?v=…) ou Vimeo. La vidéo est lue directement dans la plateforme.';
+$string['certificate_grade'] = 'Note';
+$string['certificate_trainer'] = 'Formateur';
+$string['diploma_title'] = 'Diplôme';
+$string['ecousp:issuecertificates'] = 'Délivrer les certificats et diplômes d\'une formation';
+$string['ecousp:managetrainers'] = 'Accepter ou refuser les demandes de formateur';
+$string['learners_award'] = 'Délivrer';
+$string['learners_awarded'] = '{$a->title} délivré à {$a->name} (n° {$a->code}).';
+$string['learners_correct'] = 'Corriger';
+$string['learners_gradeerror'] = 'Une note n\'a pas été enregistrée : saisissez un nombre entre 0 et {$a}.';
+$string['learners_gradehelp'] = 'La note imprimée sur le document est votre note ; sans note de votre part, c\'est la note finale de la formation.';
+$string['learners_learner'] = 'Apprenant';
+$string['learners_menu'] = 'Apprenants et notes';
+$string['learners_none'] = 'Aucun apprenant inscrit pour le moment. Les apprenants s\'inscrivent depuis le catalogue une fois la formation publiée ; vous pouvez aussi les inscrire depuis Participants.';
+$string['learners_printed'] = 'Note imprimée : {$a}';
+$string['learners_progress'] = 'Progression';
+$string['learners_results'] = 'Résultats';
+$string['learners_revoke_help'] = 'Le document n° {$a} sera marqué comme révoqué sur la page publique de vérification. Vous pourrez en délivrer un nouveau.';
+$string['learners_revoke_title'] = 'Révoquer le document de {$a}';
+$string['learners_rule_auto'] = '{$a} délivré automatiquement quand l\'apprenant a tout terminé. Vous pouvez aussi le délivrer vous-même.';
+$string['learners_rule_trainer'] = 'Notez vos apprenants, puis délivrez le document « {$a} » à ceux qui ont réussi.';
+$string['learners_savegrades'] = 'Enregistrer les notes';
+$string['learners_stat_complete'] = 'Ont tout terminé';
+$string['learners_stat_issued'] = 'Délivrés ({$a})';
+$string['learners_tests'] = 'Tests et devoirs';
+$string['learners_title'] = 'Apprenants';
+$string['learners_total'] = 'Note finale';
+$string['learners_trainergrade'] = 'Note du formateur';
+$string['messageprovider:trainerdecision'] = 'Décision sur ma demande de formateur';
+$string['messageprovider:trainerrequest'] = 'Nouvelle demande de formateur';
+$string['myspace_certificate_grade'] = 'Note : {$a}';
+$string['privacy:metadata:trainerreq'] = 'Demandes pour devenir formateur.';
+$string['privacy:metadata:trainerreq:courseidea'] = 'La formation que la personne prévoit de créer.';
+$string['privacy:metadata:trainerreq:expertise'] = 'Les domaines d\'expertise déclarés.';
+$string['privacy:metadata:trainerreq:motivation'] = 'La motivation déclarée.';
+$string['privacy:metadata:trainerreq:organisation'] = 'L\'organisation déclarée.';
+$string['privacy:metadata:trainerreq:position'] = 'La fonction déclarée.';
+$string['privacy:metadata:trainerreq:reviewcomment'] = 'Le message joint à la décision.';
+$string['privacy:metadata:trainerreq:status'] = 'L\'état de la demande.';
+$string['privacy:metadata:trainerreq:timecreated'] = 'La date de la demande.';
+$string['privacy:metadata:trainerreq:userid'] = 'La personne qui demande à devenir formateur.';
+$string['role_ecousp_trainer'] = 'Formateur e-COUSP';
+$string['role_ecousp_trainer_desc'] = 'Formateur accepté par le COUSP : crée ses formations depuis Mon espace, en devient l\'enseignant, note ses apprenants et leur délivre certificats ou diplômes. N\'a pas accès à l\'administration du site. Ses formations ne sont visibles qu\'après validation.';
+$string['trainer_alreadydecided'] = 'Cette demande a déjà été traitée.';
+$string['trainer_become'] = 'Devenir formateur';
+$string['trainer_cannotrequest'] = 'Vous êtes déjà formateur, ou une demande est déjà en attente.';
+$string['trainer_courseidea'] = 'Formation que vous souhaitez créer';
+$string['trainer_courseidea_help'] = 'Un titre provisoire suffit, par exemple « Investigation d\'une épidémie de choléra ».';
+$string['trainer_expertise'] = 'Domaines d\'expertise et expérience';
+$string['trainer_expertise_help'] = 'Vos domaines (surveillance, laboratoire, PCI, logistique…), vos diplômes et vos expériences de formation.';
+$string['trainer_intro'] = 'Les formateurs conçoivent et animent les formations d\'e-COUSP depuis leur espace, sans accès à l\'administration de la plateforme.';
+$string['trainer_invite_follow'] = 'Voir ma demande';
+$string['trainer_invite_pending'] = 'Votre demande pour devenir formateur est en cours d\'examen.';
+$string['trainer_invite_text'] = 'Vous êtes expert en santé publique ? Proposez vos formations sur e-COUSP.';
+$string['trainer_invite_title'] = 'Enseigner sur e-COUSP';
+$string['trainer_motivation'] = 'Pourquoi voulez-vous enseigner sur e-COUSP ?';
+$string['trainer_msg_approved_body'] = 'Bonjour {$a->firstname},
+
+Votre demande est acceptée : vous êtes maintenant formateur sur e-COUSP.
+{$a->comment}
+
+Créez votre première formation depuis votre espace formateur :
+{$a->url}';
+$string['trainer_msg_approved_subject'] = 'Vous êtes formateur sur e-COUSP';
+$string['trainer_msg_rejected_body'] = 'Bonjour {$a->firstname},
+
+Votre demande pour devenir formateur n\'a pas été acceptée pour le moment.
+
+Motif : {$a->comment}
+
+Vous pouvez compléter votre demande et l\'envoyer de nouveau :
+{$a->url}';
+$string['trainer_msg_rejected_subject'] = 'Votre demande de formateur sur e-COUSP';
+$string['trainer_msg_request_body'] = '{$a->name} ({$a->organisation}) demande à devenir formateur.
+Formation envisagée : {$a->courseidea}
+
+Examiner la demande :
+{$a->url}';
+$string['trainer_msg_request_subject'] = 'Demande de formateur : {$a->name}';
+$string['trainer_msg_revoked_body'] = 'Bonjour {$a->firstname},
+
+Votre droit de créer des formations sur e-COUSP a été retiré.
+
+Motif : {$a->comment}
+
+Les formations dont vous êtes l\'enseignant restent accessibles. Pour toute question, contactez le COUSP.';
+$string['trainer_msg_revoked_subject'] = 'Votre rôle de formateur sur e-COUSP';
+$string['trainer_norole'] = 'Le rôle « Formateur e-COUSP » n\'existe pas : lancez la mise à jour de la plateforme.';
+$string['trainer_organisation'] = 'Organisation';
+$string['trainer_pending_text'] = 'Demande envoyée le {$a}. Vous recevrez un message dès qu\'elle sera examinée par le COUSP.';
+$string['trainer_pending_title'] = 'Votre demande est en cours d\'examen';
+$string['trainer_position'] = 'Fonction';
+$string['trainer_rejected_notice'] = 'Votre précédente demande n\'a pas été acceptée. Motif : {$a}. Vous pouvez la compléter et l\'envoyer de nouveau.';
+$string['trainer_revoked_notice'] = 'Votre rôle de formateur a été retiré. Motif : {$a}. Vous pouvez faire une nouvelle demande.';
+$string['trainer_send'] = 'Envoyer ma demande';
+$string['trainer_sent'] = 'Votre demande est envoyée. Le COUSP vous répondra par message.';
+$string['trainer_space'] = 'Espace formateur';
+$string['trainer_step1'] = 'Vous envoyez cette demande.';
+$string['trainer_step2'] = 'Le COUSP l\'examine et vous répond par message.';
+$string['trainer_step3'] = 'Une fois accepté, vous créez vos formations depuis Mon espace > Espace formateur.';
+$string['trainers_approve'] = 'Accepter';
+$string['trainers_approved'] = 'Demande acceptée : la personne est maintenant formateur.';
+$string['trainers_comment'] = 'Message à la personne (obligatoire pour un refus)';
+$string['trainers_courses'] = '{$a} formation(s)';
+$string['trainers_decided'] = 'Refus et retraits récents';
+$string['trainers_intro'] = 'Les personnes acceptées deviennent « Formateur e-COUSP » : elles créent leurs formations depuis Mon espace, sans accès à l\'administration. Leurs formations passent par le circuit de validation avant publication.';
+$string['trainers_list'] = 'Formateurs';
+$string['trainers_none'] = 'Aucun formateur accepté pour le moment.';
+$string['trainers_nopending'] = 'Aucune demande en attente.';
+$string['trainers_pending'] = 'Demandes en attente';
+$string['trainers_reject'] = 'Refuser';
+$string['trainers_rejected'] = 'Demande refusée. La personne est informée du motif.';
+$string['trainers_revoke'] = 'Retirer le rôle';
+$string['trainers_revoked'] = 'Le rôle de formateur est retiré.';
+$string['trainers_revokereason'] = 'Motif (envoyé à la personne)';
+$string['trainers_status_rejected'] = 'Refusée';
+$string['trainers_status_revoked'] = 'Rôle retiré';
+$string['trainers_title'] = 'Demandes de formateur';
+$string['verify_doctype'] = 'Document';
+$string['trainers_grant'] = 'Nommer formateur';
+$string['trainers_grant_help'] = 'La personne doit déjà avoir un compte sur e-COUSP. Elle reçoit un message et trouve son espace formateur dans Mon espace.';
+$string['trainers_grant_label'] = 'Nommer directement un formateur, par son adresse e-mail';
+$string['trainers_grant_notfound'] = 'Aucun compte unique trouvé avec l\'adresse {$a}. La personne doit d\'abord créer son compte.';
+$string['trainers_granted'] = 'La personne est maintenant formateur.';
+$string['diploma_number'] = 'Diplôme n°';

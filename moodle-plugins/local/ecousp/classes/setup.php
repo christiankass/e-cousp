@@ -99,7 +99,7 @@ class setup {
             'local/ecousp:viewprovincereports',
         ], $syscontext);
 
-        self::ensure_role('ecousp_pedagogicallead', [CONTEXT_SYSTEM, CONTEXT_COURSECAT], [
+        $leadid = self::ensure_role('ecousp_pedagogicallead', [CONTEXT_SYSTEM, CONTEXT_COURSECAT], [
             'moodle/category:viewcourselist',
             'moodle/course:view',
             'moodle/course:viewhiddencourses',
@@ -111,6 +111,19 @@ class setup {
             'local/ecousp:approve',
             'local/ecousp:viewprovincereports',
             'local/ecousp:viewnationalreports',
+            'local/ecousp:managetrainers',
+        ], $syscontext);
+        // Roles created before the trainer requests existed: add the right, unless an
+        // administrator already set it.
+        assign_capability('local/ecousp:managetrainers', CAP_ALLOW, $leadid, $syscontext->id, false);
+
+        // Trainers accepted through the "Become a trainer" form: they create courses in
+        // every category and are enrolled as teacher in the courses they create. They
+        // never see the site administration; their courses stay hidden until published
+        // by the validation workflow.
+        self::ensure_role(trainer::ROLE, [CONTEXT_SYSTEM, CONTEXT_COURSECAT], [
+            'moodle/category:viewcourselist',
+            'moodle/course:create',
         ], $syscontext);
     }
 

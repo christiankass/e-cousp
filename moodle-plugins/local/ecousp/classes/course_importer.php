@@ -286,7 +286,7 @@ class course_importer {
                 'completion' => COMPLETION_TRACKING_NONE,
             ];
         } else {
-            $info += $this->get_quiz_settings($activity);
+            $info += self::quiz_settings($activity);
         }
 
         if ($cm) {
@@ -314,10 +314,12 @@ class course_importer {
     /**
      * Settings of a quiz: one question per page, feedback after submission, pass mark.
      *
-     * @param array $activity
+     * Also used by the trainer forms ({@see course_builder}).
+     *
+     * @param array $activity Optional keys: timelimitminutes, attempts, questionsperpage, passpercent.
      * @return array
      */
-    protected function get_quiz_settings(array $activity): array {
+    public static function quiz_settings(array $activity): array {
         global $CFG;
         require_once($CFG->dirroot . '/mod/quiz/lib.php');
         $settings = [
@@ -371,6 +373,27 @@ class course_importer {
      * @param array $activity
      */
     protected function import_questions(int $cmid, array $activity): void {
+        $count = self::import_gift($cmid, $activity['name'], $this->dir . '/' . $activity['gift'], $activity['gift']);
+        if ($count === null) {
+            $this->log[] = "quiz {$activity['idnumber']} has attempts, questions kept";
+        } else {
+            $this->log[] = "quiz {$activity['idnumber']}: $count question(s)";
+        }
+    }
+
+    /**
+     * Replace the questions of a quiz by those of a GIFT file, unless the quiz has attempts.
+     *
+     * Also used by the trainer forms ({@see course_builder}).
+     *
+     * @param int $cmid Quiz course module.
+     * @param string $name Name of the question category of the quiz.
+     * @param string $path GIFT file.
+     * @param string $filename File name shown in error messages.
+     * @return int|null Number of questions, null when the quiz has attempts and was left alone.
+     * @throws \moodle_exception When the GIFT text is invalid.
+     */
+    public static function import_gift(int $cmid, string $name, string $path, string $filename): ?int {
         global $CFG, $DB;
         require_once($CFG->libdir . '/questionlib.php');
         require_once($CFG->dirroot . '/mod/quiz/locallib.php');
@@ -381,8 +404,7 @@ class course_importer {
         $quiz = $DB->get_record('quiz', ['id' => $cm->instance], '*', MUST_EXIST);
         $quiz->cmid = $cm->id;
         if ($DB->record_exists('quiz_attempts', ['quiz' => $quiz->id, 'preview' => 0])) {
-            $this->log[] = "quiz {$activity['idnumber']} has attempts, questions kept";
-            return;
+            return null;
         }
         // Empty the quiz, last slot first, with a fresh structure each time.
         while ($count = \mod_quiz\quiz_settings::create($quiz->id)->get_structure()->get_question_count()) {
@@ -391,7 +413,6 @@ class course_importer {
 
         $context = context_module::instance($cm->id);
         $top = question_get_top_category($context->id, true);
-        $name = $activity['name'];
         $category = $DB->get_record('question_categories', ['contextid' => $context->id, 'parent' => $top->id,
             'name' => $name]);
         if ($category) {
@@ -424,8 +445,8 @@ class course_importer {
         $format->setCategory($category);
         $format->setContexts([$context]);
         $format->setCourse(get_course($cm->course));
-        $format->setFilename($this->dir . '/' . $activity['gift']);
-        $format->setRealfilename($activity['gift']);
+        $format->setFilename($path);
+        $format->setRealfilename($filename);
         $format->setMatchgrades('error');
         $format->setCatfromfile(false);
         $format->setContextfromfile(false);
@@ -435,7 +456,7 @@ class course_importer {
         $ok = $format->importpreprocess() && $format->importprocess() && $format->importpostprocess();
         $output = ob_get_clean();
         if (!$ok) {
-            $message = 'GIFT import failed for ' . $activity['gift'] . ': ' . trim(strip_tags($output));
+            $message = 'GIFT import failed for ' . $filename . ': ' . trim(strip_tags($output));
             throw new \moodle_exception('error', 'error', '', null, $message);
         }
         foreach ($format->questionids as $questionid) {
@@ -444,42 +465,58 @@ class course_importer {
         $calculator = \mod_quiz\quiz_settings::create($quiz->id)->get_grade_calculator();
         $calculator->recompute_quiz_sumgrades();
         $calculator->recompute_all_final_grades();
-        $this->log[] = "quiz {$activity['idnumber']}: " . count($format->questionids) . ' question(s)';
+        return count($format->questionids);
     }
 
     /**
      * Course completion: every required activity complete (lessons read, quizzes passed).
      *
-     * Criteria are not changed once a learner has completed the course, so that the
-     * completions (and certificates) already recorded stay consistent.
-     *
      * @param \stdClass $course
      * @param int[] $cmids
      */
     protected function set_completion_criteria(\stdClass $course, array $cmids): void {
-        global $CFG, $DB;
-        require_once($CFG->libdir . '/completionlib.php');
-        require_once($CFG->dirroot . '/completion/criteria/completion_criteria_activity.php');
         if (!$cmids) {
             return;
         }
-        if ($DB->record_exists_select('course_completions', 'course = ? AND timecompleted > 0', [$course->id])) {
+        if (self::require_activities($course, $cmids)) {
+            $this->log[] = count($cmids) . ' activity(ies) required for completion';
+        } else {
             $this->log[] = 'learners already completed the course, completion criteria kept';
-            return;
+        }
+    }
+
+    /**
+     * Make the course complete when every listed activity is complete.
+     *
+     * Criteria are not changed once a learner has completed the course, so that the
+     * completions (and certificates) already recorded stay consistent. Also used by
+     * the trainer forms ({@see course_builder}).
+     *
+     * @param \stdClass $course
+     * @param int[] $cmids
+     * @return bool False when the criteria were kept because learners completed the course.
+     */
+    public static function require_activities(\stdClass $course, array $cmids): bool {
+        global $CFG, $DB;
+        require_once($CFG->libdir . '/completionlib.php');
+        require_once($CFG->dirroot . '/completion/criteria/completion_criteria_activity.php');
+        if ($DB->record_exists_select('course_completions', 'course = ? AND timecompleted > 0', [$course->id])) {
+            return false;
         }
         $DB->delete_records('course_completion_criteria', ['course' => $course->id,
             'criteriatype' => COMPLETION_CRITERIA_TYPE_ACTIVITY]);
-        $criterion = new \completion_criteria_activity();
-        $config = (object) ['id' => $course->id, 'criteria_activity' => array_fill_keys($cmids, 1)];
-        $criterion->update_config($config);
-
-        foreach ([null, COMPLETION_CRITERIA_TYPE_ACTIVITY] as $type) {
-            $aggregation = new \completion_aggregation(['course' => $course->id, 'criteriatype' => $type]);
-            $aggregation->setMethod(COMPLETION_AGGREGATION_ALL);
-            $aggregation->save();
+        if ($cmids) {
+            $criterion = new \completion_criteria_activity();
+            $config = (object) ['id' => $course->id, 'criteria_activity' => array_fill_keys($cmids, 1)];
+            $criterion->update_config($config);
+            foreach ([null, COMPLETION_CRITERIA_TYPE_ACTIVITY] as $type) {
+                $aggregation = new \completion_aggregation(['course' => $course->id, 'criteriatype' => $type]);
+                $aggregation->setMethod(COMPLETION_AGGREGATION_ALL);
+                $aggregation->save();
+            }
         }
         \cache::make('core', 'coursecompletion')->purge();
-        $this->log[] = count($cmids) . ' activity(ies) required for completion';
+        return true;
     }
 
     /**

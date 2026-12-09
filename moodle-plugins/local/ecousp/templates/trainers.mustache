@@ -1,0 +1,135 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ecousp/trainers
+
+    Requests to become a trainer, current trainers and past decisions.
+
+    Example context (json):
+    {
+        "actionurl": "#",
+        "sesskey": "abc",
+        "haspending": true,
+        "pendingcount": 1,
+        "pending": [{"id": 3, "name": "Amani Kabila", "email": "amani@example.org", "profileurl": "#",
+            "date": "9 décembre 2026", "organisation": "DPS Nord-Kivu", "position": "Épidémiologiste",
+            "courseidea": "Investigation des épidémies", "expertise": "10 ans de surveillance",
+            "motivation": "Former les équipes provinciales"}],
+        "hastrainers": true,
+        "trainers": [{"id": 5, "name": "Grâce Mbuyi", "email": "grace@example.org", "profileurl": "#", "courses": "2 formation(s)"}],
+        "hasdecided": false,
+        "decided": []
+    }
+}}
+<div class="ecousp-builder-page">
+    <p class="ecousp-lead">{{#str}}trainers_intro, local_ecousp{{/str}}</p>
+
+    <section class="ecousp-myspace-section" aria-labelledby="ecousp-trainers-pending">
+        <h2 id="ecousp-trainers-pending">{{#str}}trainers_pending, local_ecousp{{/str}}{{#haspending}} <span class="ecousp-count">{{pendingcount}}</span>{{/haspending}}</h2>
+        {{#haspending}}
+        <ul class="ecousp-request-list">
+            {{#pending}}
+            <li class="ecousp-request">
+                <div class="ecousp-request-head">
+                    <div>
+                        <h3><a href="{{profileurl}}">{{name}}</a></h3>
+                        <p class="ecousp-inline mb-0"><span>{{position}}</span><span>{{organisation}}</span></p>
+                    </div>
+                    <span class="ecousp-muted">{{date}}</span>
+                </div>
+                <dl class="ecousp-facts">
+                    <dt>{{#str}}trainer_courseidea, local_ecousp{{/str}}</dt><dd>{{courseidea}}</dd>
+                    <dt>{{#str}}trainer_expertise, local_ecousp{{/str}}</dt><dd>{{{expertise}}}</dd>
+                    <dt>{{#str}}trainer_motivation, local_ecousp{{/str}}</dt><dd>{{{motivation}}}</dd>
+                    <dt>{{#str}}email{{/str}}</dt><dd>{{email}}</dd>
+                </dl>
+                <form method="post" action="{{actionurl}}" class="ecousp-decision">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <input type="hidden" name="request" value="{{id}}">
+                    <label for="ecousp-comment-{{id}}">{{#str}}trainers_comment, local_ecousp{{/str}}</label>
+                    <textarea class="form-control" id="ecousp-comment-{{id}}" name="comment" rows="2"></textarea>
+                    <div class="ecousp-decision-actions">
+                        <button type="submit" name="action" value="approve" class="btn btn-primary">{{#str}}trainers_approve, local_ecousp{{/str}}</button>
+                        <button type="submit" name="action" value="reject" class="btn btn-outline-secondary">{{#str}}trainers_reject, local_ecousp{{/str}}</button>
+                    </div>
+                </form>
+            </li>
+            {{/pending}}
+        </ul>
+        {{/haspending}}
+        {{^haspending}}
+        <div class="ecousp-empty"><p>{{#str}}trainers_nopending, local_ecousp{{/str}}</p></div>
+        {{/haspending}}
+    </section>
+
+    <section class="ecousp-myspace-section" aria-labelledby="ecousp-trainers-list">
+        <h2 id="ecousp-trainers-list">{{#str}}trainers_list, local_ecousp{{/str}}</h2>
+        <form method="post" action="{{actionurl}}" class="ecousp-grant">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <input type="hidden" name="action" value="grant">
+            <label for="ecousp-grant-email">{{#str}}trainers_grant_label, local_ecousp{{/str}}</label>
+            <div class="ecousp-grant-row">
+                <input type="email" class="form-control" id="ecousp-grant-email" name="email" required placeholder="nom@exemple.org">
+                <button type="submit" class="btn btn-primary">{{#str}}trainers_grant, local_ecousp{{/str}}</button>
+            </div>
+            <p class="ecousp-muted mb-0">{{#str}}trainers_grant_help, local_ecousp{{/str}}</p>
+        </form>
+        {{#hastrainers}}
+        <ul class="ecousp-people">
+            {{#trainers}}
+            <li>
+                <div>
+                    <a href="{{profileurl}}"><strong>{{name}}</strong></a>
+                    <span class="ecousp-inline"><span>{{email}}</span><span>{{courses}}</span></span>
+                </div>
+                <details class="ecousp-revoke">
+                    <summary>{{#str}}trainers_revoke, local_ecousp{{/str}}</summary>
+                    <form method="post" action="{{actionurl}}">
+                        <input type="hidden" name="sesskey" value="{{sesskey}}">
+                        <input type="hidden" name="user" value="{{id}}">
+                        <input type="hidden" name="action" value="revoke">
+                        <label for="ecousp-revoke-{{id}}">{{#str}}trainers_revokereason, local_ecousp{{/str}}</label>
+                        <textarea class="form-control" id="ecousp-revoke-{{id}}" name="comment" rows="2" required></textarea>
+                        <button type="submit" class="btn btn-outline-danger mt-2">{{#str}}trainers_revoke, local_ecousp{{/str}}</button>
+                    </form>
+                </details>
+            </li>
+            {{/trainers}}
+        </ul>
+        {{/hastrainers}}
+        {{^hastrainers}}
+        <div class="ecousp-empty"><p>{{#str}}trainers_none, local_ecousp{{/str}}</p></div>
+        {{/hastrainers}}
+    </section>
+
+    {{#hasdecided}}
+    <section class="ecousp-myspace-section" aria-labelledby="ecousp-trainers-decided">
+        <h2 id="ecousp-trainers-decided">{{#str}}trainers_decided, local_ecousp{{/str}}</h2>
+        <ul class="ecousp-people">
+            {{#decided}}
+            <li>
+                <div>
+                    <a href="{{profileurl}}"><strong>{{name}}</strong></a>
+                    <span class="ecousp-inline"><span>{{status}}</span><span>{{date}}</span></span>
+                    {{#comment}}<p class="mb-0 ecousp-muted">{{comment}}</p>{{/comment}}
+                </div>
+            </li>
+            {{/decided}}
+        </ul>
+    </section>
+    {{/hasdecided}}
+</div>
