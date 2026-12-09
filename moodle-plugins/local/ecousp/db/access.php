@@ -105,4 +105,23 @@ $capabilities = [
             'manager' => CAP_ALLOW,
         ],
     ],
+    // Accept or refuse requests to become a trainer, withdraw the trainer right.
+    'local/ecousp:managetrainers' => [
+        'riskbitmask' => RISK_PERSONAL,
+        'captype' => 'write',
+        'contextlevel' => CONTEXT_SYSTEM,
+        'archetypes' => [
+            'manager' => CAP_ALLOW,
+        ],
+    ],
+    // Trainer: issue the certificate or diploma of a learner, withdraw one issued by mistake.
+    'local/ecousp:issuecertificates' => [
+        'riskbitmask' => RISK_PERSONAL,
+        'captype' => 'write',
+        'contextlevel' => CONTEXT_COURSE,
+        'archetypes' => [
+            'editingteacher' => CAP_ALLOW,
+            'manager' => CAP_ALLOW,
+        ],
+    ],
 ];

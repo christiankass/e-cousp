@@ -74,6 +74,18 @@ class provider implements
             'timecompleted' => 'privacy:metadata:certificate:timecompleted',
         ], 'privacy:metadata:certificate');
 
+        $collection->add_database_table('local_ecousp_trainer_req', [
+            'userid' => 'privacy:metadata:trainerreq:userid',
+            'organisation' => 'privacy:metadata:trainerreq:organisation',
+            'position' => 'privacy:metadata:trainerreq:position',
+            'expertise' => 'privacy:metadata:trainerreq:expertise',
+            'courseidea' => 'privacy:metadata:trainerreq:courseidea',
+            'motivation' => 'privacy:metadata:trainerreq:motivation',
+            'status' => 'privacy:metadata:trainerreq:status',
+            'reviewcomment' => 'privacy:metadata:trainerreq:reviewcomment',
+            'timecreated' => 'privacy:metadata:trainerreq:timecreated',
+        ], 'privacy:metadata:trainerreq');
+
         $collection->add_database_table('local_ecousp_audit', [
             'userid' => 'privacy:metadata:audit:userid',
             'action' => 'privacy:metadata:audit:action',
@@ -101,8 +113,9 @@ class provider implements
         $sql = "SELECT ctx.id
                   FROM {context} ctx
                  WHERE ctx.contextlevel = :contextlevel
-                   AND EXISTS (SELECT 1 FROM {local_ecousp_audit} a WHERE a.userid = :userid)";
-        $contextlist->add_from_sql($sql, ['contextlevel' => CONTEXT_SYSTEM, 'userid' => $userid]);
+                   AND (EXISTS (SELECT 1 FROM {local_ecousp_audit} a WHERE a.userid = :userid)
+                        OR EXISTS (SELECT 1 FROM {local_ecousp_trainer_req} r WHERE r.userid = :userid2))";
+        $contextlist->add_from_sql($sql, ['contextlevel' => CONTEXT_SYSTEM, 'userid' => $userid, 'userid2' => $userid]);
         return $contextlist;
     }
 
@@ -132,6 +145,7 @@ class provider implements
             );
         } else if ($context->contextlevel == CONTEXT_SYSTEM) {
             $userlist->add_from_sql('userid', 'SELECT userid FROM {local_ecousp_audit} WHERE userid > 0', []);
+            $userlist->add_from_sql('userid', 'SELECT userid FROM {local_ecousp_trainer_req}', []);
         }
     }
 
@@ -187,6 +201,22 @@ class provider implements
                     );
                 }
             } else if ($context->contextlevel == CONTEXT_SYSTEM) {
+                $requests = $DB->get_records('local_ecousp_trainer_req', ['userid' => $userid], 'id');
+                if ($requests) {
+                    writer::with_context($context)->export_data(
+                        [get_string('privacy:metadata:trainerreq', 'local_ecousp')],
+                        (object) ['requests' => array_values(array_map(fn($r) => (object) [
+                            'organisation' => $r->organisation,
+                            'position' => $r->position,
+                            'expertise' => $r->expertise,
+                            'courseidea' => $r->courseidea,
+                            'motivation' => $r->motivation,
+                            'status' => $r->status,
+                            'reviewcomment' => $r->reviewcomment,
+                            'time' => transform::datetime($r->timecreated),
+                        ], $requests))]
+                    );
+                }
                 $entries = $DB->get_records('local_ecousp_audit', ['userid' => $userid], 'id');
                 if ($entries) {
                     writer::with_context($context)->export_data(
@@ -260,6 +290,8 @@ class provider implements
         } else if ($context->contextlevel == CONTEXT_SYSTEM) {
             $DB->execute("UPDATE {local_ecousp_audit} SET userid = 0, info = ''
                            WHERE 1 = 1 $usersql", $params);
+            // Requests to become a trainer are personal statements: removed.
+            $DB->execute("DELETE FROM {local_ecousp_trainer_req} WHERE 1 = 1 $usersql", $params);
         }
     }
 }

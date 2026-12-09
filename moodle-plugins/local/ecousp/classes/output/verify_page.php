@@ -78,6 +78,13 @@ class verify_page implements renderable, templatable {
             ['label' => get_string('verify_date', 'local_ecousp'),
                 'value' => userdate($cert->timecompleted, get_string('strftimedate', 'langconfig'))],
         ];
+        $facts[] = ['label' => get_string('verify_doctype', 'local_ecousp'), 'value' => certificate::title($cert)];
+        if (!empty($cert->grade)) {
+            $facts[] = ['label' => get_string('certificate_grade', 'local_ecousp'), 'value' => s($cert->grade)];
+        }
+        if (!empty($cert->issuername)) {
+            $facts[] = ['label' => get_string('certificate_trainer', 'local_ecousp'), 'value' => s($cert->issuername)];
+        }
         $duration = certificate::format_duration((int) $cert->durationminutes);
         if ($duration !== '') {
             $facts[] = ['label' => get_string('verify_duration', 'local_ecousp'), 'value' => $duration];

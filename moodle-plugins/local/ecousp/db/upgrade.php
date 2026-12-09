@@ -126,5 +126,60 @@ function xmldb_local_ecousp_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026120800, 'local', 'ecousp');
     }
 
+    if ($oldversion < 2026120900) {
+        // Trainer space without site administration: requests to become a trainer.
+        $dbman = $DB->get_manager();
+        $table = new xmldb_table('local_ecousp_trainer_req');
+        $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null);
+        $table->add_field('userid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('organisation', XMLDB_TYPE_CHAR, '255', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('position', XMLDB_TYPE_CHAR, '255', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('expertise', XMLDB_TYPE_TEXT, null, null, XMLDB_NOTNULL, null, null);
+        $table->add_field('courseidea', XMLDB_TYPE_CHAR, '255', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('motivation', XMLDB_TYPE_TEXT, null, null, XMLDB_NOTNULL, null, null);
+        $table->add_field('status', XMLDB_TYPE_CHAR, '20', null, XMLDB_NOTNULL, null, 'pending');
+        $table->add_field('reviewerid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('reviewcomment', XMLDB_TYPE_TEXT, null, null, null, null, null);
+        $table->add_field('timecreated', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('timereviewed', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
+        $table->add_key('userid', XMLDB_KEY_FOREIGN, ['userid'], 'user', ['id']);
+        $table->add_index('status', XMLDB_INDEX_NOTUNIQUE, ['status']);
+        if (!$dbman->table_exists($table)) {
+            $dbman->create_table($table);
+        }
+        // New capability first, then the "Formateur e-COUSP" role and the right to
+        // decide on requests for the pedagogical leads.
+        // Certificates and diplomas issued by the trainer, with the final grade.
+        $table = new xmldb_table('local_ecousp_course_meta');
+        foreach (
+            [
+            new xmldb_field('certmode', XMLDB_TYPE_CHAR, '20', null, XMLDB_NOTNULL, null, 'auto', 'confidentiality'),
+            new xmldb_field('doctype', XMLDB_TYPE_CHAR, '20', null, XMLDB_NOTNULL, null, 'certificate', 'certmode'),
+            ] as $field
+        ) {
+            if (!$dbman->field_exists($table, $field)) {
+                $dbman->add_field($table, $field);
+            }
+        }
+        $table = new xmldb_table('local_ecousp_certificate');
+        foreach (
+            [
+            new xmldb_field('doctype', XMLDB_TYPE_CHAR, '20', null, XMLDB_NOTNULL, null, 'certificate', 'revokedreason'),
+            new xmldb_field('grade', XMLDB_TYPE_CHAR, '50', null, null, null, null, 'doctype'),
+            new xmldb_field('issuedby', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0', 'grade'),
+            new xmldb_field('issuername', XMLDB_TYPE_CHAR, '255', null, null, null, null, 'issuedby'),
+            ] as $field
+        ) {
+            if (!$dbman->field_exists($table, $field)) {
+                $dbman->add_field($table, $field);
+            }
+        }
+
+        update_capabilities('local_ecousp');
+        \local_ecousp\setup::create_roles();
+        upgrade_plugin_savepoint(true, 2026120900, 'local', 'ecousp');
+    }
+
     return true;
 }

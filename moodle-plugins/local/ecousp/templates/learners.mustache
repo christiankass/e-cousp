@@ -1,0 +1,134 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ecousp/learners
+
+    Learners of a course for the trainer: results, trainer's grade, certificate or diploma.
+
+    Example context (json):
+    {
+        "actionurl": "#", "sesskey": "abc", "backurl": "#", "enrolurl": "#",
+        "stats": [{"value": 12, "label": "Apprenants"}],
+        "hastests": true, "tests": [{"name": "Quiz final", "kind": "Quiz", "url": "#", "action": "Résultats"}],
+        "hasrows": true, "cangrade": true, "canissue": true, "grademax": 20, "doctitle": "Diplôme",
+        "rule": "Le formateur délivre le diplôme.",
+        "rows": [{"id": 4, "fullname": "Amani Kabila", "email": "a@example.org", "progress": 80, "complete": false,
+            "hasresults": true, "results": [{"name": "Quiz final", "value": "8/10", "passed": true, "failed": false}],
+            "trainergrade": "15", "total": "78 %", "printed": "15/20", "certificate": false, "canaward": true, "revokeurl": false}]
+    }
+}}
+<div class="ecousp-builder-page">
+    <div class="ecousp-myspace-sectionhead">
+        <p class="ecousp-lead mb-0">{{rule}}</p>
+        <div class="ecousp-myspace-actions">
+            <a class="btn btn-outline-primary" href="{{enrolurl}}">{{#str}}participants{{/str}}</a>
+            <a class="btn btn-outline-primary" href="{{backurl}}">{{#str}}builder_title, local_ecousp{{/str}}</a>
+        </div>
+    </div>
+
+    <ul class="ecousp-myspace-stats ecousp-learners-stats">
+        {{#stats}}<li><strong>{{value}}</strong><span>{{label}}</span></li>{{/stats}}
+    </ul>
+
+    {{#hastests}}
+    <section class="ecousp-myspace-section" aria-labelledby="ecousp-tests">
+        <h2 id="ecousp-tests">{{#str}}learners_tests, local_ecousp{{/str}}</h2>
+        <ul class="ecousp-people">
+            {{#tests}}
+            <li><div><strong>{{name}}</strong> <span class="ecousp-muted">{{kind}}</span></div><a href="{{url}}">{{action}}</a></li>
+            {{/tests}}
+        </ul>
+    </section>
+    {{/hastests}}
+
+    <section class="ecousp-myspace-section" aria-labelledby="ecousp-learners">
+        <h2 id="ecousp-learners">{{#str}}learners_title, local_ecousp{{/str}}</h2>
+        {{#hasrows}}
+        <form method="post" action="{{actionurl}}">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            {{! Default button for the Enter key: saves the grades, never issues a document. }}
+            <button type="submit" class="sr-only" tabindex="-1" aria-hidden="true">{{#str}}learners_savegrades, local_ecousp{{/str}}</button>
+            <div class="table-responsive">
+            <table class="table ecousp-learners-table">
+                <thead>
+                    <tr>
+                        <th scope="col">{{#str}}learners_learner, local_ecousp{{/str}}</th>
+                        <th scope="col">{{#str}}learners_progress, local_ecousp{{/str}}</th>
+                        <th scope="col">{{#str}}learners_results, local_ecousp{{/str}}</th>
+                        <th scope="col">{{#str}}learners_trainergrade, local_ecousp{{/str}} (/{{grademax}})</th>
+                        <th scope="col">{{#str}}learners_total, local_ecousp{{/str}}</th>
+                        <th scope="col">{{doctitle}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#rows}}
+                    <tr>
+                        <td><strong>{{fullname}}</strong><br><span class="ecousp-muted">{{email}}</span></td>
+                        <td>
+                            <div class="ecousp-progress" aria-hidden="true"><span style="width: {{progress}}%"></span></div>
+                            <span class="ecousp-muted">{{progress}} %{{#complete}} <span class="ecousp-ok">{{#str}}myspace_completedbadge, local_ecousp{{/str}}</span>{{/complete}}</span>
+                        </td>
+                        <td>
+                            {{#hasresults}}
+                            <ul class="ecousp-results">
+                                {{#results}}<li><span>{{name}}</span> <strong class="{{#passed}}ecousp-ok{{/passed}}{{#failed}}ecousp-ko{{/failed}}">{{value}}</strong></li>{{/results}}
+                            </ul>
+                            {{/hasresults}}
+                            {{^hasresults}}<span class="ecousp-muted">–</span>{{/hasresults}}
+                        </td>
+                        <td>
+                            {{#cangrade}}
+                            <label class="sr-only" for="ecousp-grade-{{id}}">{{#str}}learners_trainergrade, local_ecousp{{/str}} {{fullname}}</label>
+                            <input type="text" inputmode="decimal" class="form-control ecousp-grade-input" id="ecousp-grade-{{id}}" name="grade[{{id}}]" value="{{trainergrade}}">
+                            {{/cangrade}}
+                            {{^cangrade}}{{trainergrade}}{{/cangrade}}
+                        </td>
+                        <td>{{total}}{{^total}}<span class="ecousp-muted">–</span>{{/total}}</td>
+                        <td class="ecousp-cert-cell">
+                            {{#certificate}}
+                            {{^revoked}}
+                            <span class="ecousp-ok">{{title}}</span><br>
+                            <span class="ecousp-muted">{{#str}}myspace_certificate_number, local_ecousp, {{code}}{{/str}}{{#grade}}, {{grade}}{{/grade}}</span><br>
+                            <a href="{{downloadurl}}">PDF</a>
+                            <a href="{{verifyurl}}">{{#str}}myspace_certificate_verify, local_ecousp{{/str}}</a>
+                            {{/revoked}}
+                            {{#revoked}}<span class="ecousp-muted">{{#str}}certificates_status_revoked, local_ecousp{{/str}} ({{code}})</span><br>{{/revoked}}
+                            {{/certificate}}
+                            {{#revokeurl}}<a href="{{revokeurl}}" class="text-danger">{{#str}}certificates_revoke, local_ecousp{{/str}}</a>{{/revokeurl}}
+                            {{#canaward}}
+                            <button type="submit" class="btn btn-sm btn-primary" name="award[{{id}}]" value="1">{{#str}}learners_award, local_ecousp{{/str}}</button>
+                            {{#printed}}<span class="ecousp-muted d-block">{{#str}}learners_printed, local_ecousp, {{printed}}{{/str}}</span>{{/printed}}
+                            {{/canaward}}
+                        </td>
+                    </tr>
+                    {{/rows}}
+                </tbody>
+            </table>
+            </div>
+            {{#cangrade}}
+            <div class="ecousp-learners-foot">
+                <p class="ecousp-muted mb-0">{{#str}}learners_gradehelp, local_ecousp{{/str}}</p>
+                <button type="submit" class="btn btn-outline-primary">{{#str}}learners_savegrades, local_ecousp{{/str}}</button>
+            </div>
+            {{/cangrade}}
+        </form>
+        {{/hasrows}}
+        {{^hasrows}}
+        <div class="ecousp-empty"><p>{{#str}}learners_none, local_ecousp{{/str}}</p></div>
+        {{/hasrows}}
+    </section>
+</div>

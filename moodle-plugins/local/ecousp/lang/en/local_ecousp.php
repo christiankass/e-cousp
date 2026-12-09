@@ -205,10 +205,10 @@ $string['myspace_completed'] = 'Completed courses';
 $string['myspace_completedbadge'] = 'Completed';
 $string['myspace_continue'] = 'Continue';
 $string['myspace_create'] = 'Create a course';
-$string['myspace_editcourse'] = 'Edit content';
+$string['myspace_editcourse'] = 'Manage course';
 $string['myspace_editprofile'] = 'Complete my profile';
 $string['myspace_empty_learn'] = 'You are not following any course yet. Pick one in the catalogue: enrolment in free courses is immediate.';
-$string['myspace_empty_teach'] = 'No course has been entrusted to you yet. An administrator adds you as a trainer in a course, or allows you to create courses.';
+$string['myspace_empty_teach'] = 'You have no course yet. Click “Create a course” to start: you build it module by module, then submit it for validation.';
 $string['myspace_explore'] = 'Explore the catalogue';
 $string['myspace_hello'] = 'Hello {$a}';
 $string['myspace_hidden'] = 'Hidden from learners';
@@ -351,3 +351,245 @@ $string['price'] = 'Price';
 $string['price_help'] = 'Price of the course for paid or mixed access. It is applied to the "Enrolment on payment" method of the course, which uses the COUSP payment account. A course with paid access can no longer be joined for free (self enrolment is turned off).';
 $string['price_noaccount'] = 'No payment account exists yet. Create one in Site administration > General > Payments > Payment accounts.';
 $string['price_required'] = 'Enter a price greater than zero for a paid course.';
+
+// Trainer space without site administration (0.9.0).
+$string['award_notenrolled'] = 'This person is not enrolled in the course.';
+$string['builder_activity_intro'] = 'Short description (optional)';
+$string['builder_activity_name'] = 'Title';
+$string['builder_activitycount'] = '{$a} activity(ies)';
+$string['builder_add'] = 'Add:';
+$string['builder_add_assign'] = 'Add the assignment';
+$string['builder_add_file'] = 'Add the document';
+$string['builder_add_lesson'] = 'Add the lesson';
+$string['builder_add_link'] = 'Add the link';
+$string['builder_add_quiz'] = 'Create the quiz';
+$string['builder_add_video'] = 'Add the video';
+$string['builder_addsection'] = 'Add a module';
+$string['builder_assign_duedate'] = 'Due date';
+$string['builder_assign_grade'] = 'Graded out of';
+$string['builder_assign_gradeerror'] = 'Enter a maximum grade between 1 and 100.';
+$string['builder_assign_instructions'] = 'Instructions';
+$string['builder_badurl'] = 'Enter a full address starting with https://';
+$string['builder_certmode'] = 'Issuing';
+$string['builder_certmode_auto'] = 'Automatic when the learner has completed everything';
+$string['builder_certmode_help'] = 'Issued by the trainer: you grade the learners on the "Learners and grades" page and issue the document yourself to those who passed.
+
+Automatic: the document is issued as soon as the learner has read every required lesson and passed every required quiz. You can also issue it by hand.';
+$string['builder_certmode_trainer'] = 'Issued by the trainer, after grading';
+$string['builder_certrule_auto'] = '{$a}: automatic';
+$string['builder_certrule_trainer'] = '{$a} issued by the trainer';
+$string['builder_confirm_activity'] = 'Delete "{$a}"? The learners\' answers and grades for this activity will be lost.';
+$string['builder_confirm_section'] = 'Delete the module "{$a}" and all its activities?';
+$string['builder_course_catalogue'] = 'Catalogue presentation';
+$string['builder_course_category'] = 'Theme';
+$string['builder_course_certificate'] = 'Certificate or diploma';
+$string['builder_course_create'] = 'Create the course';
+$string['builder_course_created'] = 'The course is created. Now add your modules and contents.';
+$string['builder_course_edit'] = 'Course sheet';
+$string['builder_course_fullname'] = 'Course title';
+$string['builder_course_general'] = 'The course';
+$string['builder_course_hours'] = 'Estimated duration (hours)';
+$string['builder_course_image'] = 'Cover photo';
+$string['builder_course_image_help'] = 'JPG or PNG picture, ideally 960 × 600 pixels. Without a photo, a coloured cover is used.';
+$string['builder_course_intro'] = 'Fill in the sheet of your course. It stays invisible to learners until the COUSP validates and publishes it.';
+$string['builder_course_new'] = 'New course';
+$string['builder_course_summary'] = 'Summary';
+$string['builder_course_summary_help'] = 'Two to four sentences: what the course is for and what the learner will be able to do. Shown in the catalogue.';
+$string['builder_deleted'] = '"{$a}" is deleted.';
+$string['builder_doctype'] = 'Document issued';
+$string['builder_edit_lesson'] = 'Edit the lesson';
+$string['builder_edit_link'] = 'Edit the link';
+$string['builder_edit_video'] = 'Edit the video';
+$string['builder_file_file'] = 'File';
+$string['builder_file_file_help'] = 'PDF, Word, PowerPoint, Excel, picture, audio or video, 50 MB at most. Prefer PDF: it opens on every phone.';
+$string['builder_grade_assign'] = 'Grade';
+$string['builder_help_assign'] = 'An assignment asks the learner to hand in work (text or file). You grade it from "Grade".';
+$string['builder_help_file'] = 'Upload a reference document: course handout, protocol, technical sheet.';
+$string['builder_help_lesson'] = 'Write the lesson here. You can use headings, lists, tables and pictures.';
+$string['builder_help_link'] = 'Link to an external resource: WHO website, online guide, article.';
+$string['builder_help_quiz'] = 'Write your multiple choice questions: the question, two to four answers and the right one. Marking is automatic.';
+$string['builder_help_video'] = 'Paste the address of a YouTube or Vimeo video: it plays right in the lesson.';
+$string['builder_kind_assign'] = 'Assignment';
+$string['builder_kind_file'] = 'Document';
+$string['builder_kind_lesson'] = 'Lesson';
+$string['builder_kind_link'] = 'Link';
+$string['builder_kind_quiz'] = 'Quiz';
+$string['builder_kind_video'] = 'Video';
+$string['builder_lastreject'] = 'Latest feedback from the reviewers:';
+$string['builder_lesson_content'] = 'Lesson content';
+$string['builder_lesson_content_help'] = 'Tip: 700 to 1,200 words per lesson, short paragraphs, readable on a phone. Cite your sources. No patient data.';
+$string['builder_link_url'] = 'Address (URL)';
+$string['builder_locked'] = 'This course is under validation or published: its content can no longer be changed. Ask for a revision from the Validation page.';
+$string['builder_nosection'] = 'Your course is empty. Start by adding a module, then its lessons and quiz.';
+$string['builder_notsimple'] = 'This activity is edited in the Moodle editor.';
+$string['builder_preview'] = 'View as a learner';
+$string['builder_questions'] = 'Questions';
+$string['builder_quiz_addquestions'] = 'Add 2 questions';
+$string['builder_quiz_answer'] = 'Answer {$a}';
+$string['builder_quiz_attempts'] = 'Attempts allowed';
+$string['builder_quiz_correct'] = 'Right answer';
+$string['builder_quiz_emptycorrect'] = 'The chosen right answer is empty.';
+$string['builder_quiz_feedback'] = 'Explanation shown after answering (optional)';
+$string['builder_quiz_noquestion'] = 'Write at least one question.';
+$string['builder_quiz_notext'] = 'Write the question.';
+$string['builder_quiz_pass'] = 'Pass mark (%)';
+$string['builder_quiz_passerror'] = 'Enter a percentage between 0 and 100.';
+$string['builder_quiz_qtext'] = 'Question';
+$string['builder_quiz_question'] = 'Question {$a}';
+$string['builder_quiz_timelimit'] = 'Time limit (minutes)';
+$string['builder_quiz_timelimit_help'] = '0 for no time limit.';
+$string['builder_quiz_twoanswers'] = 'Give at least two answers.';
+$string['builder_required'] = 'Required';
+$string['builder_required_assign'] = 'The assignment must be handed in to complete the course';
+$string['builder_required_file'] = 'The document must be opened to complete the course';
+$string['builder_required_lesson'] = 'The lesson must be read to complete the course';
+$string['builder_required_link'] = 'The link must be opened to complete the course';
+$string['builder_required_quiz'] = 'The quiz must be passed to complete the course';
+$string['builder_required_tag'] = 'Required';
+$string['builder_required_video'] = 'The video must be opened to complete the course';
+$string['builder_section_default'] = 'Module {$a}';
+$string['builder_section_edit'] = 'Edit the module';
+$string['builder_section_empty'] = 'This module is still empty.';
+$string['builder_section_general'] = 'Introduction';
+$string['builder_section_name'] = 'Module title';
+$string['builder_section_summary'] = 'Module introduction (optional)';
+$string['builder_sheet'] = 'Course sheet';
+$string['builder_statehelp_approved'] = 'Approved: it will be published shortly.';
+$string['builder_statehelp_archived'] = 'Archived: it is no longer offered to learners.';
+$string['builder_statehelp_draft'] = 'Draft: build your modules and contents, then submit the course for validation. It stays invisible to learners until it is published.';
+$string['builder_statehelp_published'] = 'Published: learners can enrol. To change the content, ask for a revision from the Validation page.';
+$string['builder_statehelp_reviewed'] = 'Under pedagogical validation: the content cannot be changed during validation.';
+$string['builder_statehelp_submitted'] = 'Submitted: the reviewers are checking your course. The content cannot be changed during validation.';
+$string['builder_statehelp_validated'] = 'Under institutional approval: the content cannot be changed during validation.';
+$string['builder_submit'] = 'Submit for validation';
+$string['builder_submit_comment'] = 'Message to the reviewers (optional)';
+$string['builder_submit_empty'] = 'Add at least one activity before submitting the course.';
+$string['builder_submitted'] = 'The course is submitted. You will be told of the reviewers\' decision.';
+$string['builder_title'] = 'Course workshop';
+$string['builder_video_notes'] = 'Notes below the video (optional)';
+$string['builder_video_url'] = 'Video address';
+$string['builder_video_url_help'] = 'YouTube (https://www.youtube.com/watch?v=…) or Vimeo address. The video plays inside the platform.';
+$string['certificate_grade'] = 'Grade';
+$string['certificate_trainer'] = 'Trainer';
+$string['diploma_title'] = 'Diploma';
+$string['ecousp:issuecertificates'] = 'Issue the certificates and diplomas of a course';
+$string['ecousp:managetrainers'] = 'Accept or refuse requests to become a trainer';
+$string['learners_award'] = 'Issue';
+$string['learners_awarded'] = '{$a->title} issued to {$a->name} (no. {$a->code}).';
+$string['learners_correct'] = 'Grade';
+$string['learners_gradeerror'] = 'A grade was not saved: enter a number between 0 and {$a}.';
+$string['learners_gradehelp'] = 'The grade printed on the document is yours; without a grade from you, it is the final grade of the course.';
+$string['learners_learner'] = 'Learner';
+$string['learners_menu'] = 'Learners and grades';
+$string['learners_none'] = 'No learner enrolled yet. Learners enrol from the catalogue once the course is published; you can also enrol them from Participants.';
+$string['learners_printed'] = 'Printed grade: {$a}';
+$string['learners_progress'] = 'Progress';
+$string['learners_results'] = 'Results';
+$string['learners_revoke_help'] = 'Document no. {$a} will show as revoked on the public verification page. You can issue a new one.';
+$string['learners_revoke_title'] = 'Revoke the document of {$a}';
+$string['learners_rule_auto'] = '{$a} issued automatically when the learner has completed everything. You can also issue it yourself.';
+$string['learners_rule_trainer'] = 'Grade your learners, then issue the "{$a}" to those who passed.';
+$string['learners_savegrades'] = 'Save the grades';
+$string['learners_stat_complete'] = 'Completed everything';
+$string['learners_stat_issued'] = 'Issued ({$a})';
+$string['learners_tests'] = 'Tests and assignments';
+$string['learners_title'] = 'Learners';
+$string['learners_total'] = 'Final grade';
+$string['learners_trainergrade'] = 'Trainer\'s grade';
+$string['messageprovider:trainerdecision'] = 'Decision on my trainer request';
+$string['messageprovider:trainerrequest'] = 'New trainer request';
+$string['myspace_certificate_grade'] = 'Grade: {$a}';
+$string['privacy:metadata:trainerreq'] = 'Requests to become a trainer.';
+$string['privacy:metadata:trainerreq:courseidea'] = 'The course the person plans to create.';
+$string['privacy:metadata:trainerreq:expertise'] = 'The fields of expertise given.';
+$string['privacy:metadata:trainerreq:motivation'] = 'The motivation given.';
+$string['privacy:metadata:trainerreq:organisation'] = 'The organisation given.';
+$string['privacy:metadata:trainerreq:position'] = 'The job title given.';
+$string['privacy:metadata:trainerreq:reviewcomment'] = 'The message attached to the decision.';
+$string['privacy:metadata:trainerreq:status'] = 'The state of the request.';
+$string['privacy:metadata:trainerreq:timecreated'] = 'The date of the request.';
+$string['privacy:metadata:trainerreq:userid'] = 'The person asking to become a trainer.';
+$string['role_ecousp_trainer'] = 'e-COUSP trainer';
+$string['role_ecousp_trainer_desc'] = 'Trainer accepted by the COUSP: creates courses from My space, becomes their teacher, grades the learners and issues certificates or diplomas. Has no access to the site administration. Courses are visible only after validation.';
+$string['trainer_alreadydecided'] = 'This request has already been decided.';
+$string['trainer_become'] = 'Become a trainer';
+$string['trainer_cannotrequest'] = 'You are already a trainer, or a request is already waiting.';
+$string['trainer_courseidea'] = 'Course you would like to create';
+$string['trainer_courseidea_help'] = 'A working title is enough, for example "Investigating a cholera outbreak".';
+$string['trainer_expertise'] = 'Fields of expertise and experience';
+$string['trainer_expertise_help'] = 'Your fields (surveillance, laboratory, IPC, logistics…), degrees and training experience.';
+$string['trainer_intro'] = 'Trainers design and run the e-COUSP courses from their own space, without access to the platform administration.';
+$string['trainer_invite_follow'] = 'See my request';
+$string['trainer_invite_pending'] = 'Your request to become a trainer is being reviewed.';
+$string['trainer_invite_text'] = 'Are you a public health expert? Offer your courses on e-COUSP.';
+$string['trainer_invite_title'] = 'Teach on e-COUSP';
+$string['trainer_motivation'] = 'Why do you want to teach on e-COUSP?';
+$string['trainer_msg_approved_body'] = 'Hello {$a->firstname},
+
+Your request is accepted: you are now a trainer on e-COUSP.
+{$a->comment}
+
+Create your first course from your trainer space:
+{$a->url}';
+$string['trainer_msg_approved_subject'] = 'You are a trainer on e-COUSP';
+$string['trainer_msg_rejected_body'] = 'Hello {$a->firstname},
+
+Your request to become a trainer was not accepted for now.
+
+Reason: {$a->comment}
+
+You can complete your request and send it again:
+{$a->url}';
+$string['trainer_msg_rejected_subject'] = 'Your trainer request on e-COUSP';
+$string['trainer_msg_request_body'] = '{$a->name} ({$a->organisation}) asks to become a trainer.
+Planned course: {$a->courseidea}
+
+Review the request:
+{$a->url}';
+$string['trainer_msg_request_subject'] = 'Trainer request: {$a->name}';
+$string['trainer_msg_revoked_body'] = 'Hello {$a->firstname},
+
+Your right to create courses on e-COUSP has been withdrawn.
+
+Reason: {$a->comment}
+
+The courses you teach remain available. Contact the COUSP for any question.';
+$string['trainer_msg_revoked_subject'] = 'Your trainer role on e-COUSP';
+$string['trainer_norole'] = 'The "e-COUSP trainer" role does not exist: run the platform upgrade.';
+$string['trainer_organisation'] = 'Organisation';
+$string['trainer_pending_text'] = 'Request sent on {$a}. You will get a message as soon as the COUSP reviews it.';
+$string['trainer_pending_title'] = 'Your request is being reviewed';
+$string['trainer_position'] = 'Job title';
+$string['trainer_rejected_notice'] = 'Your previous request was not accepted. Reason: {$a}. You can complete it and send it again.';
+$string['trainer_revoked_notice'] = 'Your trainer role was withdrawn. Reason: {$a}. You can make a new request.';
+$string['trainer_send'] = 'Send my request';
+$string['trainer_sent'] = 'Your request is sent. The COUSP will answer by message.';
+$string['trainer_space'] = 'Trainer space';
+$string['trainer_step1'] = 'You send this request.';
+$string['trainer_step2'] = 'The COUSP reviews it and answers by message.';
+$string['trainer_step3'] = 'Once accepted, you create your courses from My space > Trainer space.';
+$string['trainers_approve'] = 'Accept';
+$string['trainers_approved'] = 'Request accepted: the person is now a trainer.';
+$string['trainers_comment'] = 'Message to the person (required to refuse)';
+$string['trainers_courses'] = '{$a} course(s)';
+$string['trainers_decided'] = 'Recent refusals and withdrawals';
+$string['trainers_intro'] = 'Accepted people become "e-COUSP trainer": they create their courses from My space, without administration access. Their courses go through the validation workflow before publication.';
+$string['trainers_list'] = 'Trainers';
+$string['trainers_none'] = 'No accepted trainer yet.';
+$string['trainers_nopending'] = 'No request waiting.';
+$string['trainers_pending'] = 'Waiting requests';
+$string['trainers_reject'] = 'Refuse';
+$string['trainers_rejected'] = 'Request refused. The person is told the reason.';
+$string['trainers_revoke'] = 'Withdraw the role';
+$string['trainers_revoked'] = 'The trainer role is withdrawn.';
+$string['trainers_revokereason'] = 'Reason (sent to the person)';
+$string['trainers_status_rejected'] = 'Refused';
+$string['trainers_status_revoked'] = 'Role withdrawn';
+$string['trainers_title'] = 'Trainer requests';
+$string['verify_doctype'] = 'Document';
+$string['trainers_grant'] = 'Make trainer';
+$string['trainers_grant_help'] = 'The person must already have an e-COUSP account. They get a message and find their trainer space in My space.';
+$string['trainers_grant_label'] = 'Make someone a trainer directly, by e-mail address';
+$string['trainers_grant_notfound'] = 'No single account found with the address {$a}. The person must create an account first.';
+$string['trainers_granted'] = 'The person is now a trainer.';
+$string['diploma_number'] = 'Diploma no.';

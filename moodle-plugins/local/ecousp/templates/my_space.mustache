@@ -36,6 +36,7 @@
         "certificates": [{"title": "Surveillance épidémiologique", "code": "7KQ2M-XH4PD", "date": "Obtenu le 12 octobre 2026",
             "cover": 2, "downloadurl": "#", "verifyurl": "#", "linkedinurl": "#"}],
         "hascompleted": false,
+        "invite": {"url": "#", "ispending": false},
         "hassuggestions": false,
         "haspayments": true,
         "payments": [{"description": "Prévention et contrôle des infections", "date": "24/11/26, 10:12", "method": "M-Pesa",
@@ -95,7 +96,7 @@
                 </div>
                 <div class="ecousp-cert-body">
                     <h3>{{{title}}}</h3>
-                    <p class="ecousp-cert-meta">{{date}}<span>{{#str}}myspace_certificate_number, local_ecousp, {{code}}{{/str}}</span></p>
+                    <p class="ecousp-cert-meta">{{doctype}}<span>{{date}}</span>{{#grade}}<span>{{#str}}myspace_certificate_grade, local_ecousp, {{grade}}{{/str}}</span>{{/grade}}<span>{{#str}}myspace_certificate_number, local_ecousp, {{code}}{{/str}}</span></p>
                     <p class="ecousp-cert-links">
                         <a href="{{verifyurl}}">{{#str}}myspace_certificate_verify, local_ecousp{{/str}}</a>
                         <a href="{{linkedinurl}}" target="_blank" rel="noopener">{{#str}}myspace_certificate_linkedin, local_ecousp{{/str}}</a>
@@ -151,6 +152,16 @@
         </ul>
     </section>
     {{/haspayments}}
+
+    {{#invite}}
+    <section class="ecousp-myspace-section ecousp-invite" aria-labelledby="ecousp-invite">
+        <div>
+            <h2 id="ecousp-invite">{{#str}}trainer_invite_title, local_ecousp{{/str}}</h2>
+            <p class="mb-0">{{#ispending}}{{#str}}trainer_invite_pending, local_ecousp{{/str}}{{/ispending}}{{^ispending}}{{#str}}trainer_invite_text, local_ecousp{{/str}}{{/ispending}}</p>
+        </div>
+        <a class="btn btn-outline-primary" href="{{url}}">{{#ispending}}{{#str}}trainer_invite_follow, local_ecousp{{/str}}{{/ispending}}{{^ispending}}{{#str}}trainer_become, local_ecousp{{/str}}{{/ispending}}</a>
+    </section>
+    {{/invite}}
     {{/islearnview}}
 
     {{#isteachview}}
@@ -158,6 +169,7 @@
         <div class="ecousp-myspace-sectionhead">
             <h2 id="ecousp-teaching">{{#str}}myspace_teaching, local_ecousp{{/str}}</h2>
             <div class="ecousp-myspace-actions">
+                {{#trainersurl}}<a class="btn btn-outline-primary" href="{{trainersurl}}">{{#str}}trainers_title, local_ecousp{{/str}}{{#pendingtrainers}} <span class="badge bg-primary">{{pendingtrainers}}</span>{{/pendingtrainers}}</a>{{/trainersurl}}
                 {{#queueurl}}<a class="btn btn-outline-primary" href="{{queueurl}}">{{#str}}myspace_queue, local_ecousp{{/str}}</a>{{/queueurl}}
                 {{#createurl}}<a class="btn btn-primary" href="{{createurl}}">{{#str}}myspace_create, local_ecousp{{/str}}</a>{{/createurl}}
             </div>

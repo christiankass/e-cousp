@@ -77,8 +77,24 @@ class my_space implements renderable, templatable {
      *
      * @return string[]
      */
-    public static function creation_categories(): array {
-        return \core_course_category::make_categories_list('moodle/course:create');
+    public function creation_categories(): array {
+        return \local_ecousp\trainer::creation_categories($this->userid);
+    }
+
+    /**
+     * Invitation to become a trainer, or the state of the request, for people who do not teach.
+     *
+     * @return array|false
+     */
+    protected function trainer_invite() {
+        $request = \local_ecousp\trainer::get_request($this->userid);
+        if ($request && $request->status === \local_ecousp\trainer::STATUS_APPROVED) {
+            return false;
+        }
+        return [
+            'url' => (new moodle_url('/local/ecousp/formateur.php'))->out(false),
+            'ispending' => $request && $request->status === \local_ecousp\trainer::STATUS_PENDING,
+        ];
     }
 
     /**
@@ -117,7 +133,7 @@ class my_space implements renderable, templatable {
      * @return bool
      */
     public function is_trainer(): bool {
-        return !empty($this->split_courses()[self::VIEW_TEACH]) || !empty(self::creation_categories());
+        return !empty($this->split_courses()[self::VIEW_TEACH]) || !empty($this->creation_categories());
     }
 
     /**
@@ -226,6 +242,7 @@ class my_space implements renderable, templatable {
             'suggestions' => $suggestions,
             'haspayments' => !empty($payments = $this->payments()),
             'payments' => $payments,
+            'invite' => $this->is_trainer() || isguestuser($this->userid) ? false : $this->trainer_invite(),
         ];
     }
 
@@ -260,6 +277,8 @@ class my_space implements renderable, templatable {
         $context = $course ? \context_course::instance($course->id, IGNORE_MISSING) : null;
         return [
             'title' => s($cert->coursename),
+            'doctype' => certificate::title($cert),
+            'grade' => empty($cert->grade) ? false : s($cert->grade),
             'code' => $cert->code,
             'date' => get_string(
                 'myspace_certificate_date',
@@ -321,12 +340,17 @@ class my_space implements renderable, templatable {
             $pending += $row['ispending'] ? 1 : 0;
             $rows[] = $row;
         }
-        $categories = self::creation_categories();
         $createurl = false;
-        if ($categories) {
-            $createurl = (new moodle_url('/course/edit.php', ['category' => array_key_first($categories)]))->out(false);
+        if ($this->creation_categories()) {
+            $createurl = (new moodle_url('/local/ecousp/cours.php'))->out(false);
         }
         $syscontext = \context_system::instance();
+        $trainersurl = false;
+        $pendingtrainers = 0;
+        if (has_capability(\local_ecousp\trainer::CAPABILITY, $syscontext, $this->userid)) {
+            $trainersurl = (new moodle_url('/local/ecousp/formateurs.php'))->out(false);
+            $pendingtrainers = \local_ecousp\trainer::count_pending();
+        }
         $hasqueue = has_any_capability(
             ['local/ecousp:review', 'local/ecousp:validate', 'local/ecousp:approve'],
             $syscontext,
@@ -341,6 +365,8 @@ class my_space implements renderable, templatable {
             'hasteaching' => !empty($rows),
             'teaching' => $rows,
             'createurl' => $createurl,
+            'trainersurl' => $trainersurl,
+            'pendingtrainers' => $pendingtrainers,
             'queueurl' => $hasqueue ? (new moodle_url('/local/ecousp/queue.php'))->out(false) : false,
         ];
     }
@@ -359,11 +385,9 @@ class my_space implements renderable, templatable {
         $links = [
             ['label' => get_string('participants'), 'url' => new moodle_url('/user/index.php', ['id' => $course->id])],
         ];
-        if (has_capability('gradereport/grader:view', $context, $this->userid)) {
-            $links[] = ['label' => get_string('grades'), 'url' => new moodle_url(
-                '/grade/report/grader/index.php',
-                ['id' => $course->id]
-            )];
+        if (has_capability('moodle/grade:viewall', $context, $this->userid)) {
+            $links[] = ['label' => get_string('learners_menu', 'local_ecousp'),
+                'url' => new moodle_url('/local/ecousp/apprenants.php', ['id' => $course->id])];
         }
         if ($course->enablecompletion && has_capability('report/progress:view', $context, $this->userid)) {
             $links[] = ['label' => get_string('myspace_progress', 'local_ecousp'),
@@ -393,8 +417,7 @@ class my_space implements renderable, templatable {
             'learners' => $learners,
             'learnerslabel' => get_string('myspace_learners', 'local_ecousp', $learners),
             'canedit' => $canedit,
-            'editurl' => $canedit ? (new moodle_url('/course/view.php', ['id' => $course->id, 'edit' => 'on',
-                'sesskey' => sesskey()]))->out(false) : false,
+            'editurl' => $canedit ? \local_ecousp\course_builder::url((int) $course->id)->out(false) : false,
             'links' => $links,
         ];
     }

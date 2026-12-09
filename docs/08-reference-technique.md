@@ -75,7 +75,14 @@ Toutes les chaînes existent en français (`lang/fr`) et en anglais (`lang/en`).
 | `review.php?id=` | Une des capacités du circuit | Validation institutionnelle d'une formation |
 | `queue.php` | Connecté | Formations qui attendent une action de l'utilisateur |
 | `dashboard.php` | `viewnationalreports` ou coordonnateur provincial | Tableaux de bord, liste des apprenants à relancer, export |
-| `certificate.php` | Titulaire ou `managecertificates` | Téléchargement du PDF d'un certificat |
+| `formateur.php` | Connecté | « Devenir formateur » : demande, puis état de la demande |
+| `formateurs.php` | `managetrainers` | Demandes de formateur, nomination directe, retrait du rôle |
+| `cours.php[?id=]` | `moodle/course:create` (création) ou `moodle/course:update` | Fiche d'une formation pour le formateur : titre, thématique, résumé, photo, règles du certificat |
+| `atelier.php?id=` | `moodle/course:update` | Atelier : modules, activités, soumission à validation |
+| `section.php?id=[&section=]` | `moodle/course:manageactivities`, brouillon | Ajouter ou renommer un module |
+| `activite.php?id=&section=&kind=` ou `?cmid=` | `moodle/course:manageactivities`, brouillon | Ajouter une leçon, vidéo, document, lien, quiz ou devoir ; modifier une leçon, vidéo ou lien |
+| `apprenants.php?id=` | `moodle/grade:viewall` | Apprenants, résultats, note du formateur, délivrance et révocation des certificats et diplômes |
+| `certificate.php` | Titulaire, formateur du cours ou `managecertificates` | Téléchargement du PDF d'un certificat |
 | `certificates.php` | `managecertificates` | Registre des certificats |
 | `verify.php?code=` | Public, non indexée | Vérification d'un certificat |
 
@@ -91,7 +98,10 @@ Toutes les chaînes existent en français (`lang/fr`) et en anglais (`lang/en`).
 | `profile` | Champs de profil COUSP (province, organisation, service) |
 | `cohorts` | Cohortes provinciales `ecousp_prov_CODE` et leur synchronisation |
 | `dashboard` | Calcul des indicateurs (démarrage, achèvement, inactifs, en retard) et droits de lecture |
-| `certificate` | Registre des certificats : délivrance, numéro unique, révocation, liens de vérification et LinkedIn |
+| `certificate` | Registre des certificats : délivrance automatique ou par le formateur (`award`), certificat ou diplôme, numéro unique, révocation, liens de vérification et LinkedIn |
+| `trainer` | Demandes de formateur, rôle `ecousp_trainer`, nomination et retrait, messages |
+| `course_builder` | Création de formation et d'activités par le formateur, quiz saisis question par question (convertis en GIFT), achèvement recalculé |
+| `learners` | Page Apprenants et notes : résultats, note du formateur (élément manuel du carnet de notes, sur 20) |
 | `certificate_pdf` | Génération du PDF (TCPDF, police Inter, code QR) |
 | `course_importer` | Import des cours depuis `courses/` (`course.json`, HTML, GIFT) |
 | `audit` | Journal d'audit en ajout seul |
@@ -99,7 +109,7 @@ Toutes les chaînes existent en français (`lang/fr`) et en anglais (`lang/en`).
 | `hook_callbacks` | Entrées du menu principal (Catalogue, Mon espace, Suivi des apprenants) |
 | `setup` | Données de référence et rôles créés à l'installation |
 | `output\*` | Renderables des pages (catalogue, fiche, Mon espace, tableau de bord, vérification) |
-| `form\*` | Formulaires (fiche catalogue, action de validation) |
+| `form\*` | Formulaires (fiche catalogue, action de validation, demande de formateur, fiche formateur, module, activité) |
 | `privacy\provider` | Déclaration RGPD |
 
 #### Tables
@@ -114,7 +124,8 @@ Toutes les chaînes existent en français (`lang/fr`) et en anglais (`lang/en`).
 | `local_ecousp_coupon` | Codes de réduction (prévu, pas encore d'écran) |
 | `local_ecousp_order` | Commandes (jamais de données de carte, seulement les références du prestataire) |
 | `local_ecousp_audit` | Journal en ajout seul des actions de validation et financières |
-| `local_ecousp_certificate` | Registre des certificats, lu par la page publique de vérification |
+| `local_ecousp_certificate` | Registre des certificats et diplômes (type, note, formateur), lu par la page publique de vérification |
+| `local_ecousp_trainer_req` | Demandes pour devenir formateur et décisions |
 
 #### Capacités
 
@@ -129,13 +140,15 @@ Toutes les chaînes existent en français (`lang/fr`) et en anglais (`lang/en`).
 | `local/ecousp:managepayments` | Système | Gestionnaire | Gestion des paiements |
 | `local/ecousp:managereferencedata` | Système | Gestionnaire | Référentiels (provinces, organisations) |
 | `local/ecousp:managecertificates` | Système | Gestionnaire | Registre des certificats |
+| `local/ecousp:managetrainers` | Système | Gestionnaire, responsable pédagogique | Accepter, refuser, nommer, retirer les formateurs |
+| `local/ecousp:issuecertificates` | Cours | Enseignant, gestionnaire | Délivrer et révoquer les certificats et diplômes de la formation |
 
 #### Événements, crochets, messages, tâches
 
 | Type | Élément | Effet |
 | --- | --- | --- |
 | Événement | `\core\event\user_created`, `user_updated` | Met à jour la cohorte provinciale du compte |
-| Événement | `\core\event\course_completed` | Délivre le certificat |
+| Événement | `\core\event\course_completed` | Délivre le certificat (sauf formations « délivré par le formateur ») |
 | Crochet | `\core\hook\navigation\primary_extend` | Ajoute Catalogue, Mon espace, Suivi des apprenants au menu |
 | Callback | `local_ecousp_extend_navigation_course` | Ajoute Fiche catalogue et Validation institutionnelle au menu « Plus » du cours |
 | Callback | `local_ecousp_extend_signup_form` | Formulaire d'inscription court |

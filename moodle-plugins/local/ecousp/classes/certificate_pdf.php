@@ -234,7 +234,10 @@ class certificate_pdf {
         $this->pdf = $pdf;
         $pdf->SetCreator('e-COUSP RDC');
         $pdf->SetAuthor(get_config('local_ecousp', 'certissuer') ?: 'COUSP RDC');
-        $pdf->SetTitle($this->str('certificate_title', 'fr') . ' ' . $cert->code);
+        $isdiploma = ($cert->doctype ?? '') === certificate::DOCTYPE_DIPLOMA;
+        $titlekey = $isdiploma ? 'diploma_title' : 'certificate_title';
+        $numberkey = $isdiploma ? 'diploma_number' : 'certificate_number';
+        $pdf->SetTitle($this->str($titlekey, 'fr') . ' ' . $cert->code);
         $pdf->SetSubject($cert->coursename);
         $pdf->setPrintHeader(false);
         $pdf->setPrintFooter(false);
@@ -271,7 +274,7 @@ class certificate_pdf {
 
         // Certificate number, top right.
         $this->text(
-            $this->str('certificate_number', 'fr') . ' / ' . $this->str('certificate_number', 'en'),
+            $this->str($numberkey, 'fr') . ' / ' . $this->str($numberkey, 'en'),
             $right - 70,
             19,
             8,
@@ -283,8 +286,8 @@ class certificate_pdf {
         $this->text($cert->code, $right - 70, 23.5, 12, self::INK, true, 'R', 70, 0.3);
 
         // Title.
-        $this->text(\core_text::strtoupper($this->str('certificate_title', 'fr')), $left, 56, 12, self::BLUE, true, 'L', 0, 0.9);
-        $this->text($this->str('certificate_title', 'en'), $left, 62.5, 10, self::MUTED);
+        $this->text(\core_text::strtoupper($this->str($titlekey, 'fr')), $left, 56, 12, self::BLUE, true, 'L', 0, 0.9);
+        $this->text($this->str($titlekey, 'en'), $left, 62.5, 10, self::MUTED);
 
         // Holder.
         $this->text(
@@ -321,6 +324,10 @@ class certificate_pdf {
             ['certificate_duration', certificate::format_duration((int) $cert->durationminutes)],
             ['certificate_platform', 'e-COUSP RDC'],
         ];
+        if (!empty($cert->grade)) {
+            // Grade given by the trainer, in place of the platform name.
+            $facts[2] = ['certificate_grade', $cert->grade];
+        }
         $x = $left;
         foreach ($facts as [$label, $value]) {
             if ($value === '') {
@@ -344,6 +351,23 @@ class certificate_pdf {
             $y += 5;
         }
         $this->text($title, $left, $y, 8.5, self::MUTED, false, 'L', 110);
+
+        // Trainer who issued the document: second signature.
+        if (!empty($cert->issuername)) {
+            $trainerx = $left + 80;
+            $pdf->Line($trainerx, $signy, $trainerx + 60, $signy, ['width' => 0.3, 'color' => self::INK]);
+            $this->text($cert->issuername, $trainerx, $signy + 2.5, 10, self::INK, true, 'L', 66);
+            $this->text(
+                $this->str('certificate_trainer', 'fr') . ' / ' . $this->str('certificate_trainer', 'en'),
+                $trainerx,
+                $signy + 7.5,
+                8.5,
+                self::MUTED,
+                false,
+                'L',
+                80
+            );
+        }
 
         // QR code and how to check the certificate.
         $qr = 30;
