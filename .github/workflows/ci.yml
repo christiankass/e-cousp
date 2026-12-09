@@ -142,7 +142,7 @@ jobs:
       - name: Backup, then update script
         run: |
           sudo ECOUSP_BACKUP_DIR=/tmp/ecousp-backups /opt/e-cousp/scripts/backup.sh
-          sudo ls -l /tmp/ecousp-backups/daily/*/
+          sudo sh -c 'ls -l /tmp/ecousp-backups/daily/*/ && test -s /tmp/ecousp-backups/daily/*/base.dump'
           sudo /opt/e-cousp/scripts/update-vps.sh
           curl -fsS http://localhost/login/index.php -o /tmp/p.html && grep -q 'e-COUSP' /tmp/p.html
       - name: Logs on failure
