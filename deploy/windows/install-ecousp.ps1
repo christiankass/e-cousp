@@ -265,7 +265,8 @@ if (-not (Test-Path (Join-Path $PgBin 'pg_ctl.exe'))) {
 }
 $env:PGPASSWORD = $settings.dbPassword
 if (-not (Test-Path (Join-Path $PgData 'PG_VERSION'))) {
-    $pw = Join-Path $Secrets 'pg-init.txt'
+    # initdb abandonne les droits d'administrateur : le fichier ne peut pas être dans secrets\.
+    $pw = Join-Path $TmpDir 'pg-init.txt'
     Write-Utf8NoBom $pw $settings.dbPassword
     Invoke-Native (Join-Path $PgBin 'initdb.exe') @('-D', $PgData, '-U', 'postgres', '-A', 'scram-sha-256', "--pwfile=$pw", '-E', 'UTF8', '--no-locale')
     Remove-Item $pw
