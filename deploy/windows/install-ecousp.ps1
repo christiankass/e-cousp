@@ -528,7 +528,7 @@ Moodle-Cli @('admin\cli\purge_caches.php')
 
 # ---------------------------------------------------------------------------
 Step 'Tâches planifiées : cron Moodle (chaque minute) et sauvegarde (chaque nuit à 2 h 30)'
-$cronAction = New-ScheduledTaskAction -Execute $PhpExe -Argument "`"$MoodleDir\admin\cli\cron.php`"" -WorkingDirectory $MoodleDir
+$cronAction = New-ScheduledTaskAction -Execute $PhpExe -Argument "`"$MoodleDir\admin\cli\cron.php`" --keep-alive=0" -WorkingDirectory $MoodleDir
 $cronTrigger = New-ScheduledTaskTrigger -Once -At (Get-Date).Date -RepetitionInterval (New-TimeSpan -Minutes 1)
 $taskSettings = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Hours 2) -StartWhenAvailable
 Register-ScheduledTask -TaskName 'e-COUSP cron' -Action $cronAction -Trigger $cronTrigger -Settings $taskSettings -User 'SYSTEM' -RunLevel Highest -Force | Out-Null

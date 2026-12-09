@@ -14,7 +14,7 @@ $ProgressPreference = 'SilentlyContinue'
 $php = Join-Path $Root 'php\php.exe'
 $moodle = Join-Path $Root 'moodle'
 $src = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-function Cli([string[]]$a) {
+function Invoke-MoodleCli([string[]]$a) {
     Push-Location $moodle
     try { & $php @a; if ($LASTEXITCODE -ne 0) { throw "php $($a -join ' ') : code $LASTEXITCODE" } } finally { Pop-Location }
 }
@@ -32,7 +32,7 @@ if (-not $NoPull) {
 }
 
 Write-Host '==> Site en maintenance' -ForegroundColor Cyan
-Cli @('admin\cli\maintenance.php', '--enable')
+Invoke-MoodleCli @('admin\cli\maintenance.php', '--enable')
 try {
     if ($UpdateMoodleCore) {
         Write-Host '==> Nouvelle version de Moodle 4.5' -ForegroundColor Cyan
@@ -61,9 +61,9 @@ try {
     Restart-WebAppPool -Name 'ecousp' -ErrorAction SilentlyContinue
     Start-WebAppPool -Name 'ecousp' -ErrorAction SilentlyContinue
     Write-Host '==> Mise à niveau de Moodle' -ForegroundColor Cyan
-    Cli @('admin\cli\upgrade.php', '--non-interactive')
-    Cli @('admin\cli\purge_caches.php')
+    Invoke-MoodleCli @('admin\cli\upgrade.php', '--non-interactive')
+    Invoke-MoodleCli @('admin\cli\purge_caches.php')
 } finally {
-    Cli @('admin\cli\maintenance.php', '--disable')
+    Invoke-MoodleCli @('admin\cli\maintenance.php', '--disable')
 }
 Write-Host '==> Mise à jour terminée' -ForegroundColor Green
