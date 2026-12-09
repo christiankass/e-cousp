@@ -36,6 +36,10 @@ docker compose exec -T --user www-data php php admin/cli/cfg.php --name=cookieht
 docker compose exec -T --user www-data php php admin/cli/cfg.php --name=lang --set=fr
 docker compose exec -T --user www-data php php admin/cli/cfg.php --name=timezone --set=Africa/Kinshasa
 docker compose exec -T --user www-data php php admin/cli/cfg.php --name=enableblogs --set=0
+# En HTTPS (production), les cookies de session ne partent que sur une connexion chiffrée.
+if [[ "${MOODLE_WWWROOT}" == https://* ]]; then
+    docker compose exec -T --user www-data php php admin/cli/cfg.php --name=cookiesecure --set=1
+fi
 
 # L'installation remet les réglages par défaut après celle des plugins : on rétablit
 # ceux du COUSP (création de compte par e-mail, accueil e-COUSP pour les visiteurs).

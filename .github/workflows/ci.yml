@@ -108,3 +108,43 @@ jobs:
             chown -R www-data:www-data /tmp/md && chmod 2770 /tmp/md && chmod 660 /tmp/md/f &&
             u=$(sed -n "s/^user[[:space:]]*\([^;]*\);.*/\1/p" /etc/nginx/nginx.conf) &&
             su -s /bin/sh "$u" -c "cat /tmp/md/f"'
+
+  production:
+    name: Production deployment script (deploy-vps.sh)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+      - name: Static checks
+        run: |
+          cd repo
+          shellcheck -S warning scripts/*.sh
+          docker run --rm -e ECOUSP_SITE_ADDRESS=formation.example.org -e ECOUSP_ACME_EMAIL=admin@example.org \
+            -v "$PWD/docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2 caddy validate --config /etc/caddy/Caddyfile
+      - name: Run deploy-vps.sh as on a new server (HTTP, no domain)
+        run: |
+          git -C repo checkout -b ci-deploy
+          sudo git config --global --add safe.directory '*'
+          printf '\nadmin@ecousp-test.org\n\n' | sudo -E ECOUSP_CI=1 ECOUSP_IP=localhost \
+            ECOUSP_REPO="$GITHUB_WORKSPACE/repo" ECOUSP_BRANCH=ci-deploy ECOUSP_DIR=/opt/e-cousp \
+            bash repo/scripts/deploy-vps.sh
+      - name: Site answers through Caddy and nothing else is exposed
+        run: |
+          curl -fsS http://localhost/login/index.php | grep -q 'e-COUSP'
+          curl -fsS http://localhost/ | grep -q 'e-COUSP'
+          cd /opt/e-cousp
+          sudo docker compose ps
+          test "$(sudo docker compose ps --format '{{.Service}} {{.Publishers}}' | grep -v '^caddy' | grep -c '0.0.0.0')" = 0
+          ! sudo docker compose ps --services | grep -q mailpit
+          sudo test -s /root/ecousp-identifiants.txt
+          sudo grep -q '^COMPOSE_FILE=docker-compose.prod.yml' .env
+      - name: Backup, then update script
+        run: |
+          sudo ECOUSP_BACKUP_DIR=/tmp/ecousp-backups /opt/e-cousp/scripts/backup.sh
+          sudo ls -l /tmp/ecousp-backups/daily/*/
+          sudo /opt/e-cousp/scripts/update-vps.sh
+          curl -fsS http://localhost/login/index.php | grep -q 'e-COUSP'
+      - name: Logs on failure
+        if: failure()
+        run: cd /opt/e-cousp && sudo docker compose logs --tail=80

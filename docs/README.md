@@ -16,8 +16,9 @@ Elle s'adresse à quatre publics : les personnes qui **utilisent** la plateforme
 | 6 | [Guide du suivi des apprenants](06-guide-suivi.md) | Coordonnateur provincial, responsable pédagogique | Tableaux de bord, apprenants à relancer, exports |
 | 7 | [Guide de l'administrateur](07-guide-administrateur.md) | Administrateur fonctionnel et technique | Réglages, rôles, comptes, cohortes, certificats, paiements, thème, tâches planifiées |
 | 8 | [Référence technique](08-reference-technique.md) | Développeur | Architecture, plugins, tables, capacités, événements, scripts, tests |
-| 9 | [Préparer la mise en ligne](09-mise-en-ligne.md) | Informaticien, direction | Liste de contrôle pour la production (à venir) |
+| 9 | [Préparer la mise en ligne](09-mise-en-ligne.md) | Informaticien, direction | Liste de contrôle pour la production |
 | 10 | [Questions fréquentes et dépannage](10-faq.md) | Tous | Réponses courtes aux problèmes courants |
+| 11 | [Déployer sur un serveur (VPS)](11-deploiement-vps.md) | Informaticien | Installer la production sur un VPS Ubuntu en une commande, HTTPS, sauvegardes, mises à jour, restauration |
 | – | [Glossaire](glossaire.md) | Tous | Les termes du COUSP et de Moodle utilisés dans cette documentation |
 
 ## Documents thématiques
