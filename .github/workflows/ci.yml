@@ -168,11 +168,14 @@ jobs:
           $urls = [regex]::Matches($h.Content, 'http://localhost:8085/(theme/image\.php|theme/styles\.php|pluginfile\.php)/[^"''\s)<>]+') |
             ForEach-Object Value | Select-Object -Unique -First 6
           if (-not $urls) { throw 'no slash-argument URL on the home page' }
+          $bad = @()
           foreach ($u in $urls) {
-            $x = Invoke-WebRequest -UseBasicParsing ($u -replace '&amp;', '&')
-            Write-Host "$($x.StatusCode) $($x.RawContentLength) $u"
-            if ($x.StatusCode -ne 200 -or $x.RawContentLength -lt 100) { throw "bad response for $u" }
+            try { $x = Invoke-WebRequest -UseBasicParsing ($u -replace '&amp;', '&'); $c = $x.StatusCode; $n = $x.RawContentLength }
+            catch { $c = [int]$_.Exception.Response.StatusCode; $n = 0 }
+            Write-Host "$c $n $u"
+            if ($c -ne 200 -or $n -lt 100) { $bad += $u }
           }
+          if ($bad) { throw "bad responses: $($bad -join ', ')" }
           Start-Sleep -Seconds 75
           Get-ScheduledTaskInfo -TaskName 'e-COUSP cron' | Format-List LastRunTime, LastTaskResult, NumberOfMissedRuns
           if (-not (Test-Path C:\ecousp\secrets\identifiants.txt)) { throw 'credentials file' }
