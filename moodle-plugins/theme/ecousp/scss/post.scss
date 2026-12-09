@@ -28,11 +28,83 @@ h1, h2, h3, .h1, .h2, .h3 {
     color: $ecousp-ink;
 }
 
+// Focus: no blue frame or halo after a mouse click or a tap, anywhere on the site.
+// Boost and Bootstrap draw one on :focus; we cancel it when the browser says the
+// focus does not need to be shown (:focus-visible is false after a click).
+// Keyboard users (Tab key) still get one discreet ring, below. Text fields keep
+// their own focus style, because browsers always treat them as focus-visible.
+:focus:not(:focus-visible),
+.focus:not(:focus-visible) {
+    outline: 0 !important;
+}
+
+a,
+button,
+summary,
+[role="button"],
+[role="tab"],
+[role="menuitem"],
+[role="treeitem"],
+[tabindex],
+.btn,
+.nav-link,
+.dropdown-item,
+.list-group-item-action,
+.aabtn,
+.aalink,
+input[type="checkbox"],
+input[type="radio"],
+input[type="file"],
+input[type="image"],
+input[type="submit"],
+input[type="button"],
+.custom-control-input,
+.form-check-input {
+    &:focus:not(:focus-visible),
+    &.focus:not(:focus-visible) {
+        box-shadow: none !important;
+    }
+}
+
+// Boost also tints plain links (light blue background, dark text) on :focus.
+.aalink,
+#page-footer a:not([class]),
+.arrow_link,
+a:not([class]),
+.activityinstance > a {
+    &:focus:not(:focus-visible) {
+        color: $link-color;
+        background-color: transparent;
+    }
+}
+
+// Top menu tabs: Boost greys the tab on :focus; after a click it stays grey.
+.moremenu .nav-link:not(.active):focus:not(:focus-visible) {
+    background-color: transparent;
+}
+
+.custom-control-input:focus:not(:focus-visible) ~ .custom-control-label::before {
+    box-shadow: none;
+}
+
+// Keyboard navigation only: one discreet ring, the same everywhere.
 a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[role="button"]:focus-visible,
+[role="tab"]:focus-visible,
+[role="menuitem"]:focus-visible,
 .btn:focus-visible,
-button:focus-visible {
-    outline: 3px solid rgba(10, 88, 202, .35);
+.nav-link:focus-visible,
+.dropdown-item:focus-visible {
+    outline: 2px solid rgba(10, 88, 202, .55) !important;
     outline-offset: 2px;
+    box-shadow: none !important;
+}
+
+// Inside the top menu the ring sits inside the tab, so it is not cut by the bar.
+.moremenu .nav-link:focus-visible {
+    outline-offset: -2px;
 }
 
 .btn {
@@ -51,7 +123,7 @@ button:focus-visible {
     background: #fff;
 
     &:hover,
-    &:focus {
+    &:focus-visible {
         color: $ecousp-ink;
         background: $ecousp-soft;
         border-color: $ecousp-field;
@@ -563,7 +635,7 @@ button:focus-visible {
     height: 100%;
 
     &:hover .ecousp-card-image,
-    &:focus-within .ecousp-card-image {
+    &:has(:focus-visible) .ecousp-card-image {
         box-shadow: $ecousp-shadow-lg;
     }
 
