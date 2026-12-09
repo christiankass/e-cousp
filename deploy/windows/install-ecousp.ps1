@@ -99,6 +99,7 @@ $MoodleDir = Join-Path $Root 'moodle'
 $DataDir = Join-Path $Root 'moodledata'
 $LangDir = Join-Path $Root 'langpacks'
 $TmpDir = Join-Path $Root 'tmp'
+$LogDir = Join-Path $Root 'logs'
 $Secrets = Join-Path $Root 'secrets'
 $Downloads = Join-Path $Root 'downloads'
 $SettingsFile = Join-Path $Secrets 'ecousp.json'
@@ -106,7 +107,7 @@ $SiteName = 'e-COUSP'
 $PoolName = 'ecousp'
 $PgService = 'ecousp-postgresql'
 
-foreach ($d in @($Root, $Downloads, $TmpDir, $Secrets, $LangDir)) { New-Item -ItemType Directory -Force -Path $d | Out-Null }
+foreach ($d in @($Root, $Downloads, $TmpDir, $Secrets, $LangDir, $LogDir)) { New-Item -ItemType Directory -Force -Path $d | Out-Null }
 Protect-Secret $Secrets
 
 # ---------------------------------------------------------------------------
@@ -236,6 +237,9 @@ opcache.max_accelerated_files = 20000
 opcache.revalidate_freq = 60
 session.cookie_httponly = 1
 expose_php = Off
+display_errors = Off
+log_errors = On
+error_log = "$LogDir\php-errors.log"
 "@
 Write-Utf8NoBom (Join-Path $Php 'php.ini') $ini
 $PhpExe = Join-Path $Php 'php.exe'
@@ -394,6 +398,9 @@ if (-not $h) {
     }
     Invoke-Native $appcmd @('set', 'config', $SiteName, '/section:system.webServer/httpErrors', '/existingResponse:PassThrough', '/commit:apphost')
 }
+# Les visiteurs anonymes s'exécutent sous l'identité du pool (et non IUSR) : seul le pool
+# « ecousp » a le droit d'écrire dans moodledata.
+Invoke-Native $appcmd @('set', 'config', $SiteName, '/section:system.webServer/security/authentication/anonymousAuthentication', '/userName:', '/commit:apphost') | Out-Null
 
 $poolSid = "IIS AppPool\$PoolName"
 Invoke-Native icacls.exe @($MoodleDir, '/grant', "${poolSid}:(OI)(CI)RX", '/Q') | Out-Null
@@ -401,6 +408,7 @@ Invoke-Native icacls.exe @($LangDir, '/grant', "${poolSid}:(OI)(CI)RX", '/Q') | 
 Invoke-Native icacls.exe @($Php, '/grant', "${poolSid}:(OI)(CI)RX", '/Q') | Out-Null
 Invoke-Native icacls.exe @($DataDir, '/grant', "${poolSid}:(OI)(CI)M", '/Q') | Out-Null
 Invoke-Native icacls.exe @($TmpDir, '/grant', "${poolSid}:(OI)(CI)M", '/Q') | Out-Null
+Invoke-Native icacls.exe @($LogDir, '/grant', "${poolSid}:(OI)(CI)M", '/Q') | Out-Null
 
 # Pare-feu Windows.
 foreach ($port in @($settings.httpPort, 443)) {
@@ -559,6 +567,9 @@ for ($i = 0; $i -lt 20; $i++) {
     Start-Sleep -Seconds 3
 }
 Info "Page de connexion : HTTP $code"
+if ($code -ne 200 -and $code -ne 303) {
+    Write-Host "    Le site ne répond pas normalement : voir $LogDir\php-errors.log et les journaux IIS (C:\inetpub\logs\LogFiles)." -ForegroundColor Yellow
+}
 
 Write-Host ''
 Write-Host "e-COUSP est en ligne : $wwwroot" -ForegroundColor Green
