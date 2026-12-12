@@ -176,6 +176,13 @@ jobs:
             if ($c -ne 200 -or $n -lt 100) { $bad += $u }
           }
           if ($bad) { throw "bad responses: $($bad -join ', ')" }
+          foreach ($u in @('local/ecousp/courses/cousp-sgi-101/course.json', 'local/ecousp/courses/cousp-sgi-101/06-evaluation-finale.gift',
+                           'local/ecousp/cli/demo.php', 'local/ecousp/tests/catalogue_test.php', 'local/ecousp/version.php.dist')) {
+            try { Invoke-WebRequest -UseBasicParsing "http://localhost:8085/$u" | Out-Null; throw "served: $u" }
+            catch { $c = [int]$_.Exception.Response.StatusCode; Write-Host "$c $u"; if ($c -ne 404) { throw "expected 404 for $u, got $c" } }
+          }
+          if ($r.Headers['Content-Security-Policy'] -notmatch "frame-ancestors 'self'") { throw 'CSP header missing' }
+          if (-not $r.Headers['Permissions-Policy']) { throw 'Permissions-Policy header missing' }
           Start-Sleep -Seconds 75
           Get-ScheduledTaskInfo -TaskName 'e-COUSP cron' | Format-List LastRunTime, LastTaskResult, NumberOfMissedRuns
           if (-not (Test-Path C:\ecousp\secrets\identifiants.txt)) { throw 'credentials file' }

@@ -402,6 +402,28 @@ if (-not $h) {
 # « ecousp » a le droit d'écrire dans moodledata.
 Invoke-Native $appcmd @('set', 'config', $SiteName, '/section:system.webServer/security/authentication/anonymousAuthentication', '/userName:', '/commit:apphost') | Out-Null
 
+# Sources des cours COUSP (leçons, quiz et évaluations finales AVEC leurs réponses), scripts et
+# tests du plugin : lus par Moodle, jamais servis par IIS. Mêmes règles que Nginx (docker/nginx).
+$rf = '/section:system.webServer/security/requestFiltering'
+foreach ($seq in @('/local/ecousp/courses/', '/local/ecousp/cli/', '/local/ecousp/tests/')) {
+    Invoke-Native $appcmd @('set', 'config', $SiteName, $rf, "/+denyUrlSequences.[sequence='$seq']", '/commit:apphost') @(0, 183) | Out-Null
+}
+foreach ($ext in @('.gift', '.feature', '.sh', '.ps1', '.sql', '.dist')) {
+    Invoke-Native $appcmd @('set', 'config', $SiteName, $rf, "/+fileExtensions.[fileExtension='$ext',allowed='false']", '/commit:apphost') @(0, 183) | Out-Null
+}
+# En-têtes de sécurité (Moodle envoie lui-même X-Frame-Options).
+$headers = [ordered]@{
+    'X-Content-Type-Options' = 'nosniff'
+    'Referrer-Policy' = 'strict-origin-when-cross-origin'
+    'Content-Security-Policy' = "frame-ancestors 'self'; object-src 'none'; base-uri 'self'"
+    'Permissions-Policy' = 'camera=(), microphone=(), geolocation=(), payment=()'
+}
+$hdrFilter = 'system.webServer/httpProtocol/customHeaders'
+foreach ($name in $headers.Keys) {
+    Remove-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Location $SiteName -Filter $hdrFilter -Name '.' -AtElement @{ name = $name } -ErrorAction SilentlyContinue
+    Add-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Location $SiteName -Filter $hdrFilter -Name '.' -Value @{ name = $name; value = $headers[$name] }
+}
+
 $poolSid = "IIS AppPool\$PoolName"
 Invoke-Native icacls.exe @($MoodleDir, '/grant', "${poolSid}:(OI)(CI)RX", '/Q') | Out-Null
 Invoke-Native icacls.exe @($LangDir, '/grant', "${poolSid}:(OI)(CI)RX", '/Q') | Out-Null
@@ -483,6 +505,8 @@ global `$CFG;
 $smtpBlock
 `$CFG->cronclionly = true;
 `$CFG->disableupdateautodeploy = true;
+// Chemins des programmes externes réglables seulement ici, jamais depuis l'administration.
+`$CFG->preventexecpath = true;
 $sslLine
 require_once(__DIR__ . '/lib/setup.php');
 "@
