@@ -63,19 +63,22 @@ if (data_submitted() && confirm_sesskey()) {
         }
     }
     if (!$errors) {
-        $tx = transaction::create_for(
-            $component,
-            $paymentarea,
-            $itemid,
-            (int) $USER->id,
-            $method,
-            $normalised,
-            $page->get_title()
-        );
+        $tx = null;
         try {
+            $tx = transaction::create_for(
+                $component,
+                $paymentarea,
+                $itemid,
+                (int) $USER->id,
+                $method,
+                $normalised,
+                $page->get_title()
+            );
             $next = $tx->get_provider_instance()->start($tx);
         } catch (moodle_exception $e) {
-            $tx->apply_result(['status' => 'failed', 'message' => $e->getMessage()]);
+            if ($tx) {
+                $tx->apply_result(['status' => 'failed', 'message' => $e->getMessage()]);
+            }
             $errors['form'] = $e->getMessage();
         }
         if (!$errors) {

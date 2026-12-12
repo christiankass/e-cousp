@@ -38,7 +38,9 @@ $PAGE->set_title(get_string('cataloguesheet', 'local_ecousp') . ': ' . format_st
 $PAGE->set_heading(format_string($course->fullname));
 
 $meta = \local_ecousp\review_manager::get_meta($course->id);
-$form = new \local_ecousp\form\meta_form($url);
+// Access and price of a validated course only change with the approval right.
+$lockaccess = !\local_ecousp\review_manager::can_change_access($course->id);
+$form = new \local_ecousp\form\meta_form($url, ['lockaccess' => $lockaccess]);
 $form->set_data([
     'id' => $course->id,
     'languages' => $meta->languages,
@@ -57,6 +59,10 @@ if ($fee = reset($fee)) {
 if ($form->is_cancelled()) {
     redirect(new moodle_url('/course/view.php', ['id' => $course->id]));
 } else if ($data = $form->get_data()) {
+    if ($lockaccess) {
+        $data->accesstype = $meta->accesstype;
+        $data->confidentiality = $meta->confidentiality;
+    }
     \local_ecousp\review_manager::update_meta($course->id, [
         'languages' => $data->languages,
         'accesstype' => $data->accesstype,
@@ -66,12 +72,14 @@ if ($form->is_cancelled()) {
         'durationminutes' => (int) round($data->duration / MINSECS),
         'targetaudience' => $data->targetaudience,
     ]);
-    \local_ecousp\pricing::apply(
-        $course->id,
-        $data->accesstype,
-        (float) unformat_float($data->cost ?? '0', true),
-        $data->currency ?? 'USD'
-    );
+    if (!$lockaccess) {
+        \local_ecousp\pricing::apply(
+            $course->id,
+            $data->accesstype,
+            (float) unformat_float($data->cost ?? '0', true),
+            $data->currency ?? 'USD'
+        );
+    }
     redirect($url, get_string('changessaved'), null, \core\output\notification::NOTIFY_SUCCESS);
 }
 

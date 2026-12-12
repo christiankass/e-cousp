@@ -88,6 +88,10 @@ class learners {
      */
     public function set_grade(int $userid, ?float $grade): void {
         require_capability('moodle/grade:edit', $this->context);
+        if (!is_enrolled($this->context, $userid)) {
+            // Only learners of this course get a grade in its gradebook.
+            throw new \moodle_exception('award_notenrolled', 'local_ecousp');
+        }
         if ($grade !== null && ($grade < 0 || $grade > self::GRADE_MAX)) {
             throw new \moodle_exception('learners_gradeerror', 'local_ecousp', '', self::GRADE_MAX);
         }

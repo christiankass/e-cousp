@@ -31,13 +31,15 @@ require_once($CFG->libdir . '/clilib.php');
 require_once($CFG->libdir . '/completionlib.php');
 require_once($CFG->dirroot . '/user/lib.php');
 
-[$options, $unrecognised] = cli_get_params(['help' => false, 'password' => ''], ['h' => 'help']);
+[$options, $unrecognised] = cli_get_params(['help' => false, 'allow-public-site' => false, 'password' => ''], ['h' => 'help']);
 if ($options['help'] || $unrecognised || $options['password'] === '') {
     echo "Creates the test accounts apprenant.demo (learner) and formateur.test (trainer).\n"
         . "Usage: php local/ecousp/cli/demo_accounts.php --password=\"MotDePasse#2026\"\n";
     exit($options['help'] ? 0 : 1);
 }
 
+// Demonstration data (fictitious people, known passwords) never goes on a public site.
+\local_ecousp\setup::require_local_site(!empty($options['allow-public-site']));
 \core\session\manager::set_user(get_admin());
 
 /**

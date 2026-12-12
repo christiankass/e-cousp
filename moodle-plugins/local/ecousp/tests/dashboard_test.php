@@ -249,6 +249,37 @@ final class dashboard_test extends \advanced_testcase {
     }
 
     /**
+     * A provincial coordinator cannot widen their view by editing their own profile.
+     */
+    public function test_coordinator_cannot_change_own_province(): void {
+        global $CFG, $DB;
+        require_once($CFG->dirroot . '/user/lib.php');
+        require_once($CFG->dirroot . '/user/profile/lib.php');
+        $this->resetAfterTest();
+        $generator = $this->getDataGenerator();
+        $system = \context_system::instance();
+        $coordinator = $generator->create_user(['profile_field_ecouspprovince' => 'Nord-Kivu']);
+        $generator->role_assign($DB->get_field('role', 'id', ['shortname' => 'ecousp_provcoordinator']), $coordinator->id, $system);
+        $this->assertSame('NKV', \local_ecousp\profile::get_coordinator_province((int) $coordinator->id));
+
+        // The coordinator picks Kinshasa in their own profile.
+        $this->setUser($coordinator);
+        profile_save_data((object) ['id' => $coordinator->id, 'profile_field_ecouspprovince' => 'Kinshasa']);
+        user_update_user((object) ['id' => $coordinator->id], false, true);
+        $this->assertSame('KIN', \local_ecousp\profile::get_user_province((int) $coordinator->id));
+        $this->assertTrue(dashboard::can_view_province('NKV'));
+        $this->assertFalse(dashboard::can_view_province('KIN'));
+
+        // An administrator moves the coordinator: the assignment follows.
+        $this->setAdminUser();
+        profile_save_data((object) ['id' => $coordinator->id, 'profile_field_ecouspprovince' => 'Kinshasa']);
+        user_update_user((object) ['id' => $coordinator->id], false, true);
+        $this->setUser($coordinator);
+        $this->assertTrue(dashboard::can_view_province('KIN'));
+        $this->assertFalse(dashboard::can_view_province('NKV'));
+    }
+
+    /**
      * The page data renders with the template.
      */
     public function test_render(): void {

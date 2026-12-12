@@ -159,6 +159,18 @@ class gateway extends \core_payment\gateway {
     }
 
     /**
+     * Whether test payments (simulation, PawaPay sandbox) may still enrol learners.
+     *
+     * Once real payments are switched on, a payment account left in test mode would give
+     * every paid course away for free: test providers are refused from then on.
+     *
+     * @return bool
+     */
+    public static function test_payments_allowed(): bool {
+        return empty(get_config('local_ecousp', 'enablerealpayments'));
+    }
+
+    /**
      * Whether the e-COUSP gateway can take the payment of an item.
      *
      * @param string $component

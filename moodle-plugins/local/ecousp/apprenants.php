@@ -55,6 +55,8 @@ if (data_submitted() && confirm_sesskey()) {
     $message = get_string('changessaved');
     if ($cangrade) {
         $grades = optional_param_array('grade', [], PARAM_RAW_TRIMMED);
+        // Only the learners listed on this page can be graded.
+        $grades = array_intersect_key($grades, array_flip(array_column($learners->rows(), 'id')));
         $errors = [];
         foreach ($grades as $userid => $value) {
             $value = trim((string) $value);
