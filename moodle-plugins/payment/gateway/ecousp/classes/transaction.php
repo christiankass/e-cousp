@@ -102,6 +102,9 @@ class transaction extends \core\persistent {
         if (!$provider->is_test() && !gateway::real_payments_enabled()) {
             throw new \moodle_exception('errorrealdisabled', 'paygw_ecousp');
         }
+        if ($provider->is_test() && !gateway::test_payments_allowed()) {
+            throw new \moodle_exception('errortestdisabled', 'paygw_ecousp');
+        }
         if (!in_array($method, gateway::enabled_methods($config), true)) {
             throw new \moodle_exception('errormethod', 'paygw_ecousp');
         }
@@ -218,6 +221,10 @@ class transaction extends \core\persistent {
             $this->read();
             if ($this->is_final() || ($result['status'] ?? '') === provider::PENDING) {
                 return $this;
+            }
+            if ($result['status'] === provider::SUCCESS && $this->is_test() && !gateway::test_payments_allowed()) {
+                // A test payment started before real payments were switched on never enrols.
+                $result = ['status' => provider::FAILED, 'message' => 'TEST_MODE_DISABLED'];
             }
             if (!empty($result['providerref'])) {
                 $this->set('providerref', \core_text::substr($result['providerref'], 0, 100));

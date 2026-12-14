@@ -56,6 +56,8 @@ Pour la désactiver (plateforme fermée) : Administration du site > Plugins > Au
 
 Les comptes importés avec une province en RDC rejoignent automatiquement la cohorte de leur province.
 
+> **Province d'un coordonnateur provincial (sécurité).** Le tableau de bord d'un coordonnateur montre la province **fixée par un administrateur** : celle du profil au moment où l'administrateur crée ou modifie le compte, ou lui attribue le rôle. Si le coordonnateur change lui-même la province de son profil, son tableau de bord ne change pas (sinon il pourrait voir les apprenants d'une autre province). Pour changer la province d'un coordonnateur : *Administration du site > Utilisateurs > Parcourir la liste*, modifier son profil et enregistrer.
+
 ### Champs de profil COUSP
 
 Catégorie « COUSP » du profil, créée à l'installation : **province** (liste des 26 provinces, facultative), **organisation**, **service**. Ils apparaissent à l'inscription et dans le profil. Le **pays** est le champ standard de Moodle ; la province ne concerne que les comptes dont le pays est la RDC.
@@ -67,7 +69,7 @@ Les rôles COUSP sont créés à l'installation. Correspondance complète des pr
 | Rôle | Nom court | Où l'attribuer | Pour |
 | --- | --- | --- | --- |
 | Relecteur scientifique | `ecousp_reviewer` | Catégorie ou formation | Relecture des formations soumises |
-| Coordonnateur provincial de formation | `ecousp_provcoordinator` | **Système** (la province vient de son profil) | Tableau de bord provincial |
+| Coordonnateur provincial de formation | `ecousp_provcoordinator` | **Système** (la province est celle que l'administrateur a mise dans son profil, voir ci-dessous) | Tableau de bord provincial |
 | Responsable pédagogique COUSP | `ecousp_pedagogicallead` | Système ou catégorie | Validation, approbation, publication, tableau de bord global |
 | Formateur e-COUSP | `ecousp_trainer` | **Système** (donné par la page Formateurs) | Crée ses formations depuis Mon espace, sans accès à l'administration |
 | Enseignant | `editingteacher` | Formation | Formateur d'une formation (donné automatiquement à celui qui la crée) |

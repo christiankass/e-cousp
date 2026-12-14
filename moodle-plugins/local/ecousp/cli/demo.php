@@ -60,13 +60,15 @@ function local_ecousp_demo_set_image(int $courseid, string $shortname): int {
     return 1;
 }
 
-[$options, $unrecognised] = cli_get_params(['help' => false], ['h' => 'help']);
+[$options, $unrecognised] = cli_get_params(['help' => false, 'allow-public-site' => false], ['h' => 'help']);
 if ($options['help'] || $unrecognised) {
     echo "Creates about fifteen demonstration courses for the e-COUSP catalogue, with their photos.\n"
         . "Usage: php local/ecousp/cli/demo.php\n";
     exit(0);
 }
 
+// Demonstration data (fictitious people, known passwords) never goes on a public site.
+\local_ecousp\setup::require_local_site(!empty($options['allow-public-site']));
 \core\session\manager::set_user(get_admin());
 
 $data = json_decode(file_get_contents(__DIR__ . '/demo.json'), true);

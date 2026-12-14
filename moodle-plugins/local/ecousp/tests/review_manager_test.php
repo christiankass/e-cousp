@@ -82,6 +82,22 @@ final class review_manager_test extends \advanced_testcase {
     }
 
     /**
+     * Access type and price are the trainer's while the course is a draft, then the approvers'.
+     */
+    public function test_access_locked_after_submission(): void {
+        $this->resetAfterTest();
+        $generator = $this->getDataGenerator();
+        $course = $generator->create_course();
+        $trainer = $generator->create_and_enrol($course, 'editingteacher');
+        $this->setUser($trainer);
+        $this->assertTrue(review_manager::can_change_access($course->id));
+        review_manager::apply($course->id, 'submit');
+        $this->assertFalse(review_manager::can_change_access($course->id));
+        $this->setAdminUser();
+        $this->assertTrue(review_manager::can_change_access($course->id));
+    }
+
+    /**
      * The queue shows each reviewer only the courses waiting for their step.
      */
     public function test_queue_and_available_actions(): void {

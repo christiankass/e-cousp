@@ -123,6 +123,30 @@ final class transaction_test extends \advanced_testcase {
         transaction::create_for('enrol_fee', 'fee', $fee->id, $user->id, 'mpesa', '243812345678', 'Logistique');
     }
 
+    public function test_test_mode_refused_once_real_payments_enabled(): void {
+        $this->resetAfterTest();
+        [$course, $fee] = $this->paid_course();
+        $user = $this->getDataGenerator()->create_user();
+        // Test phase: a simulated payment started now...
+        set_config('enablerealpayments', 0, 'local_ecousp');
+        $pending = transaction::create_for('enrol_fee', 'fee', $fee->id, $user->id, 'mpesa', '243812345678', 'Logistique');
+
+        // ...then real payments are switched on while the account stays in simulation.
+        set_config('enablerealpayments', 1, 'local_ecousp');
+        $this->assertFalse(gateway::test_payments_allowed());
+        try {
+            transaction::create_for('enrol_fee', 'fee', $fee->id, $user->id, 'mpesa', '243812345678', 'Logistique');
+            $this->fail('A simulated payment must be refused once real payments are enabled');
+        } catch (\moodle_exception $e) {
+            $this->assertSame('errortestdisabled', $e->errorcode);
+        }
+        // The payment started earlier cannot be "approved" on the simulated screen any more.
+        $pending->apply_result(['status' => provider::SUCCESS, 'providerref' => 'SIM-1']);
+        $this->assertSame(transaction::STATUS_FAILED, $pending->get('status'));
+        $this->assertSame('TEST_MODE_DISABLED', $pending->get('message'));
+        $this->assertFalse(is_enrolled(\context_course::instance($course->id), $user));
+    }
+
     public function test_pawapay_sandbox_is_a_test_without_cards(): void {
         $this->resetAfterTest();
         set_config('enablerealpayments', 0, 'local_ecousp');

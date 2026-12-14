@@ -52,7 +52,7 @@ $params = array_filter(['province' => $province, 'country' => $country]);
 $url = new moodle_url('/local/ecousp/dashboard.php', $params);
 if ($province === '' && !$national) {
     // Provincial coordinators land on their own province.
-    $province = (string) \local_ecousp\profile::get_user_province((int) $USER->id);
+    $province = (string) \local_ecousp\profile::get_coordinator_province((int) $USER->id);
 }
 
 $PAGE->set_url($url);
@@ -67,7 +67,6 @@ $PAGE->set_heading(get_string('dashboards', 'local_ecousp'));
 if ($province === '' && !$national) {
     echo $OUTPUT->header();
     echo $OUTPUT->notification(get_string('dashboard_noprovince', 'local_ecousp'), 'warning');
-    echo $OUTPUT->single_button(new moodle_url('/user/edit.php'), get_string('editmyprofile'), 'get');
     echo $OUTPUT->footer();
     exit;
 }

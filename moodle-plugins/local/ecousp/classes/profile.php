@@ -39,6 +39,9 @@ class profile {
     /** @var string Short name of the service field. */
     public const FIELD_SERVICE = 'ecouspservice';
 
+    /** @var string User preference: province of a provincial coordinator, set on behalf of an administrator. */
+    public const PREF_COORDINATOR_PROVINCE = 'local_ecousp_coordinatorprovince';
+
     /**
      * Create the "COUSP" profile category and its fields if missing.
      */
@@ -168,6 +171,37 @@ class profile {
         }
         $value = $DB->get_field('user_info_data', 'data', ['userid' => $userid, 'fieldid' => $fieldid]);
         return $value === false ? null : self::province_code((string) $value);
+    }
+
+    /**
+     * Province whose dashboard a provincial coordinator may see.
+     *
+     * Never read from the profile directly: everyone may edit their own profile, so a
+     * coordinator could otherwise pick another province and see its learners. The
+     * assignment is a copy of the profile province taken only when an administrator
+     * acts (creates or edits the account, assigns a role), see {@see assign_coordinator_province()}.
+     *
+     * @param int $userid
+     * @return string|null Province code, null when no province was assigned.
+     */
+    public static function get_coordinator_province(int $userid): ?string {
+        $code = get_user_preferences(self::PREF_COORDINATOR_PROVINCE, null, $userid);
+        return $code !== null && isset(setup::PROVINCES[$code]) ? $code : null;
+    }
+
+    /**
+     * Copy the profile province of a user into their coordinator assignment.
+     *
+     * Only called for actions of an administrator, never when users edit their own profile.
+     *
+     * @param int $userid
+     */
+    public static function assign_coordinator_province(int $userid): void {
+        $code = self::get_user_province($userid);
+        if ($code === self::get_coordinator_province($userid)) {
+            return;
+        }
+        set_user_preference(self::PREF_COORDINATOR_PROVINCE, $code, $userid);
     }
 
     /**

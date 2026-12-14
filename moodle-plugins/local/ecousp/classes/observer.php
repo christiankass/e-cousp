@@ -30,7 +30,25 @@ class observer {
      * @param \core\event\base $event user_created or user_updated
      */
     public static function user_changed(\core\event\base $event): void {
-        cohorts::sync_user((int) $event->relateduserid);
+        $userid = (int) $event->relateduserid;
+        cohorts::sync_user($userid);
+        // The coordinator's province follows the profile only when an administrator
+        // creates or edits the account, never when people edit their own profile.
+        $actorid = (int) $event->userid;
+        if ($actorid && $actorid !== $userid && has_capability('moodle/user:update', \context_system::instance(), $actorid)) {
+            profile::assign_coordinator_province($userid);
+        }
+    }
+
+    /**
+     * A role given for the whole site (provincial coordinator): take the province of the profile.
+     *
+     * @param \core\event\role_assigned $event
+     */
+    public static function role_assigned(\core\event\role_assigned $event): void {
+        if ((int) $event->contextlevel === CONTEXT_SYSTEM) {
+            profile::assign_coordinator_province((int) $event->relateduserid);
+        }
     }
 
     /**

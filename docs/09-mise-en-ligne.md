@@ -43,10 +43,12 @@ La production demandera un fichier Compose dédié (images figées, sans montage
 - [ ] Fuseau horaire par défaut `Africa/Kinshasa` ; chacun garde le sien.
 - [ ] Authentification à deux facteurs imposée aux rôles à privilèges.
 - [ ] Mode débogage désactivé (Administration du site > Développement > Débogage).
+- [ ] Sources des cours jamais servies par le serveur web : Nginx bloque `/local/ecousp/courses/`, `/local/ecousp/cli/`, `/local/ecousp/tests/` et les fichiers `.gift` (ils contiennent les réponses des évaluations). Sous IIS, ajouter les mêmes interdictions (filtrage des demandes, « séquences d'URL refusées »).
+- [ ] Rapport de sécurité de Moodle vérifié : *Administration du site > Rapports > Vérifications de sécurité* (aucun point critique).
 
 ### Contenus et données
 
-- [ ] **Aucun** script `demo*.php` lancé en production.
+- [ ] **Aucun** script `demo*.php` lancé en production (ils refusent désormais de tourner sur une adresse qui n'est pas `localhost`, `*.local` ou `*.test`).
 - [ ] Cours du COUSP importés avec `import_courses.php`.
 - [ ] Réglages des certificats vérifiés (émetteur, signataire, fonction).
 - [ ] Photo d'accueil et liste des partenaires réglées dans le thème.
@@ -58,7 +60,7 @@ Ordre recommandé (détails dans [paiements.md](paiements.md)) :
 
 1. [ ] Essais complets avec le prestataire « PawaPay – bac à sable (sandbox) » et le jeton API de test.
 2. [ ] Validation juridique et fiscale obtenue.
-3. [ ] Cocher « Activer les paiements réels » dans les réglages du plugin e-COUSP.
+3. [ ] Cocher « Activer les paiements réels » dans les réglages du plugin e-COUSP. À partir de là, un compte de paiement resté en « Simulation » ou en « bac à sable » **refuse** les paiements (sinon les formations payantes deviendraient gratuites).
 4. [ ] Choisir « PawaPay (paiements réels) » et saisir le jeton API de production.
 5. [ ] Adresse de notification `https://<domaine>/payment/gateway/ecousp/notify.php` enregistrée dans le tableau de bord PawaPay.
 6. [ ] Premier paiement réel d'un petit montant, vérifié dans le registre des paiements et chez PawaPay.
