@@ -51,6 +51,7 @@ $string['errornomobilemethod'] = 'PawaPay ne prend que le mobile money : choisis
 $string['errorphone'] = 'Saisissez un numéro mobile money valide, par exemple 0812345678 ou +243 812 345 678.';
 $string['errorprovider'] = 'Le prestataire de paiement a refusé la demande : {$a}';
 $string['errorrealdisabled'] = 'Les paiements réels ne sont pas encore activés sur la plateforme.';
+$string['errortestdisabled'] = 'Ce compte de paiement est encore en mode test alors que les paiements réels sont activés : le paiement ne peut pas être pris. Contactez l\'équipe de la plateforme.';
 $string['errortransaction'] = 'Ce paiement est introuvable.';
 $string['errorunavailable'] = 'Le paiement en ligne n\'est pas disponible pour cet article.';
 $string['export_csv'] = 'Exporter en CSV';

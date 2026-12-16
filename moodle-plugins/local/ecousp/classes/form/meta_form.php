@@ -70,6 +70,15 @@ class meta_form extends \moodleform {
         $mform->addElement('textarea', 'targetaudience', get_string('targetaudience', 'local_ecousp'), ['rows' => 3, 'cols' => 60]);
         $mform->setType('targetaudience', PARAM_TEXT);
 
+        if (!empty($this->_customdata['lockaccess'])) {
+            // Once the course left the draft, its access and price were part of the validation.
+            $mform->hardFreeze(['accesstype', 'confidentiality', 'pricegroup']);
+            $mform->insertElementBefore(
+                $mform->createElement('static', 'accesslocked', '', get_string('cataloguesheet_accesslocked', 'local_ecousp')),
+                'accesstype'
+            );
+        }
+
         $this->add_action_buttons();
     }
 
@@ -82,6 +91,11 @@ class meta_form extends \moodleform {
      */
     public function validation($data, $files): array {
         $errors = parent::validation($data, $files);
+        if (!empty($this->_customdata['lockaccess'])) {
+            // Frozen fields keep their stored values (see meta.php).
+            unset($data['accesstype'], $data['confidentiality']);
+            $data += ['accesstype' => 'free', 'confidentiality' => 'public'];
+        }
         foreach (['languages', 'accesstype', 'modality', 'difficulty', 'confidentiality'] as $field) {
             if (!in_array($data[$field] ?? '', catalogue::OPTIONS[$field], true)) {
                 $errors[$field] = get_string('invaliddata', 'error');

@@ -73,7 +73,7 @@ class dashboard {
             return true;
         }
         return has_capability('local/ecousp:viewprovincereports', \context_system::instance())
-            && profile::get_user_province((int) $USER->id) === $province;
+            && profile::get_coordinator_province((int) $USER->id) === $province;
     }
 
     /**

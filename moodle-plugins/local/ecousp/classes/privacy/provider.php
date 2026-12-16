@@ -41,7 +41,8 @@ use core_privacy\local\request\writer;
 class provider implements
     \core_privacy\local\metadata\provider,
     \core_privacy\local\request\core_userlist_provider,
-    \core_privacy\local\request\plugin\provider {
+    \core_privacy\local\request\plugin\provider,
+    \core_privacy\local\request\user_preference_provider {
     /**
      * Describe the personal data stored by this plugin.
      *
@@ -92,7 +93,28 @@ class provider implements
             'timecreated' => 'privacy:metadata:audit:timecreated',
         ], 'privacy:metadata:audit');
 
+        $collection->add_user_preference(
+            \local_ecousp\profile::PREF_COORDINATOR_PROVINCE,
+            'privacy:metadata:preference:coordinatorprovince'
+        );
         return $collection;
+    }
+
+    /**
+     * Export the province assigned to a provincial coordinator.
+     *
+     * @param int $userid
+     */
+    public static function export_user_preferences(int $userid): void {
+        $province = get_user_preferences(\local_ecousp\profile::PREF_COORDINATOR_PROVINCE, null, $userid);
+        if ($province !== null) {
+            writer::export_user_preference(
+                'local_ecousp',
+                \local_ecousp\profile::PREF_COORDINATOR_PROVINCE,
+                $province,
+                get_string('privacy:metadata:preference:coordinatorprovince', 'local_ecousp')
+            );
+        }
     }
 
     /**

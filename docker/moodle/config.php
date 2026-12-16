@@ -62,5 +62,9 @@ $CFG->cronclionly = true;
 
 // Durcissement : pas d'installation de plugins depuis l'interface web.
 $CFG->disableupdateautodeploy = true;
+// Durcissement : les chemins des programmes externes (ghostscript, du, etc.) ne sont
+// réglables que dans ce fichier, jamais depuis l'administration (risque d'exécution de code).
+$CFG->preventexecpath = true;
+$CFG->pathtogs = '/usr/bin/gs';
 
 require_once(__DIR__ . '/lib/setup.php');

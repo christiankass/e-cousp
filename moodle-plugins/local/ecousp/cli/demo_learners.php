@@ -34,7 +34,10 @@ require_once($CFG->libdir . '/completionlib.php');
 require_once($CFG->dirroot . '/user/lib.php');
 require_once($CFG->dirroot . '/user/profile/lib.php');
 
-[$options, $unrecognised] = cli_get_params(['help' => false, 'password' => 'Demo-COUSP-2026!'], ['h' => 'help']);
+[$options, $unrecognised] = cli_get_params(
+    ['help' => false, 'allow-public-site' => false, 'password' => 'Demo-COUSP-2026!'],
+    ['h' => 'help']
+);
 if ($options['help'] || $unrecognised) {
     echo "Creates 180 fictitious learners (150 in the DRC, 30 abroad) with varied progress, a provincial coordinator\n"
         . "(coordo.nordkivu) and a pedagogical lead (responsable.demo) for local tests only.\n"
@@ -42,6 +45,8 @@ if ($options['help'] || $unrecognised) {
     exit(0);
 }
 
+// Demonstration data (fictitious people, known passwords) never goes on a public site.
+\local_ecousp\setup::require_local_site(!empty($options['allow-public-site']));
 \core\session\manager::set_user(get_admin());
 
 $courses = $DB->get_records_select('course', $DB->sql_like('shortname', ':prefix'), ['prefix' => 'DEMO-%'], 'id', 'id, shortname');
@@ -76,6 +81,7 @@ $weights = ['KIN' => 30, 'NKV' => 20, 'SKV' => 14, 'ITU' => 12, 'EQU' => 10, 'HK
  * @param string|null $province Province name, or null.
  * @param string $organisation
  * @param string $service
+ * @param string $country Country code (CD for the DRC).
  * @param string $auth
  * @param string $password
  * @return int User id.

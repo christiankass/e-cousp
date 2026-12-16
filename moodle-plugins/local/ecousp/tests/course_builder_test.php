@@ -231,6 +231,18 @@ final class course_builder_test extends \advanced_testcase {
     }
 
     /**
+     * The trainer grades only the learners of their course.
+     */
+    public function test_grade_only_enrolled_learners(): void {
+        $this->resetAfterTest();
+        $this->trainer();
+        $courseid = course_builder::create_course($this->course_data());
+        $outsider = $this->getDataGenerator()->create_user();
+        $this->expectException(\moodle_exception::class);
+        (new learners($courseid))->set_grade($outsider->id, 20);
+    }
+
+    /**
      * A learner of the course cannot issue documents nor grade.
      */
     public function test_learner_cannot_award(): void {

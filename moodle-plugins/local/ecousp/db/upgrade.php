@@ -181,5 +181,15 @@ function xmldb_local_ecousp_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026120900, 'local', 'ecousp');
     }
 
+    if ($oldversion < 2026121200) {
+        // Security: the province of a provincial coordinator no longer comes from their own
+        // (self-editable) profile. Existing coordinators keep the province they have today.
+        $users = get_users_by_capability(\context_system::instance(), 'local/ecousp:viewprovincereports', 'u.id');
+        foreach ($users as $user) {
+            \local_ecousp\profile::assign_coordinator_province((int) $user->id);
+        }
+        upgrade_plugin_savepoint(true, 2026121200, 'local', 'ecousp');
+    }
+
     return true;
 }

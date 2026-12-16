@@ -123,6 +123,20 @@ class review_manager {
     }
 
     /**
+     * Whether the current user may change the access type and the price of a course.
+     *
+     * Trainers set them while the course is a draft; once submitted, they are part of what
+     * the reviewers validated, so only users with the approval right change them.
+     *
+     * @param int $courseid
+     * @return bool
+     */
+    public static function can_change_access(int $courseid): bool {
+        return self::get_state($courseid) === workflow::STATE_DRAFT
+            || has_capability('local/ecousp:approve', \context_course::instance($courseid));
+    }
+
+    /**
      * Courses waiting for a review step the user is allowed to perform, oldest first.
      *
      * Drafts are left out: they wait for their trainer, not for a reviewer.

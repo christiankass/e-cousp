@@ -48,4 +48,16 @@ final class setup_test extends \advanced_testcase {
         $this->assertSame(26, $DB->count_records('local_ecousp_province'));
         $this->assertSame(1, $DB->count_records('role', ['shortname' => 'ecousp_pedagogicallead']));
     }
+
+    /**
+     * Demonstration scripts only run on local test sites.
+     */
+    public function test_is_local_site(): void {
+        $this->assertTrue(setup::is_local_site('http://localhost:8085'));
+        $this->assertTrue(setup::is_local_site('http://127.0.0.1'));
+        $this->assertTrue(setup::is_local_site('https://ecousp.test'));
+        $this->assertFalse(setup::is_local_site('https://formation.cousp.cd'));
+        $this->assertFalse(setup::is_local_site('http://203.0.113.10:8085'));
+        $this->assertFalse(setup::is_local_site('https://localhost.evil.example'));
+    }
 }

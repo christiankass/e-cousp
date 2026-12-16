@@ -160,4 +160,35 @@ class setup {
         }
         return $roleid;
     }
+
+    /**
+     * Stop a demonstration script unless the site runs on this computer.
+     *
+     * The demonstration scripts create fictitious learners and staff accounts (one with
+     * the national dashboard) whose passwords are in the code: on a public site anyone
+     * could sign in with them. A site counts as local when its address is localhost,
+     * 127.0.0.1 or ends with .local, .test or .localhost.
+     *
+     * @param bool $force Run anyway (--allow-public-site).
+     */
+    public static function require_local_site(bool $force = false): void {
+        global $CFG;
+        if ($force || self::is_local_site($CFG->wwwroot)) {
+            return;
+        }
+        cli_error("Refused: {$CFG->wwwroot} is not a local test site. Demonstration accounts have known passwords "
+            . "and must never exist on a public platform. Add --allow-public-site only on a private test server.");
+    }
+
+    /**
+     * Whether a site address points to this computer or a private test name.
+     *
+     * @param string $wwwroot
+     * @return bool
+     */
+    public static function is_local_site(string $wwwroot): bool {
+        $host = strtolower((string) parse_url($wwwroot, PHP_URL_HOST));
+        return in_array($host, ['localhost', '127.0.0.1', '[::1]', '::1'], true)
+            || (bool) preg_match('/\.(local|test|localhost)$/', $host);
+    }
 }
