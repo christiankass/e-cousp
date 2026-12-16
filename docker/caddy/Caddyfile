@@ -1,0 +1,28 @@
+# Proxy d'entrée de la production : HTTPS automatique (Let's Encrypt) devant Nginx.
+# ECOUSP_SITE_ADDRESS vaut le nom de domaine (ex. formation.example.org, HTTPS
+# obtenu et renouvelé seul) ou « :80 » tant qu'aucun domaine n'est prêt (HTTP).
+{
+	email {$ECOUSP_ACME_EMAIL}
+}
+
+{$ECOUSP_SITE_ADDRESS} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+
+	reverse_proxy web:80 {
+		# Envois de vidéos et de sauvegardes de cours : pas de délai trop court.
+		transport http {
+			read_timeout 300s
+			write_timeout 300s
+		}
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}

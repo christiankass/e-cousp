@@ -1,16 +1,10 @@
 # 9. Préparer la mise en ligne
 
-La mise en ligne est prévue plus tard. Ce document liste ce qu'il faudra décider et faire ce jour-là, pour que rien ne soit oublié. Il sera complété par la configuration de production (prochaine étape technique du projet).
+Ce document liste ce qu'il faut décider et faire pour la mise en ligne, pour que rien ne soit oublié.
 
-## Ce qui n'existe pas encore
+## Configuration de production
 
-Le fichier `docker-compose.yml` actuel est un environnement de **développement** :
-
-- les dossiers des plugins sont montés depuis le PC (modifiables à chaud) ;
-- Mailpit capture les e-mails ;
-- il n'y a ni HTTPS, ni sauvegarde automatique, ni supervision.
-
-La production demandera un fichier Compose dédié (images figées, sans montage de code ni Mailpit), un proxy HTTPS, des sauvegardes chiffrées et une supervision. Ces éléments restent à développer.
+L'installation sur un serveur est décrite dans [Déployer sur un serveur (VPS)](11-deploiement-vps.md) : le script `scripts/deploy-vps.sh` utilise `docker-compose.prod.yml` (images figées, sans Mailpit, HTTPS automatique par Caddy) et programme une sauvegarde chaque nuit. Restent à ajouter : la copie chiffrée des sauvegardes hors du serveur et la supervision.
 
 ## Décisions à prendre côté COUSP
 

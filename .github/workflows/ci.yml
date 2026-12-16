@@ -108,3 +108,101 @@ jobs:
             chown -R www-data:www-data /tmp/md && chmod 2770 /tmp/md && chmod 660 /tmp/md/f &&
             u=$(sed -n "s/^user[[:space:]]*\([^;]*\);.*/\1/p" /etc/nginx/nginx.conf) &&
             su -s /bin/sh "$u" -c "cat /tmp/md/f"'
+
+  production:
+    name: Production deployment script (deploy-vps.sh)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+      - name: Static checks
+        run: |
+          cd repo
+          shellcheck -S warning scripts/*.sh
+          docker run --rm -e ECOUSP_SITE_ADDRESS=formation.example.org -e ECOUSP_ACME_EMAIL=admin@example.org \
+            -v "$PWD/docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2 caddy validate --config /etc/caddy/Caddyfile
+      - name: Run deploy-vps.sh as on a new server (HTTP, no domain)
+        run: |
+          git -C repo checkout -b ci-deploy
+          sudo git config --global --add safe.directory '*'
+          printf '\nadmin@ecousp-test.org\n\n' | sudo -E ECOUSP_CI=1 ECOUSP_IP=localhost \
+            ECOUSP_REPO="$GITHUB_WORKSPACE/repo" ECOUSP_BRANCH=ci-deploy ECOUSP_DIR=/opt/e-cousp \
+            bash repo/scripts/deploy-vps.sh
+      - name: Site answers through Caddy and nothing else is exposed
+        run: |
+          curl -fsS http://localhost/login/index.php -o /tmp/p.html && grep -q 'e-COUSP' /tmp/p.html
+          curl -fsS http://localhost/ -o /tmp/h.html && grep -q 'e-COUSP' /tmp/h.html
+          cd /opt/e-cousp
+          sudo docker compose ps
+          test "$(sudo docker compose ps --format '{{.Service}} {{.Publishers}}' | grep -v '^caddy' | grep -c '0.0.0.0')" = 0
+          ! sudo docker compose ps --services | grep -q mailpit
+          sudo test -s /root/ecousp-identifiants.txt
+          sudo grep -q '^COMPOSE_FILE=docker-compose.prod.yml' .env
+      - name: Backup, then update script
+        run: |
+          sudo ECOUSP_BACKUP_DIR=/tmp/ecousp-backups /opt/e-cousp/scripts/backup.sh
+          sudo sh -c 'ls -l /tmp/ecousp-backups/daily/*/ && test -s /tmp/ecousp-backups/daily/*/base.dump'
+          sudo /opt/e-cousp/scripts/update-vps.sh
+          curl -fsS http://localhost/login/index.php -o /tmp/p.html && grep -q 'e-COUSP' /tmp/p.html
+      - name: Logs on failure
+        if: failure()
+        run: cd /opt/e-cousp && sudo docker compose logs --tail=80
+
+  windows:
+    name: Windows Server installation (install-ecousp.ps1)
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install natively on Windows (IIS, PHP, PostgreSQL, Moodle)
+        shell: powershell
+        run: .\deploy\windows\install-ecousp.ps1 -NonInteractive -SourceDir $env:GITHUB_WORKSPACE -AdminEmail admin@ecousp-test.org -PublicHost localhost -HttpPort 8085
+      - name: Pages, slash arguments and cron through IIS
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $r = Invoke-WebRequest -UseBasicParsing http://localhost:8085/login/index.php
+          if ($r.Content -notmatch 'e-COUSP') { throw 'login page' }
+          $h = Invoke-WebRequest -UseBasicParsing http://localhost:8085/
+          if ($h.Content -notmatch 'e-COUSP') { throw 'home page' }
+          $urls = [regex]::Matches($h.Content, 'http://localhost:8085/(theme/image\.php|theme/styles\.php|pluginfile\.php)/[^"''\s)<>]+') |
+            ForEach-Object Value | Select-Object -Unique -First 6
+          if (-not $urls) { throw 'no slash-argument URL on the home page' }
+          $bad = @()
+          foreach ($u in $urls) {
+            try { $x = Invoke-WebRequest -UseBasicParsing ($u -replace '&amp;', '&'); $c = $x.StatusCode; $n = $x.RawContentLength }
+            catch { $c = [int]$_.Exception.Response.StatusCode; $n = 0 }
+            Write-Host "$c $n $u"
+            if ($c -ne 200 -or $n -lt 100) { $bad += $u }
+          }
+          if ($bad) { throw "bad responses: $($bad -join ', ')" }
+          foreach ($u in @('local/ecousp/courses/cousp-sgi-101/course.json', 'local/ecousp/courses/cousp-sgi-101/06-evaluation-finale.gift',
+                           'local/ecousp/cli/demo.php', 'local/ecousp/tests/catalogue_test.php', 'local/ecousp/version.php.dist')) {
+            try { Invoke-WebRequest -UseBasicParsing "http://localhost:8085/$u" | Out-Null; throw "served: $u" }
+            catch { $c = [int]$_.Exception.Response.StatusCode; Write-Host "$c $u"; if ($c -ne 404) { throw "expected 404 for $u, got $c" } }
+          }
+          if ($r.Headers['Content-Security-Policy'] -notmatch "frame-ancestors 'self'") { throw 'CSP header missing' }
+          if (-not $r.Headers['Permissions-Policy']) { throw 'Permissions-Policy header missing' }
+          Start-Sleep -Seconds 75
+          Get-ScheduledTaskInfo -TaskName 'e-COUSP cron' | Format-List LastRunTime, LastTaskResult, NumberOfMissedRuns
+          if (-not (Test-Path C:\ecousp\secrets\identifiants.txt)) { throw 'credentials file' }
+      - name: Backup, update and second run of the installer
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          .\deploy\windows\backup-ecousp.ps1
+          Get-ChildItem -Recurse C:\ecousp\backups\daily | Format-Table Name, Length
+          if (-not (Get-ChildItem -Recurse C:\ecousp\backups\daily -Filter base.dump)) { throw 'no base.dump' }
+          .\deploy\windows\update-ecousp.ps1 -NoPull
+          .\deploy\windows\install-ecousp.ps1 -NonInteractive -SourceDir $env:GITHUB_WORKSPACE
+          $r = Invoke-WebRequest -UseBasicParsing http://localhost:8085/login/index.php
+          if ($r.Content -notmatch 'e-COUSP') { throw 'login page after update' }
+      - name: Diagnostics on failure
+        if: failure()
+        shell: powershell
+        run: |
+          try { Invoke-WebRequest -UseBasicParsing http://localhost:8085/login/index.php } catch {
+            $s = $_.Exception.Response.GetResponseStream(); (New-Object IO.StreamReader($s)).ReadToEnd() | Select-Object -First 1 | Out-String -Width 400 | Write-Host }
+          Get-Content C:\ecousp\logs\php-errors.log -Tail 40 -ErrorAction SilentlyContinue
+          Get-ChildItem C:\inetpub\logs\LogFiles -Recurse -File | ForEach-Object { Get-Content $_.FullName -Tail 15 }
+          Get-WinEvent -LogName Application -MaxEvents 15 | Format-List TimeCreated, ProviderName, Message
