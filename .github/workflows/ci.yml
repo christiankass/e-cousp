@@ -197,6 +197,20 @@ jobs:
           .\deploy\windows\install-ecousp.ps1 -NonInteractive -SourceDir $env:GITHUB_WORKSPACE
           $r = Invoke-WebRequest -UseBasicParsing http://localhost:8085/login/index.php
           if ($r.Content -notmatch 'e-COUSP') { throw 'login page after update' }
+      - name: Switch from the IP address to a (sub)domain
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Add-Content C:\Windows\System32\drivers\etc\hosts "`n127.0.0.1 formation.ecousp-ci.test"
+          .\deploy\windows\install-ecousp.ps1 -NonInteractive -SourceDir $env:GITHUB_WORKSPACE -Domain formation.ecousp-ci.test
+          Get-WebBinding -Name 'e-COUSP' | Format-Table protocol, bindingInformation
+          try { $x = Invoke-WebRequest -UseBasicParsing http://formation.ecousp-ci.test/login/index.php -MaximumRedirection 0 -ErrorAction Stop; Write-Host "status $($x.StatusCode)" }
+          catch { $resp = $_.Exception.Response; if ($resp) { Write-Host "status $([int]$resp.StatusCode) -> $($resp.Headers['Location'])" } }
+          Get-Content C:\ecousp\moodle\config.php | Select-String wwwroot
+          $r = Invoke-WebRequest -UseBasicParsing http://formation.ecousp-ci.test/login/index.php
+          Write-Host "final: $($r.BaseResponse.ResponseUri)"
+          if ($r.Content -notmatch 'http://formation\.ecousp-ci\.test/') { $r.Content.Substring(0, [Math]::Min(1500, $r.Content.Length)); throw 'wwwroot not switched to the domain' }
+          if (-not (Get-WebBinding -Name 'e-COUSP' -Protocol http | Where-Object bindingInformation -eq '*:80:formation.ecousp-ci.test')) { throw 'binding' }
       - name: Diagnostics on failure
         if: failure()
         shell: powershell

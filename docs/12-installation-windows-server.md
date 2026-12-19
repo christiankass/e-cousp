@@ -45,6 +45,20 @@ Le script `deploy/windows/install-ecousp.ps1` installe tout dans `C:\ecousp`, sa
 
 Le script peut être relancé à tout moment : il garde la base, les fichiers et les mots de passe.
 
+## Passer à un nom de domaine (HTTPS)
+
+Exemple avec Cloudflare et `e-cousp.insp.cd` :
+
+1. Cloudflare > domaine > **DNS > Records > Add record** : type **A**, nom `e-cousp`, l'IP publique du serveur, nuage **gris (DNS only)** pour que Let's Encrypt joigne le serveur.
+2. Sur le serveur (PowerShell administrateur), récupérer la dernière version puis relancer l'installateur avec le domaine :
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File C:\ecousp\src\deploy\windows\update-ecousp.ps1
+   powershell -ExecutionPolicy Bypass -File C:\ecousp\src\deploy\windows\install-ecousp.ps1 -Domain e-cousp.insp.cd
+   ```
+
+Le site garde son ancienne adresse et reçoit `http://e-cousp.insp.cd` sur le port 80 (partagé avec les autres sites IIS grâce au nom d'hôte), puis le certificat HTTPS (win-acme, renouvelé automatiquement) ; Moodle bascule sur `https://e-cousp.insp.cd`. Pour brancher les e-mails plus tard : relancer l'installateur avec `-SmtpUser adresse@gmail.com` (le mot de passe d'application est demandé sans s'afficher).
+
 ## Mettre à jour
 
 Après la fusion d'une nouvelle version sur GitHub, sur le serveur (PowerShell administrateur) :
