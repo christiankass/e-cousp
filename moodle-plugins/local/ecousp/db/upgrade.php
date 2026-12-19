@@ -191,5 +191,11 @@ function xmldb_local_ecousp_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026121200, 'local', 'ecousp');
     }
 
+    if ($oldversion < 2026121901) {
+        // New course photos that show health work: replace the old shipped ones still in use.
+        \local_ecousp\cover_refresh::run();
+        upgrade_plugin_savepoint(true, 2026121901, 'local', 'ecousp');
+    }
+
     return true;
 }
