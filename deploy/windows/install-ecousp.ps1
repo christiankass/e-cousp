@@ -499,7 +499,9 @@ if ($settings.domain -and -not $settings.https) {
             }
         }
         $siteId = (Get-Website -Name $SiteName).id
-        $wargs = @('--source', 'iis', '--siteid', "$siteId", '--host', $settings.domain, '--installation', 'iis',
+        # win-acme 2.4+ (simple-acme) utilise ZeroSSL par défaut : on impose Let's Encrypt.
+        $wargs = @('--baseuri', 'https://acme-v02.api.letsencrypt.org/',
+            '--source', 'iis', '--siteid', "$siteId", '--host', $settings.domain, '--installation', 'iis',
             '--accepttos', '--emailaddress', $settings.adminEmail, '--closeonfinish')
         $wp = Start-Process -FilePath $wacs -ArgumentList $wargs -NoNewWindow -PassThru
         if (-not $wp.WaitForExit(600000)) { $wp.Kill(); Info 'win-acme ne répond plus (10 minutes) : arrêté.' }
