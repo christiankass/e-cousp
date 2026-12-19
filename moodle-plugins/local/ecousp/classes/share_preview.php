@@ -182,8 +182,8 @@ class share_preview {
         foreach ([$SITE->shortname, $SITE->fullname, 'Moodle'] as $name) {
             $name = format_string($name, true, ['context' => \context_system::instance(), 'escape' => false]);
             $suffix = \moodle_page::TITLE_SEPARATOR . $name;
-            if ($name !== '' && \core_text::strlen($title) > \core_text::strlen($suffix)
-                    && substr($title, -strlen($suffix)) === $suffix) {
+            $long = \core_text::strlen($title) > \core_text::strlen($suffix);
+            if ($name !== '' && $long && substr($title, -strlen($suffix)) === $suffix) {
                 return trim(substr($title, 0, -strlen($suffix)));
             }
         }
