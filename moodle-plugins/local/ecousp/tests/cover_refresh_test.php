@@ -30,15 +30,16 @@ final class cover_refresh_test extends \advanced_testcase {
      *
      * @param \stdClass $course
      * @param string $content
+     * @param string $filename
      */
-    protected function set_image(\stdClass $course, string $content): void {
+    protected function set_image(\stdClass $course, string $content, string $filename = 'couverture.jpg'): void {
         get_file_storage()->create_file_from_string([
             'contextid' => \context_course::instance($course->id)->id,
             'component' => 'course',
             'filearea' => 'overviewfiles',
             'itemid' => 0,
             'filepath' => '/',
-            'filename' => 'couverture.jpg',
+            'filename' => $filename,
         ], $content);
     }
 
@@ -76,7 +77,7 @@ final class cover_refresh_test extends \advanced_testcase {
         $demo = $gen->create_course(['shortname' => 'DEMO-LOG']);
         $this->set_image($demo, 'old shipped photo');
         $own = $gen->create_course(['shortname' => 'COUSP-CHOL-201']);
-        $this->set_image($own, 'photo uploaded by a trainer');
+        $this->set_image($own, 'photo uploaded by a trainer', 'ma-photo.jpg');
         $other = $gen->create_course(['shortname' => 'FORM-AUTRE']);
         $this->set_image($other, 'old shipped photo');
 
@@ -90,5 +91,29 @@ final class cover_refresh_test extends \advanced_testcase {
 
         // A second run changes nothing.
         $this->assertSame(0, cover_refresh::run([$old]));
+    }
+
+    public function test_photos_named_by_the_importer_are_replaced(): void {
+        global $CFG;
+        $this->resetAfterTest();
+        $gen = $this->getDataGenerator();
+
+        // Imported course whose old photo is not byte for byte the shipped one.
+        $imported = $gen->create_course(['shortname' => 'COUSP-RSI-101']);
+        $this->set_image($imported, 'old photo with other bytes');
+        // Course found by its idnumber only.
+        $byid = $gen->create_course(['shortname' => 'RSI-COPIE', 'idnumber' => 'ecousp-sgi-101']);
+        $this->set_image($byid, 'old photo with other bytes');
+        // Photo uploaded by a trainer, with its own file name.
+        $own = $gen->create_course(['shortname' => 'COUSP-FHV-201']);
+        $this->set_image($own, 'photo uploaded by a trainer', 'ma-photo.jpg');
+
+        $this->assertSame(2, cover_refresh::run([]));
+
+        $base = $CFG->dirroot . '/local/ecousp/courses';
+        $this->assertSame(sha1_file($base . '/cousp-rsi-101/couverture.jpg'), $this->image_hash($imported));
+        $this->assertSame(sha1_file($base . '/cousp-sgi-101/couverture.jpg'), $this->image_hash($byid));
+        $this->assertSame(sha1('photo uploaded by a trainer'), $this->image_hash($own));
+        $this->assertSame(0, cover_refresh::run([]));
     }
 }
