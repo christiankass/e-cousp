@@ -483,7 +483,8 @@ if ($settings.domain -and -not $settings.https) {
     try {
         if (-not (Test-Path $wacs)) {
             $wr = Invoke-RestMethod -UseBasicParsing 'https://api.github.com/repos/win-acme/win-acme/releases/latest'
-            $zips = @($wr.assets | Where-Object { $_.name -match '\.zip$' -and $_.name -match 'x64' -and $_.name -notmatch 'plugin' })
+            # Archive principale « win-acme.vX.x64.trimmed.zip » ; les autres sont des greffons (gnutls…).
+            $zips = @($wr.assets | Where-Object { $_.name -match '^win-acme\..*x64.*\.zip$' })
             $asset = $zips | Where-Object { $_.name -match 'trimmed' } | Select-Object -First 1
             if (-not $asset) { $asset = $zips | Select-Object -First 1 }
             if (-not $asset) { throw "aucune archive x64 dans la version $($wr.tag_name) de win-acme ($(@($wr.assets.name) -join ', '))" }
@@ -601,6 +602,9 @@ if ($settings.https) { Moodle-Cli @('admin\cli\cfg.php', '--name=cookiesecure', 
 Moodle-Cli @('admin\cli\purge_caches.php')
 
 # ---------------------------------------------------------------------------
+# PHP garde config.php en cache (opcache) : on redémarre le pool pour appliquer la nouvelle adresse.
+Restart-WebAppPool -Name $PoolName -ErrorAction SilentlyContinue
+
 Step 'Tâches planifiées : cron Moodle (chaque minute) et sauvegarde (chaque nuit à 2 h 30)'
 $cronAction = New-ScheduledTaskAction -Execute $PhpExe -Argument "`"$MoodleDir\admin\cli\cron.php`" --keep-alive=0" -WorkingDirectory $MoodleDir
 $cronTrigger = New-ScheduledTaskTrigger -Once -At (Get-Date).Date -RepetitionInterval (New-TimeSpan -Minutes 1)
