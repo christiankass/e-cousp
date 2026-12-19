@@ -28,9 +28,11 @@ if (-not $NoPull) {
     $ErrorActionPreference = 'Continue'   # git écrit parfois sur stderr sans échouer (PowerShell 5.1)
     $branch = (& $git -C $src rev-parse --abbrev-ref HEAD).Trim()
     & $git -C $src fetch -q origin $branch
+    if ($LASTEXITCODE -ne 0) { throw "git fetch a échoué : la nouvelle version n'a pas pu être téléchargée depuis GitHub" }
     & $git -C $src merge --ff-only "origin/$branch"
     if ($LASTEXITCODE -ne 0) { throw 'git merge a échoué' }
     $ErrorActionPreference = 'Stop'
+    Write-Host ("    Branche $branch, version : " + (& $git -C $src log -1 --oneline))
 }
 
 Write-Host '==> Site en maintenance' -ForegroundColor Cyan
