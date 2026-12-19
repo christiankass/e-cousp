@@ -473,23 +473,37 @@ if ($settings.domain -and -not $settings.https) {
     Step "Certificat HTTPS Let's Encrypt pour $($settings.domain) (win-acme)"
     $wacsDir = Join-Path $Root 'win-acme'
     $wacs = Join-Path $wacsDir 'wacs.exe'
-    if (-not (Test-Path $wacs)) {
-        $wr = Invoke-RestMethod -UseBasicParsing 'https://api.github.com/repos/win-acme/win-acme/releases/latest'
-        $asset = $wr.assets | Where-Object { $_.name -match '\.x64\.trimmed\.zip$' } | Select-Object -First 1
-        $zip = Join-Path $Downloads $asset.name
-        Get-File $asset.browser_download_url $zip
-        Expand-Archive -Path $zip -DestinationPath $wacsDir -Force
+    try {
+        if (-not (Test-Path $wacs)) {
+            $wr = Invoke-RestMethod -UseBasicParsing 'https://api.github.com/repos/win-acme/win-acme/releases/latest'
+            $zips = @($wr.assets | Where-Object { $_.name -match '\.zip$' -and $_.name -match 'x64' -and $_.name -notmatch 'plugin' })
+            $asset = $zips | Where-Object { $_.name -match 'trimmed' } | Select-Object -First 1
+            if (-not $asset) { $asset = $zips | Select-Object -First 1 }
+            if (-not $asset) { throw "aucune archive x64 dans la version $($wr.tag_name) de win-acme ($(@($wr.assets.name) -join ', '))" }
+            Info "win-acme $($wr.tag_name) : $($asset.name)"
+            $zip = Join-Path $Downloads $asset.name
+            Get-File $asset.browser_download_url $zip
+            Expand-Archive -Path $zip -DestinationPath $wacsDir -Force
+            if (-not (Test-Path $wacs)) {
+                $found = Get-ChildItem -Path $wacsDir -Recurse -Filter 'wacs.exe' | Select-Object -First 1
+                if (-not $found) { throw 'wacs.exe absent de l''archive win-acme' }
+                $wacs = $found.FullName
+            }
+        }
+        $siteId = (Get-Website -Name $SiteName).id
+        $wargs = @('--source', 'iis', '--siteid', "$siteId", '--host', $settings.domain, '--installation', 'iis',
+            '--accepttos', '--emailaddress', $settings.adminEmail, '--closeonfinish')
+        $wp = Start-Process -FilePath $wacs -ArgumentList $wargs -NoNewWindow -PassThru
+        if (-not $wp.WaitForExit(600000)) { $wp.Kill(); Info 'win-acme ne répond plus (10 minutes) : arrêté.' }
+        if ($wp.ExitCode -eq 0 -and (Get-WebBinding -Name $SiteName -Protocol https)) {
+            $settings.https = $true
+            Write-Utf8NoBom $SettingsFile ($settings | ConvertTo-Json)
+            Info 'Certificat installé, renouvellement automatique programmé par win-acme.'
+        }
+    } catch {
+        Info "win-acme : $($_.Exception.Message)"
     }
-    $siteId = (Get-Website -Name $SiteName).id
-    $wargs = @('--source', 'iis', '--siteid', "$siteId", '--host', $settings.domain, '--installation', 'iis',
-        '--accepttos', '--emailaddress', $settings.adminEmail, '--closeonfinish')
-    $wp = Start-Process -FilePath $wacs -ArgumentList $wargs -NoNewWindow -PassThru
-    if (-not $wp.WaitForExit(600000)) { $wp.Kill(); Info 'win-acme ne répond plus (10 minutes) : arrêté.' }
-    if ($wp.ExitCode -eq 0 -and (Get-WebBinding -Name $SiteName -Protocol https)) {
-        $settings.https = $true
-        Write-Utf8NoBom $SettingsFile ($settings | ConvertTo-Json)
-        Info 'Certificat installé, renouvellement automatique programmé par win-acme.'
-    } else {
+    if (-not $settings.https) {
         Write-Host '    Certificat non obtenu : le site démarre en HTTP. Vérifier que le domaine pointe vers ce serveur, puis relancer ce script.' -ForegroundColor Yellow
     }
 }
