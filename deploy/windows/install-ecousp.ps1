@@ -604,8 +604,13 @@ if ($settings.https) { Moodle-Cli @('admin\cli\cfg.php', '--name=cookiesecure', 
 Moodle-Cli @('admin\cli\purge_caches.php')
 
 # ---------------------------------------------------------------------------
-# PHP garde config.php en cache (opcache) : on redémarre le pool pour appliquer la nouvelle adresse.
-Restart-WebAppPool -Name $PoolName -ErrorAction SilentlyContinue
+# PHP garde config.php en cache (opcache) : on arrête le pool et les processus PHP du site
+# (seulement ceux de C:\ecousp\php, pas ceux d'autres applications), puis on redémarre.
+if ((Get-WebAppPoolState -Name $PoolName).Value -ne 'Stopped') { Stop-WebAppPool -Name $PoolName }
+for ($i = 0; $i -lt 30 -and (Get-WebAppPoolState -Name $PoolName).Value -ne 'Stopped'; $i++) { Start-Sleep -Seconds 1 }
+Get-CimInstance Win32_Process -Filter "Name = 'php-cgi.exe'" | Where-Object { $_.ExecutablePath -eq $cgi } |
+    ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+Start-WebAppPool -Name $PoolName
 
 Step 'Tâches planifiées : cron Moodle (chaque minute) et sauvegarde (chaque nuit à 2 h 30)'
 $cronAction = New-ScheduledTaskAction -Execute $PhpExe -Argument "`"$MoodleDir\admin\cli\cron.php`" --keep-alive=0" -WorkingDirectory $MoodleDir
