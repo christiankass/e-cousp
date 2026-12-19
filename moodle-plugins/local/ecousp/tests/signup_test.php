@@ -156,4 +156,43 @@ final class signup_test extends \advanced_testcase {
         set_config('minpassworddigits', 2);
         $this->assertSame(print_password_policy(), signup::password_hint());
     }
+
+    /**
+     * Confirmation is required by default, and can be turned off.
+     */
+    public function test_confirmation_required(): void {
+        $this->resetAfterTest();
+        unset_config('signupconfirmemail', 'local_ecousp');
+        $this->assertTrue(signup::confirmation_required());
+        set_config('signupconfirmemail', 0, 'local_ecousp');
+        $this->assertFalse(signup::confirmation_required());
+        set_config('signupconfirmemail', 1, 'local_ecousp');
+        $this->assertTrue(signup::confirmation_required());
+    }
+
+    /**
+     * Without confirmation, the account is created confirmed, with a working password and no e-mail.
+     */
+    public function test_create_confirmed_user(): void {
+        global $CFG, $DB;
+        require_once($CFG->libdir . '/authlib.php');
+        require_once($CFG->dirroot . '/user/editlib.php');
+        $this->resetAfterTest();
+        signup::enable();
+        $sink = $this->redirectEmails();
+        $data = (object) [
+            'username' => signup::username_from_email('nouvel.apprenant@example.org'),
+            'email' => 'nouvel.apprenant@example.org',
+            'password' => 'Ecousp-2026x',
+            'firstname' => '',
+            'lastname' => '',
+        ];
+        $user = signup::create_confirmed_user(signup_setup_new_user($data));
+        $record = $DB->get_record('user', ['id' => $user->id], '*', MUST_EXIST);
+        $this->assertSame(1, (int) $record->confirmed);
+        $this->assertSame('email', $record->auth);
+        $this->assertTrue(validate_internal_user_password($record, 'Ecousp-2026x'));
+        $this->assertSame(0, $sink->count());
+        $this->assertTrue(user_not_fully_set_up($record, true));
+    }
 }

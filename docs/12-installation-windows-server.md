@@ -57,7 +57,7 @@ Exemple avec Cloudflare et `e-cousp.insp.cd` :
    powershell -ExecutionPolicy Bypass -File C:\ecousp\src\deploy\windows\install-ecousp.ps1 -Domain e-cousp.insp.cd
    ```
 
-Le site garde son ancienne adresse et reçoit `http://e-cousp.insp.cd` sur le port 80 (partagé avec les autres sites IIS grâce au nom d'hôte), puis le certificat HTTPS (win-acme, renouvelé automatiquement) ; Moodle bascule sur `https://e-cousp.insp.cd`. Pour brancher les e-mails plus tard : relancer l'installateur avec `-SmtpUser adresse@gmail.com` (le mot de passe d'application est demandé sans s'afficher).
+Le site garde son ancienne adresse et reçoit `http://e-cousp.insp.cd` sur le port 80 (partagé avec les autres sites IIS grâce au nom d'hôte), puis le certificat HTTPS (win-acme, renouvelé automatiquement) ; Moodle bascule sur `https://e-cousp.insp.cd`. Pour brancher les e-mails plus tard : relancer l'installateur avec `-SmtpUser adresse@gmail.com` (le mot de passe d'application est demandé sans s'afficher). Tant qu'aucune adresse d'envoi n'est branchée, les nouveaux comptes sont créés sans e-mail de confirmation et connectés tout de suite ; avec `-SmtpUser`, la confirmation par e-mail revient (réglage « Confirmer l'adresse e-mail des nouveaux comptes » dans Administration du site > Plugins > Plugins locaux > e-COUSP).
 
 ## Mettre à jour
 

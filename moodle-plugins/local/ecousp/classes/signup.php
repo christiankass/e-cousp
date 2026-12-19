@@ -17,7 +17,7 @@
 namespace local_ecousp;
 
 /**
- * Self-registration of learners: account creation with e-mail confirmation.
+ * Self-registration of learners: account creation, with or without e-mail confirmation.
  *
  * @package    local_ecousp
  * @copyright  2026 COUSP RDC
@@ -43,6 +43,60 @@ class signup {
         set_config('emailchangeconfirmation', 1);
         // The e-mail address is the sign-in name of self-registered accounts.
         set_config('authloginviaemail', 1);
+    }
+
+    /**
+     * Whether new accounts must confirm their e-mail address (local_ecousp/signupconfirmemail).
+     *
+     * @return bool True unless an administrator turned confirmation off.
+     */
+    public static function confirmation_required(): bool {
+        $value = get_config('local_ecousp', 'signupconfirmemail');
+        return $value === false || (bool) $value;
+    }
+
+    /**
+     * Called by Moodle on the sign-up page, just before the account is created.
+     *
+     * When confirmation is off, the account is created here, already confirmed, the
+     * learner is logged in and sent on (to the profile form, since the names are empty).
+     * Moodle then never tries to send the confirmation e-mail.
+     *
+     * @param \stdClass $user The new account, from signup_setup_new_user().
+     */
+    public static function post_signup_requests(\stdClass $user): void {
+        global $CFG;
+        if (self::confirmation_required() || ($user->auth ?? '') !== 'email' || ($CFG->registerauth ?? '') !== 'email') {
+            return;
+        }
+        $user = self::create_confirmed_user($user);
+        complete_user_login(get_complete_user_data('id', $user->id));
+        redirect(new \moodle_url('/local/ecousp/espace.php'));
+    }
+
+    /**
+     * Create a self-registered account that is already confirmed.
+     *
+     * Same steps as auth_email's sign-up, without the confirmation e-mail.
+     *
+     * @param \stdClass $user The new account, with its password in clear.
+     * @return \stdClass The account, with its id.
+     */
+    public static function create_confirmed_user(\stdClass $user): \stdClass {
+        global $CFG;
+        require_once($CFG->dirroot . '/user/profile/lib.php');
+        require_once($CFG->dirroot . '/user/lib.php');
+        $plainpassword = $user->password;
+        $user->password = hash_internal_user_password($plainpassword);
+        if (empty($user->calendartype)) {
+            $user->calendartype = $CFG->calendartype;
+        }
+        $user->confirmed = 1;
+        $user->id = user_create_user($user, false, false);
+        user_add_password_history($user->id, $plainpassword);
+        profile_save_data($user);
+        \core\event\user_created::create_from_userid($user->id)->trigger();
+        return $user;
     }
 
     /**

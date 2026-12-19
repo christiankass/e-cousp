@@ -66,6 +66,16 @@ function local_ecousp_extend_signup_form($mform): void {
 }
 
 /**
+ * Account creation without e-mail confirmation, when turned on, see
+ * {@see \local_ecousp\signup::post_signup_requests()}.
+ *
+ * @param stdClass $user The new account, from signup_setup_new_user().
+ */
+function local_ecousp_post_signup_requests($user): void {
+    \local_ecousp\signup::post_signup_requests($user);
+}
+
+/**
  * After the first profile is saved, go to "My space", see {@see \local_ecousp\signup::after_profile_setup()}.
  *
  * @param stdClass|int|null $courseorid
