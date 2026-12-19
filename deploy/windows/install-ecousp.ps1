@@ -49,9 +49,13 @@ function Fail([string]$msg) { Write-Host "Erreur : $msg" -ForegroundColor Red; e
 
 function Invoke-Native {
     # Lance un programme et arrête le script s'il échoue.
+    # Sous Windows PowerShell 5.1, un simple avertissement écrit sur stderr (git, ssh...)
+    # devient une erreur fatale avec ErrorActionPreference=Stop : seul le code de sortie compte.
     param([string]$File, [string[]]$Arguments, [int[]]$OkCodes = @(0))
-    & $File @Arguments
-    if ($OkCodes -notcontains $LASTEXITCODE) { Fail "$File a échoué (code $LASTEXITCODE)." }
+    $eap = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try { & $File @Arguments; $code = $LASTEXITCODE } finally { $ErrorActionPreference = $eap }
+    if ($OkCodes -notcontains $code) { Fail "$File a échoué (code $code)." }
 }
 
 function Get-File([string]$Url, [string]$OutFile) {
@@ -337,8 +341,11 @@ if ($SourceDir) {
     }
     $env:GIT_SSH_COMMAND = "ssh -i '$($key -replace '\\', '/')' -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
     while ($true) {
-        & $git ls-remote $Repo 2>$null | Out-Null
-        if ($LASTEXITCODE -eq 0) { break }
+        $ErrorActionPreference = 'Continue'
+        & $git ls-remote $Repo 2>&1 | Out-Null
+        $lsOk = ($LASTEXITCODE -eq 0)
+        $ErrorActionPreference = 'Stop'
+        if ($lsOk) { break }
         if ($NonInteractive) { Fail 'le dépôt GitHub refuse la clé de déploiement.' }
         Write-Host ''
         Write-Host '    Le dépôt est privé : ce serveur a besoin d''une clé de lecture.' -ForegroundColor Yellow

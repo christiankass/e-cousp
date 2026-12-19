@@ -25,10 +25,12 @@ Write-Host '==> Sauvegarde avant mise à jour' -ForegroundColor Cyan
 if (-not $NoPull) {
     Write-Host '==> Récupération de la dernière version' -ForegroundColor Cyan
     $git = 'C:\Program Files\Git\cmd\git.exe'
+    $ErrorActionPreference = 'Continue'   # git écrit parfois sur stderr sans échouer (PowerShell 5.1)
     $branch = (& $git -C $src rev-parse --abbrev-ref HEAD).Trim()
     & $git -C $src fetch -q origin $branch
     & $git -C $src merge --ff-only "origin/$branch"
     if ($LASTEXITCODE -ne 0) { throw 'git merge a échoué' }
+    $ErrorActionPreference = 'Stop'
 }
 
 Write-Host '==> Site en maintenance' -ForegroundColor Cyan
