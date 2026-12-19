@@ -51,8 +51,11 @@ class cover_refresh {
         global $CFG;
         $base = $CFG->dirroot . '/local/ecousp';
         if (preg_match('/^[A-Za-z0-9-]+$/', $shortname)) {
-            foreach ([$base . '/cli/demo-images/' . $shortname . '.jpg',
-                    $base . '/courses/' . strtolower($shortname) . '/couverture.jpg'] as $path) {
+            $candidates = [
+                $base . '/cli/demo-images/' . $shortname . '.jpg',
+                $base . '/courses/' . strtolower($shortname) . '/couverture.jpg',
+            ];
+            foreach ($candidates as $path) {
                 if (is_readable($path)) {
                     return $path;
                 }

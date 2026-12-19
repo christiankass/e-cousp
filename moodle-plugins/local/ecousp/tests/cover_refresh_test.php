@@ -49,8 +49,8 @@ final class cover_refresh_test extends \advanced_testcase {
      * @return string|null
      */
     protected function image_hash(\stdClass $course): ?string {
-        $files = get_file_storage()->get_area_files(
-            \context_course::instance($course->id)->id, 'course', 'overviewfiles', 0, 'id', false);
+        $contextid = \context_course::instance($course->id)->id;
+        $files = get_file_storage()->get_area_files($contextid, 'course', 'overviewfiles', 0, 'id', false);
         return $files ? reset($files)->get_contenthash() : null;
     }
 
