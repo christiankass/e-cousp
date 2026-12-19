@@ -116,6 +116,24 @@ $settings = $null
 if (Test-Path $SettingsFile) {
     $settings = Get-Content -Raw -Encoding UTF8 $SettingsFile | ConvertFrom-Json
     Info "Installation existante trouvée : réglages conservés ($SettingsFile)."
+    # Relance avec -Domain : passage de l'adresse IP à un (sous-)domaine, avec HTTPS.
+    $Domain = ($Domain.Trim().ToLower() -replace '^https?://', '') -replace '/.*$', ''
+    if ($Domain -and $Domain -ne $settings.domain) {
+        Info "Nouveau domaine : $Domain (l'ancienne adresse reste active)."
+        $settings.domain = $Domain
+        $settings.https = $false
+        if ($HttpPort -eq 0) { $HttpPort = 80 }
+        $settings.httpPort = $HttpPort
+        Write-Utf8NoBom $SettingsFile ($settings | ConvertTo-Json)
+    }
+    # Relance avec -SmtpUser : branchement des e-mails après coup.
+    if ($SmtpUser -and $SmtpUser -ne $settings.smtpUser -and -not $NonInteractive) {
+        $sec = Read-Host "Mot de passe d'application Gmail de $SmtpUser (16 lettres, rien ne s'affiche)" -AsSecureString
+        $p = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec))
+        $settings.smtpUser = $SmtpUser
+        $settings.smtpPassword = $p -replace '\s', ''
+        Write-Utf8NoBom $SettingsFile ($settings | ConvertTo-Json)
+    }
 } else {
     if (-not $NonInteractive) {
         Write-Host ''
@@ -370,16 +388,24 @@ if (-not (Test-Path "IIS:\AppPools\$PoolName")) {
 Invoke-Native $appcmd @('set', 'apppool', $PoolName, '/processModel.idleTimeout:00:00:00', '/recycling.periodicRestart.time:00:00:00') | Out-Null
 $hostHeader = ''
 if ($settings.domain) { $hostHeader = $settings.domain }
-if (-not (Get-Website -Name $SiteName -ErrorAction SilentlyContinue)) {
-    $conflict = Get-WebBinding -Protocol http | Where-Object { $_.bindingInformation -eq "*:$($settings.httpPort):$hostHeader" }
-    if ($conflict) { Fail "le port $($settings.httpPort) (hôte « $hostHeader ») est déjà pris par un autre site IIS : relancer avec -HttpPort ou -Domain." }
-    $listener = Get-NetTCPConnection -State Listen -LocalPort $settings.httpPort -ErrorAction SilentlyContinue | Select-Object -First 1
+function Assert-BindingFree([int]$Port, [string]$HostName) {
+    $conflict = Get-WebBinding -Protocol http | Where-Object { $_.bindingInformation -eq "*:${Port}:$HostName" }
+    if ($conflict) { Fail "le port $Port (hôte « $HostName ») est déjà pris par un autre site IIS : relancer avec -HttpPort ou -Domain." }
+    $listener = Get-NetTCPConnection -State Listen -LocalPort $Port -ErrorAction SilentlyContinue | Select-Object -First 1
     if ($listener -and $listener.OwningProcess -ne 4) {
         $pn = (Get-Process -Id $listener.OwningProcess).ProcessName
-        Fail "le port $($settings.httpPort) est utilisé par $pn (hors IIS) : relancer avec -HttpPort 8085 par exemple."
+        Fail "le port $Port est utilisé par $pn (hors IIS) : relancer avec -HttpPort 8085 par exemple."
     }
-    Invoke-Native $appcmd @('add', 'site', "/name:$SiteName", "/physicalPath:$MoodleDir", "/bindings:http/*:$($settings.httpPort):$hostHeader")
+}
+$bindingInfo = "*:$($settings.httpPort):$hostHeader"
+if (-not (Get-Website -Name $SiteName -ErrorAction SilentlyContinue)) {
+    Assert-BindingFree $settings.httpPort $hostHeader
+    Invoke-Native $appcmd @('add', 'site', "/name:$SiteName", "/physicalPath:$MoodleDir", "/bindings:http/$bindingInfo")
     Invoke-Native $appcmd @('set', 'app', "$SiteName/", "/applicationPool:$PoolName")
+} elseif (-not (Get-WebBinding -Name $SiteName -Protocol http | Where-Object { $_.bindingInformation -eq $bindingInfo })) {
+    Assert-BindingFree $settings.httpPort $hostHeader
+    New-WebBinding -Name $SiteName -Protocol http -IPAddress '*' -Port $settings.httpPort -HostHeader $hostHeader
+    Info "Adresse ajoutée au site : http://$hostHeader (port $($settings.httpPort))."
 }
 $cgi = Join-Path $Php 'php-cgi.exe'
 $fcgi = Get-WebConfiguration "/system.webServer/fastCgi/application[@fullPath='$cgi']"
@@ -455,8 +481,11 @@ if ($settings.domain -and -not $settings.https) {
         Expand-Archive -Path $zip -DestinationPath $wacsDir -Force
     }
     $siteId = (Get-Website -Name $SiteName).id
-    & $wacs --source iis --siteid $siteId --host $settings.domain --installation iis --accepttos --emailaddress $settings.adminEmail --closeonfinish
-    if ($LASTEXITCODE -eq 0 -and (Get-WebBinding -Name $SiteName -Protocol https)) {
+    $wargs = @('--source', 'iis', '--siteid', "$siteId", '--host', $settings.domain, '--installation', 'iis',
+        '--accepttos', '--emailaddress', $settings.adminEmail, '--closeonfinish')
+    $wp = Start-Process -FilePath $wacs -ArgumentList $wargs -NoNewWindow -PassThru
+    if (-not $wp.WaitForExit(600000)) { $wp.Kill(); Info 'win-acme ne répond plus (10 minutes) : arrêté.' }
+    if ($wp.ExitCode -eq 0 -and (Get-WebBinding -Name $SiteName -Protocol https)) {
         $settings.https = $true
         Write-Utf8NoBom $SettingsFile ($settings | ConvertTo-Json)
         Info 'Certificat installé, renouvellement automatique programmé par win-acme.'
