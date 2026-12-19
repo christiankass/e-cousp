@@ -67,14 +67,17 @@ class hook_callbacks {
     }
 
     /**
-     * Every page: notice when a new account opens the profile form for the first time.
+     * Every page: notice when a new account opens the profile form for the first time, and
+     * add the link preview tags (WhatsApp, Facebook, LinkedIn...).
      *
      * @param \core\hook\output\before_standard_head_html_generation $hook
      */
     public static function before_standard_head_html(\core\hook\output\before_standard_head_html_generation $hook): void {
+        global $PAGE;
         if (during_initial_install()) {
             return;
         }
         signup::mark_profile_setup();
+        $hook->add_html(share_preview::html($PAGE));
     }
 }

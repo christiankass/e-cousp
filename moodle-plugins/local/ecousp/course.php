@@ -49,6 +49,11 @@ $page = new \local_ecousp\output\course_page($course, (int) $USER->id);
 $title = format_string($course->fullname, true, ['context' => context_course::instance($course->id)]);
 $PAGE->set_title($title);
 $PAGE->set_heading($title);
+\local_ecousp\share_preview::set_page(
+    $title,
+    format_text($course->summary, $course->summaryformat, ['context' => context_course::instance($course->id)]),
+    \local_ecousp\catalogue::course_image_url(context_course::instance($course->id)) ?: null
+);
 $PAGE->navbar->add(get_string('catalogue', 'local_ecousp'), new moodle_url('/local/ecousp/catalogue.php'));
 $PAGE->navbar->add($title);
 
