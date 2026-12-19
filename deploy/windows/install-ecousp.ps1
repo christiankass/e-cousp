@@ -498,14 +498,27 @@ if ($settings.domain -and -not $settings.https) {
                 $wacs = $found.FullName
             }
         }
+        # Tâche de renouvellement laissée par une ancienne copie de win-acme (« does not look healthy ») :
+        # on la retire, win-acme la recrée avec le bon chemin.
+        Get-ScheduledTask -TaskName 'win-acme*' -ErrorAction SilentlyContinue |
+            Where-Object { @($_.Actions | Where-Object { $_.Execute -and ($_.Execute.Trim('"') -ne $wacs) }).Count -gt 0 } |
+            ForEach-Object { Info "Ancienne tâche win-acme retirée : $($_.TaskName)"; Unregister-ScheduledTask -TaskName $_.TaskName -TaskPath $_.TaskPath -Confirm:$false }
         $siteId = (Get-Website -Name $SiteName).id
         # win-acme 2.4+ (simple-acme) utilise ZeroSSL par défaut : on impose Let's Encrypt.
         $wargs = @('--baseuri', 'https://acme-v02.api.letsencrypt.org/',
             '--source', 'iis', '--siteid', "$siteId", '--host', $settings.domain, '--installation', 'iis',
             '--accepttos', '--emailaddress', $settings.adminEmail, '--closeonfinish')
         $wp = Start-Process -FilePath $wacs -ArgumentList $wargs -NoNewWindow -PassThru
+        $null = $wp.Handle  # PowerShell 5.1 : sans cela, ExitCode reste vide après WaitForExit(délai)
         if (-not $wp.WaitForExit(600000)) { $wp.Kill(); Info 'win-acme ne répond plus (10 minutes) : arrêté.' }
-        if ($wp.ExitCode -eq 0 -and (Get-WebBinding -Name $SiteName -Protocol https)) {
+        # Le certificat est en place si IIS a une liaison https pour ce domaine (le code de sortie
+        # de win-acme n'est pas fiable : avertissements sur la tâche planifiée, etc.).
+        $httpsBinding = Get-WebBinding -Name $SiteName -Protocol https |
+            Where-Object { $_.bindingInformation -like "*:443:$($settings.domain)" }
+        if ($httpsBinding) {
+            if (-not (Get-ScheduledTask -TaskName 'win-acme*' -ErrorAction SilentlyContinue)) {
+                Start-Process -FilePath $wacs -ArgumentList @('--setuptaskscheduler', '--closeonfinish') -NoNewWindow -Wait
+            }
             $settings.https = $true
             Write-Utf8NoBom $SettingsFile ($settings | ConvertTo-Json)
             Info 'Certificat installé, renouvellement automatique programmé par win-acme.'
