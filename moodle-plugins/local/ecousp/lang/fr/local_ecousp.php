@@ -595,3 +595,6 @@ $string['trainers_grant_label'] = 'Nommer directement un formateur, par son adre
 $string['trainers_grant_notfound'] = 'Aucun compte unique trouvé avec l\'adresse {$a}. La personne doit d\'abord créer son compte.';
 $string['trainers_granted'] = 'La personne est maintenant formateur.';
 $string['diploma_number'] = 'Diplôme n°';
+$string['settings_signup'] = 'Inscription';
+$string['signupconfirmemail'] = 'Confirmer l\'adresse e-mail des nouveaux comptes';
+$string['signupconfirmemail_desc'] = 'Coché, un nouveau compte doit cliquer sur le lien de l\'e-mail de confirmation avant de se connecter. À décocher tant que la plateforme ne peut pas encore envoyer d\'e-mails : les comptes sont alors créés et connectés tout de suite.';

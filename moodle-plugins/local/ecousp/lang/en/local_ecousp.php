@@ -595,3 +595,6 @@ $string['trainers_grant_label'] = 'Make someone a trainer directly, by e-mail ad
 $string['trainers_grant_notfound'] = 'No single account found with the address {$a}. The person must create an account first.';
 $string['trainers_granted'] = 'The person is now a trainer.';
 $string['diploma_number'] = 'Diploma no.';
+$string['settings_signup'] = 'Sign-up';
+$string['signupconfirmemail'] = 'Confirm the e-mail address of new accounts';
+$string['signupconfirmemail_desc'] = 'When ticked, a new account must click the link in the confirmation e-mail before signing in. Untick it while the platform cannot send e-mails yet: accounts are then created and signed in straight away.';

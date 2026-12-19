@@ -65,6 +65,20 @@ if ($hassiteconfig) {
     ));
 
     $settings->add(new admin_setting_heading(
+        'local_ecousp/signup',
+        get_string('settings_signup', 'local_ecousp'),
+        ''
+    ));
+
+    // Turned off while the platform has no mailbox to send confirmation e-mails.
+    $settings->add(new admin_setting_configcheckbox(
+        'local_ecousp/signupconfirmemail',
+        get_string('signupconfirmemail', 'local_ecousp'),
+        get_string('signupconfirmemail_desc', 'local_ecousp'),
+        1
+    ));
+
+    $settings->add(new admin_setting_heading(
         'local_ecousp/dashboards',
         get_string('settings_dashboards', 'local_ecousp'),
         get_string('settings_dashboards_desc', 'local_ecousp')

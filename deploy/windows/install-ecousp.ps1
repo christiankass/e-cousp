@@ -614,6 +614,10 @@ require('$($MoodleDir -replace '\\', '/')/config.php');
     Moodle-Cli @('payment\gateway\ecousp\cli\setup.php')
 }
 if ($settings.https) { Moodle-Cli @('admin\cli\cfg.php', '--name=cookiesecure', '--set=1') }
+# Sans boîte d'envoi, l'e-mail de confirmation ne partirait pas : les comptes sont alors
+# créés sans confirmation. Avec -SmtpUser, la confirmation revient.
+if ($settings.smtpUser) { $confirm = '1' } else { $confirm = '0' }
+Moodle-Cli @('admin\cli\cfg.php', '--component=local_ecousp', '--name=signupconfirmemail', "--set=$confirm")
 Moodle-Cli @('admin\cli\purge_caches.php')
 
 # ---------------------------------------------------------------------------

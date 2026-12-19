@@ -186,6 +186,25 @@ jobs:
           Start-Sleep -Seconds 75
           Get-ScheduledTaskInfo -TaskName 'e-COUSP cron' | Format-List LastRunTime, LastTaskResult, NumberOfMissedRuns
           if (-not (Test-Path C:\ecousp\secrets\identifiants.txt)) { throw 'credentials file' }
+      - name: Sign-up without a mailbox (account created, confirmed and signed in)
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $p = Invoke-WebRequest -UseBasicParsing http://localhost:8085/login/signup.php -SessionVariable web
+          $form = @{}
+          foreach ($m in [regex]::Matches($p.Content, '<input[^>]*type="hidden"[^>]*>')) {
+            $n = [regex]::Match($m.Value, 'name="([^"]+)"').Groups[1].Value
+            $v = [regex]::Match($m.Value, 'value="([^"]*)"').Groups[1].Value
+            if ($n) { $form[$n] = [Net.WebUtility]::HtmlDecode($v) }
+          }
+          if (-not $form['sesskey']) { throw 'no sign-up form' }
+          $form['email'] = 'apprenant.ci@ecousp-test.org'
+          $form['password'] = 'Ecousp-CI-2026x'
+          $form['submitbutton'] = 'x'
+          $r = Invoke-WebRequest -UseBasicParsing http://localhost:8085/login/signup.php -Method Post -Body $form -WebSession $web
+          $final = $r.BaseResponse.ResponseUri.AbsoluteUri
+          Write-Host "after sign-up: $final"
+          if ($final -notmatch '/user/edit\.php') { Write-Host $r.Content.Substring(0, [Math]::Min(3000, $r.Content.Length)); throw 'not signed in after sign-up' }
       - name: Backup, update and second run of the installer
         shell: powershell
         run: |
