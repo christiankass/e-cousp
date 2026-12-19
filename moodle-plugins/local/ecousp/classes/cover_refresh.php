@@ -21,8 +21,9 @@ namespace local_ecousp;
  *
  * The importer and the demo script only add a photo to a course that has none, so a
  * course created with an old photo keeps it. This class swaps a course photo only when
- * it is byte for byte one of the photos e-COUSP shipped before (known by its SHA-1):
- * a photo uploaded by a trainer or an administrator is never touched.
+ * e-COUSP put it there: one of the photos shipped before (known by its SHA-1), or a file
+ * named as the importer or the demo script name it. A photo uploaded by a trainer or an
+ * administrator is kept.
  *
  * @package    local_ecousp
  * @copyright  2026 COUSP RDC
@@ -42,63 +43,87 @@ class cover_refresh {
     ];
 
     /**
-     * Current photo shipped for a course, or null when e-COUSP ships none for it.
+     * Photos that e-COUSP ships, by course: shortname and idnumber => [path, file name it is stored as].
      *
-     * @param string $shortname
-     * @return string|null absolute path
+     * @return array[]
      */
-    public static function shipped_photo(string $shortname): ?string {
+    public static function shipped_photos(): array {
         global $CFG;
         $base = $CFG->dirroot . '/local/ecousp';
-        if (preg_match('/^[A-Za-z0-9-]+$/', $shortname)) {
-            $candidates = [
-                $base . '/cli/demo-images/' . $shortname . '.jpg',
-                $base . '/courses/' . strtolower($shortname) . '/couverture.jpg',
-            ];
-            foreach ($candidates as $path) {
-                if (is_readable($path)) {
-                    return $path;
+        $photos = [];
+        foreach (glob($base . '/courses/*/course.json') as $json) {
+            $data = json_decode(file_get_contents($json), true);
+            if (empty($data['image']) || !is_readable(dirname($json) . '/' . $data['image'])) {
+                continue;
+            }
+            $photo = [dirname($json) . '/' . $data['image'], basename($data['image'])];
+            foreach (['shortname', 'idnumber'] as $key) {
+                if (!empty($data[$key])) {
+                    $photos[$key . ':' . $data[$key]] = $photo;
                 }
             }
         }
-        return null;
+        foreach (glob($base . '/cli/demo-images/*.jpg') as $path) {
+            $shortname = basename($path, '.jpg');
+            $photos['shortname:' . $shortname] = [$path, strtolower($shortname) . '.jpg'];
+        }
+        return $photos;
     }
 
     /**
-     * Replaces every old shipped photo still used as a course image.
+     * Puts the current shipped photo on every course that still shows a photo e-COUSP shipped.
+     *
+     * A course photo counts as shipped by e-COUSP when it is one of OLD_PHOTOS, or when it
+     * carries the file name that the importer or the demo script gives it (couverture.jpg,
+     * demo-xxx.jpg). Any other photo was uploaded by someone and is kept.
      *
      * @param string[]|null $oldphotos SHA-1 of the photos to replace (default: OLD_PHOTOS)
+     * @param bool $verbose print one line per course
      * @return int number of courses whose photo was replaced
      */
-    public static function run(?array $oldphotos = null): int {
+    public static function run(?array $oldphotos = null, bool $verbose = false): int {
         global $DB;
         $oldphotos = $oldphotos ?? self::OLD_PHOTOS;
         $fs = get_file_storage();
-        [$insql, $params] = $DB->get_in_or_equal($oldphotos, SQL_PARAMS_NAMED, 'oldphoto');
-        $sql = "SELECT f.id, f.contextid, f.filename, ctx.instanceid AS courseid
-                  FROM {files} f
-                  JOIN {context} ctx ON ctx.id = f.contextid AND ctx.contextlevel = :level
-                 WHERE f.component = 'course' AND f.filearea = 'overviewfiles'
-                   AND f.filename <> '.' AND f.contenthash $insql";
-        $rows = $DB->get_records_sql($sql, ['level' => CONTEXT_COURSE] + $params);
+        $photos = self::shipped_photos();
 
         $replaced = 0;
-        foreach ($rows as $row) {
-            $shortname = $DB->get_field('course', 'shortname', ['id' => $row->courseid]);
-            $path = $shortname ? self::shipped_photo($shortname) : null;
-            if (!$path || in_array(sha1_file($path), $oldphotos, true)) {
+        foreach ($DB->get_records('course', null, 'id', 'id, shortname, idnumber') as $course) {
+            if ($course->id == SITEID) {
                 continue;
             }
-            $fs->get_file_by_id($row->id)->delete();
+            $photo = $photos['shortname:' . $course->shortname]
+                ?? ($course->idnumber !== '' ? ($photos['idnumber:' . $course->idnumber] ?? null) : null);
+            if (!$photo) {
+                continue;
+            }
+            [$path, $filename] = $photo;
+            $newhash = sha1_file($path);
+            $context = \context_course::instance($course->id);
+            $files = $fs->get_area_files($context->id, 'course', 'overviewfiles', 0, 'id', false);
+            foreach ($files as $file) {
+                $shipped = in_array($file->get_contenthash(), $oldphotos, true)
+                    || \core_text::strtolower($file->get_filename()) === \core_text::strtolower($filename);
+                if (!$shipped || $file->get_contenthash() === $newhash) {
+                    if ($verbose) {
+                        mtrace("  {$course->shortname} : photo gardée (" . $file->get_filename() . ')');
+                    }
+                    continue 2;
+                }
+            }
+            $fs->delete_area_files($context->id, 'course', 'overviewfiles', 0);
             $fs->create_file_from_pathname([
-                'contextid' => $row->contextid,
+                'contextid' => $context->id,
                 'component' => 'course',
                 'filearea' => 'overviewfiles',
                 'itemid' => 0,
                 'filepath' => '/',
-                'filename' => $row->filename,
+                'filename' => $filename,
             ], $path);
-            \cache::make('core', 'course_image')->delete($row->courseid);
+            \cache::make('core', 'course_image')->delete($course->id);
+            if ($verbose) {
+                mtrace("  {$course->shortname} : nouvelle photo");
+            }
             $replaced++;
         }
         return $replaced;

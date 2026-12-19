@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_ecousp';
-$plugin->version = 2026121901;
+$plugin->version = 2026121902;
 $plugin->requires = 2024100700; // Moodle 4.5 LTS.
 $plugin->maturity = MATURITY_ALPHA;
-$plugin->release = '0.9.3';
+$plugin->release = '0.9.4';

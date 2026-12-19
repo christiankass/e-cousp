@@ -197,5 +197,12 @@ function xmldb_local_ecousp_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026121901, 'local', 'ecousp');
     }
 
+    if ($oldversion < 2026121902) {
+        // The first pass only knew the old photos by their SHA-1 and missed some imported courses:
+        // also recognise the photos by the file name the importer and the demo script give them.
+        \local_ecousp\cover_refresh::run(null, true);
+        upgrade_plugin_savepoint(true, 2026121902, 'local', 'ecousp');
+    }
+
     return true;
 }
