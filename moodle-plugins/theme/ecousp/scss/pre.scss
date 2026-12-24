@@ -29,3 +29,9 @@ $ecousp-soft: #F9FAFB;
 $ecousp-tint: #EEF4FF;
 $ecousp-green: #067647;
 $ecousp-yellow: #F2C200;
+
+// Couleur et mouvement (décembre 2026): a deep navy and a health cyan join the blue
+// in gradients and glows only. Text and buttons keep the single blue.
+$ecousp-navy: #0B2A5B;
+$ecousp-cyan: #12A4C0;
+$ecousp-gradient: linear-gradient(135deg, #1A6FE8 0%, $ecousp-blue 45%, $ecousp-navy 100%);
