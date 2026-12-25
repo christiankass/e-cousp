@@ -1,0 +1,41 @@
+/* Catalogue : filtres, recherche, grille des formations. */
+
+/* Catalogue. */
+.ecousp-lead {
+  @apply tw-text-muted tw-text-intro;
+}
+.ecousp-catalogue-layout {
+  @apply tw-flex tw-flex-wrap tw-gap-8 tw-items-start;
+}
+.ecousp-filters {
+  @apply tw-flex-[1_1_14rem] tw-max-w-72 tw-border tw-bg-white tw-p-5 tw-rounded-2xl tw-border-solid tw-border-line lg:tw-sticky lg:tw-top-[84px];
+}
+.ecousp-filters h2 {
+  @apply tw-font-bold;
+}
+.ecousp-filters label {
+  @apply tw-text-sm tw-text-body;
+}
+.ecousp-results {
+  @apply tw-flex-[999_1_30rem] tw-min-w-0;
+}
+.ecousp-searchbar {
+  @apply tw-flex tw-gap-2 tw-mb-3;
+}
+.ecousp-searchbar input {
+  @apply tw-h-auto tw-pl-[1.1rem] tw-rounded-[999px];
+}
+.ecousp-searchbar .btn {
+  @apply tw-px-[1.4rem] tw-rounded-[999px];
+}
+.ecousp-grid {
+  @apply tw-grid tw-grid-cols-[repeat(auto-fill,minmax(15.5rem,1fr))] tw-gap-[2rem_1.5rem];
+}
+.ecousp-grid-item[hidden] {
+  @apply tw-hidden;
+}
+@media (max-width: 767.98px) {
+  .ecousp-grid {
+    @apply tw-grid-cols-[1fr];
+  }
+}

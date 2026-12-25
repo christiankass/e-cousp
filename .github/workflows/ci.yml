@@ -92,6 +92,23 @@ jobs:
         if: ${{ !cancelled() }}
         run: moodle-plugin-ci phpunit --fail-on-warning
 
+  css:
+    name: Tailwind CSS (compiled sheet up to date)
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Compile the theme sheet
+        run: npm ci && npm run build:css
+      - name: The committed style/ecousp.css matches the sources
+        run: git diff --exit-code -- moodle-plugins/theme/ecousp/style/ecousp.css || { echo "Run npm run build:css and commit moodle-plugins/theme/ecousp/style/ecousp.css" >&2; exit 1; }
+      - name: No Bootstrap or Materialize in e-COUSP templates
+        run: |
+          ! grep -rnE 'bootstrap(\.min)?\.css|materialize' --include=*.mustache --include=*.php moodle-plugins/ | grep -v '/tests/'
+
   docker:
     name: Docker images and compose file
     runs-on: ubuntu-22.04

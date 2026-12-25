@@ -1,0 +1,45 @@
+/* Paiement : écran simulé de l'opérateur, résultat et badges d'état. */
+
+/* Simulated operator screen and outcome. */
+.paygw-ecousp-sim,
+.paygw-ecousp-result,
+.paygw-ecousp-receipt {
+  @apply tw-max-w-[560px] tw-bg-white tw-border tw-mx-auto tw-my-0 tw-p-8 tw-rounded-2xl tw-border-solid tw-border-line;
+}
+.paygw-ecousp-sim-operator {
+  @apply tw-text-meta tw-font-semibold tw-text-primary tw-mt-0 tw-mb-2 tw-mx-0;
+}
+.paygw-ecousp-sim-actions,
+.paygw-ecousp-result-actions {
+  @apply tw-flex tw-flex-wrap tw-gap-3 tw-items-center;
+}
+.paygw-ecousp-sim-actions .btn,
+.paygw-ecousp-result-actions .btn {
+  @apply tw-font-semibold tw-rounded-sm;
+}
+.paygw-ecousp-result-title {
+  @apply tw-text-xl tw-font-bold tw-text-ink tw-mt-3 tw-mb-2 tw-mx-0;
+}
+.paygw-ecousp-result-lead {
+  @apply tw-text-intro tw-mb-6;
+}
+
+/* Status badges (real state, so they carry colour). */
+.paygw-ecousp-status {
+  @apply tw-inline-block tw-text-xs tw-font-semibold tw-whitespace-nowrap tw-px-2.5 tw-py-0.5 tw-rounded-full;
+}
+.paygw-ecousp-status-success {
+  @apply tw-bg-success-soft tw-text-success;
+}
+.paygw-ecousp-status-pending {
+  @apply tw-bg-warning-soft tw-text-warning;
+}
+.paygw-ecousp-status-failed {
+  @apply tw-bg-danger-soft tw-text-danger;
+}
+.paygw-ecousp-status-cancelled {
+  @apply tw-bg-mist tw-text-muted;
+}
+.paygw-ecousp-tag {
+  @apply tw-inline-block tw-bg-warning-soft tw-text-warning tw-text-xs tw-font-semibold tw-px-2 tw-py-0 tw-rounded-full;
+}

@@ -1,0 +1,39 @@
+/* Pied de page du site, sur toutes les pages. */
+
+/* Site footer, on every page. */
+.ecousp-sitefooter {
+  @apply tw-bg-white tw-text-muted tw-text-[0.9375rem] tw-mt-8 tw-pt-12 tw-pb-8 tw-px-0 tw-border-t-line tw-border-t;
+  border-top-style: solid;
+}
+.ecousp-sitefooter h2 {
+  @apply tw-text-sm tw-font-bold tw-text-ink tw-tracking-[0] tw-mt-0 tw-mb-3 tw-mx-0;
+}
+.ecousp-sitefooter ul {
+  @apply tw-m-0 tw-p-0;
+  list-style: none;
+}
+.ecousp-sitefooter li {
+  @apply tw-mb-2;
+}
+.ecousp-sitefooter a {
+  @apply tw-text-muted hover:tw-text-primary;
+}
+.ecousp-sitefooter-main {
+  @apply tw-flex tw-flex-wrap tw-gap-[2rem_4rem];
+}
+.ecousp-sitefooter-main nav {
+  @apply tw-flex-none;
+}
+.ecousp-sitefooter-about {
+  @apply tw-flex-[1_1_22rem] tw-max-w-[34rem];
+}
+.ecousp-sitefooter-about .ecousp-brand {
+  @apply tw-mb-2;
+}
+.ecousp-sitefooter-legal {
+  @apply tw-text-meta tw-mt-8 tw-mb-0 tw-mx-0 tw-pt-5 tw-border-t-line tw-border-t;
+  border-top-style: solid;
+}
+.ecousp-frontpage .ecousp-sitefooter {
+  @apply tw-mt-0;
+}

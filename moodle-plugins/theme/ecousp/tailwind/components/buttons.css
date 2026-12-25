@@ -1,0 +1,27 @@
+/* Boutons de Moodle (Bootstrap) à la manière e-COUSP : rayon, dégradé bleu, léger soulèvement au survol. */
+
+.btn {
+  @apply tw-rounded;
+}
+.btn-lg {
+  @apply tw-text-base tw-font-bold tw-px-[1.4rem] tw-py-[0.8rem];
+}
+.btn-outline-secondary {
+  @apply tw-text-ink tw-bg-white tw-border-field;
+}
+/* Buttons: the blue gets depth, a lift on hover and a press on click. */
+.btn {
+  @apply active:tw-scale-[0.98];
+  transition:
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.btn-primary {
+  @apply tw-bg-[linear-gradient(180deg,#1A6FE8_0%,#0A58CA_100%)] tw-border-primary hover:tw-bg-[linear-gradient(180deg,#0A58CA_0%,#08468F_100%)] hover:tw-border-primary-dark hover:tw-shadow-[0_10px_24px_-8px_rgba(10,88,202,0.45)] hover:tw--translate-y-px active:tw-shadow-none active:tw-scale-[0.98];
+}
+.btn-lg:not(.btn-primary) {
+  @apply hover:tw--translate-y-px;
+}

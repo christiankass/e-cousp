@@ -1,0 +1,37 @@
+/* En dernier : animations et transitions coupées quand l'appareil demande moins de mouvement. */
+
+/* Motion off when the device asks for it: everything is shown at once, still. */
+.ecousp-hero-text > *,
+.ecousp-hero-media,
+.ecousp-hero-media::before,
+.ecousp-banner,
+.ecousp-course-hero,
+.ecousp-myspace-head,
+.ecousp-myspace-stats li,
+.ecousp-login-aside-inner > *,
+.ecousp-login-glow,
+.ecousp-signup-aside::before,
+.ecousp-signup-aside::after,
+#page-login-index .login-container,
+#page-login-signup .login-container,
+#page-login-forgot_password .login-container,
+#page-login-confirm .login-container {
+  @apply motion-reduce:tw-animate-none;
+}
+.btn,
+.ecousp-tab,
+.ecousp-card-image,
+.ecousp-card-image img,
+.ecousp-reveal-item {
+  @apply motion-reduce:tw-transition-none;
+}
+.ecousp-reveal-item {
+  @apply motion-reduce:tw-opacity-100 motion-reduce:tw-transform-none;
+}
+.btn:hover,
+.btn:active,
+.ecousp-tab:hover,
+.ecousp-card:hover .ecousp-card-image,
+.ecousp-card:hover .ecousp-card-image img {
+  @apply motion-reduce:tw-transform-none;
+}

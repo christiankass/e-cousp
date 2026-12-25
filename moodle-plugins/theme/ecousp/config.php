@@ -28,7 +28,9 @@ require_once(__DIR__ . '/lib.php');
 
 $THEME->name = 'ecousp';
 $THEME->parents = ['boost'];
-$THEME->sheets = [];
+// e-COUSP styles: style/ecousp.css, compiled with Tailwind CSS from tailwind/ (npm run build:css
+// at the repository root). Loaded after Boost, so they win over Bootstrap at equal specificity.
+$THEME->sheets = ['ecousp'];
 $THEME->editor_sheets = [];
 $THEME->usefallback = true;
 $THEME->scss = function ($theme) {

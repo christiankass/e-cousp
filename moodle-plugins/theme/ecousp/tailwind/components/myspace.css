@@ -1,0 +1,151 @@
+/* « Mon espace » : vues apprenant et formateur. */
+
+/* "Mon espace": learner and trainer views. */
+.ecousp-myspace #page-header {
+  @apply tw-hidden;
+}
+.ecousp-myspace-head {
+  @apply tw-flex tw-flex-wrap tw-items-end tw-justify-between tw-gap-6 tw-pt-4 tw-pb-7 tw-px-0 tw-border-b-line tw-border-b;
+  border-bottom-style: solid;
+}
+.ecousp-myspace-hello {
+  @apply tw-text-2xl tw-font-bold tw-text-ink tw-tracking-[-0.02em] tw-mt-0 tw-mb-[0.35rem] tw-mx-0;
+}
+.ecousp-myspace-stats {
+  @apply tw-flex tw-gap-10 tw-m-0 tw-p-0;
+  list-style: none;
+}
+.ecousp-myspace-stats li {
+  @apply tw-flex tw-flex-col;
+}
+.ecousp-myspace-stats strong {
+  @apply tw-text-xl tw-leading-[1.1] tw-text-primary;
+}
+.ecousp-myspace-stats span {
+  @apply tw-text-meta tw-text-muted;
+}
+.ecousp-myspace-tabs {
+  @apply tw-flex tw-gap-7 tw-mb-2 tw-border-b-line tw-border-b;
+  border-bottom-style: solid;
+}
+.ecousp-myspace-tabs a {
+  @apply tw-font-semibold tw-text-muted tw--mb-px tw-pt-4 tw-pb-[0.85rem] tw-px-0 tw-border-b-2 tw-border-b-transparent hover:tw-text-ink hover:tw-no-underline;
+  border-bottom-style: solid;
+}
+.ecousp-myspace-tabs a.active {
+  @apply tw-text-primary tw-border-b-primary;
+}
+.ecousp-myspace-section {
+  @apply tw-pt-8 tw-pb-2 tw-px-0;
+}
+.ecousp-myspace-section h2 {
+  @apply tw-text-lg tw-font-bold tw-mb-5;
+}
+.ecousp-myspace-sectionhead {
+  @apply tw-flex tw-flex-wrap tw-items-center tw-justify-between tw-gap-4 tw-mb-5;
+}
+.ecousp-myspace-sectionhead h2 {
+  @apply tw-mb-0;
+}
+.ecousp-myspace-actions {
+  @apply tw-flex tw-flex-wrap tw-gap-2;
+}
+.ecousp-empty {
+  @apply tw-border tw-bg-soft tw-text-body tw-p-8 tw-rounded-2xl tw-border-dashed tw-border-field;
+}
+.ecousp-empty p {
+  @apply tw-max-w-prose;
+}
+.ecousp-card-foot .ecousp-badge-completed {
+  @apply tw-text-success tw-font-bold;
+}
+.ecousp-teach-list {
+  @apply tw-border tw-m-0 tw-p-0 tw-rounded-2xl tw-border-solid tw-border-line;
+  list-style: none;
+}
+.ecousp-teach-item {
+  @apply tw-flex tw-items-center tw-gap-5 tw-p-5;
+}
+.ecousp-teach-item + .ecousp-teach-item {
+  @apply tw-border-t-line tw-border-t;
+  border-top-style: solid;
+}
+.ecousp-teach-thumb {
+  @apply tw-flex-[0_0_7.5rem] tw-h-[4.75rem] tw-rounded tw-overflow-hidden;
+}
+.ecousp-teach-thumb img {
+  @apply tw-w-full tw-h-full tw-object-cover;
+}
+.ecousp-teach-body {
+  @apply tw-flex-auto tw-min-w-0;
+}
+.ecousp-teach-body h3 {
+  @apply tw-text-intro tw-font-bold tw-mt-0 tw-mb-[0.35rem] tw-mx-0;
+}
+.ecousp-teach-body h3 a {
+  @apply tw-text-ink;
+}
+.ecousp-teach-meta {
+  @apply tw-flex tw-flex-wrap tw-items-center tw-gap-[0.5rem_0.75rem] tw-text-sm tw-text-muted tw-mt-0 tw-mb-[0.4rem] tw-mx-0;
+}
+.ecousp-teach-cta .btn {
+  @apply tw-whitespace-nowrap;
+}
+.ecousp-teach-links {
+  @apply tw-flex tw-flex-wrap tw-gap-[0.25rem_1rem] tw-text-sm tw-m-0;
+}
+.ecousp-state {
+  @apply tw-text-xs tw-font-semibold tw-bg-soft tw-border tw-text-body tw-px-[0.6rem] tw-py-[0.2rem] tw-rounded-[999px] tw-border-solid tw-border-line;
+}
+.ecousp-state-published {
+  @apply tw-bg-success-soft tw-text-success tw-border-transparent;
+}
+.ecousp-state-submitted,
+.ecousp-state-reviewed,
+.ecousp-state-validated,
+.ecousp-state-approved {
+  @apply tw-bg-warning-soft tw-text-warning tw-border-transparent;
+}
+.ecousp-state-archived,
+.ecousp-state-hidden {
+  @apply tw-text-muted;
+}
+@media (max-width: 767.98px) {
+  .ecousp-myspace-hello {
+    @apply tw-text-[1.5rem];
+  }
+  .ecousp-myspace-stats {
+    @apply tw-gap-6;
+  }
+  .ecousp-teach-item {
+    @apply tw-flex-wrap;
+  }
+  .ecousp-teach-thumb {
+    @apply tw-hidden;
+  }
+  .ecousp-teach-cta {
+    @apply tw-flex-[1_1_100%];
+  }
+  .ecousp-teach-cta .btn {
+    @apply tw-w-full;
+  }
+}
+.ecousp-myspace-head {
+  @apply tw-mb-4 tw-p-8 tw-rounded-3xl tw-border-b-0;
+  background:
+    radial-gradient(36rem 20rem at 0% 0%, rgba(26, 111, 232, 0.12), transparent 70%),
+    radial-gradient(30rem 20rem at 100% 100%, rgba(18, 164, 192, 0.14), transparent 70%), #f9fafb;
+  @apply tw-animate-pop;
+}
+.ecousp-myspace-stats li {
+  @apply tw-animate-rise [animation-duration:.7s];
+}
+.ecousp-myspace-stats li:nth-child(2) {
+  @apply [animation-delay:.1s];
+}
+.ecousp-myspace-stats li:nth-child(3) {
+  @apply [animation-delay:.2s];
+}
+.ecousp-myspace-stats li:nth-child(4) {
+  @apply [animation-delay:.3s];
+}
