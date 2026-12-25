@@ -1,0 +1,84 @@
+/* Paiement : registre des transactions (administration). */
+
+/* Register. */
+.paygw-ecousp-register {
+  @apply tw-max-w-none;
+}
+.paygw-ecousp-totals {
+  @apply tw-flex tw-flex-wrap tw-gap-4 tw-mb-6;
+}
+.paygw-ecousp-totalcard {
+  @apply tw-flex tw-flex-col tw-min-w-[200px] tw-border tw-bg-white tw-px-5 tw-py-4 tw-rounded-2xl tw-border-solid tw-border-line;
+}
+.paygw-ecousp-totalcard-amount {
+  @apply tw-text-xl tw-font-bold tw-text-ink tw-tabular-nums;
+}
+.paygw-ecousp-totalcard-label {
+  @apply tw-text-sm tw-text-muted;
+}
+.paygw-ecousp-totalcard-test .paygw-ecousp-totalcard-amount {
+  @apply tw-text-muted;
+}
+.paygw-ecousp-filters {
+  @apply tw-flex tw-flex-wrap tw-gap-4 tw-items-end tw-mb-4;
+}
+.paygw-ecousp-filters .paygw-ecousp-field {
+  @apply tw-min-w-[180px] tw-mb-0;
+}
+.paygw-ecousp-filters .btn {
+  @apply tw-min-h-11 tw-rounded-sm;
+}
+.paygw-ecousp-register-bar {
+  @apply tw-flex tw-flex-wrap tw-justify-between tw-items-center tw-gap-2 tw-mb-3;
+}
+.paygw-ecousp-table th {
+  @apply tw-text-meta tw-font-semibold tw-text-muted tw-border-b-line tw-border-b;
+  border-bottom-style: solid;
+}
+.paygw-ecousp-table td {
+  @apply tw-align-middle tw-text-sm tw-border-line;
+}
+.paygw-ecousp-empty {
+  @apply tw-border tw-text-center tw-p-8 tw-rounded-2xl tw-border-dashed tw-border-field;
+}
+@media (max-width: 767.98px) {
+  .paygw-ecousp-checkout {
+    @apply tw-grid-cols-[1fr] tw-gap-5;
+  }
+  .paygw-ecousp-summary {
+    @apply tw-static tw--order-1;
+  }
+  .paygw-ecousp-summary-image {
+    @apply tw-hidden;
+  }
+  .paygw-ecousp-methods {
+    @apply tw-grid-cols-[1fr];
+  }
+  .paygw-ecousp-form,
+  .paygw-ecousp-sim,
+  .paygw-ecousp-result,
+  .paygw-ecousp-receipt {
+    @apply tw-p-5;
+  }
+  .paygw-ecousp-result-actions .btn-lg,
+  .paygw-ecousp-sim-actions .btn-lg {
+    @apply tw-w-full;
+  }
+}
+.paygw-ecousp-method {
+  @apply motion-reduce:tw-transition-none;
+}
+.paygw-ecousp-page .navbar,
+.paygw-ecousp-page #page-footer,
+.paygw-ecousp-page .footer-popover,
+.paygw-ecousp-page #page-header,
+.paygw-ecousp-page .drawer-toggles,
+.paygw-ecousp-print {
+  @apply print:!tw-hidden;
+}
+.paygw-ecousp-receipt {
+  @apply print:tw-max-w-none print:tw-border-0;
+}
+.paygw-ecousp-table a.paygw-ecousp-mono {
+  @apply tw-whitespace-nowrap;
+}

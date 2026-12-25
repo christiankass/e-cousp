@@ -1,0 +1,30 @@
+/* Pages de Moodle autour des nôtres : blocs à plat, sans liseré coloré (quiz, cours, alertes). */
+
+/* Moodle pages around ours: flat bordered cards so the whole site feels the same. */
+.card,
+.block.card {
+  @apply tw-border tw-shadow-none tw-rounded-2xl tw-border-solid tw-border-line;
+}
+/* Pas de bordures colorées (demande du COUSP, décembre 2026) : les encadrés gardent */
+/* leur fond teinté, sans liseré bleu, jaune, vert ou rouge autour. */
+.alert,
+.que .formulation,
+.que .outcome,
+.que .comment,
+.que .info {
+  @apply tw-border-transparent;
+}
+.que .info {
+  @apply tw-bg-soft;
+}
+.course-content .current::before {
+  @apply tw-border-l-0;
+}
+.courseindex .courseindex-item.pageitem,
+.listitem[data-selected='1'] {
+  @apply tw-border-l-transparent;
+}
+.activity-information .badge,
+.completion-info .badge {
+  @apply tw-border-transparent;
+}

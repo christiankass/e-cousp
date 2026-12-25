@@ -1,0 +1,57 @@
+/*! e-COUSP : feuille compilée avec Tailwind CSS 3 (licence MIT). Ne pas modifier ce fichier : sources dans theme/ecousp/tailwind/, puis « npm run build:css ». */
+/*
+ * e-COUSP : feuille unique de la plateforme, écrite avec Tailwind CSS.
+ *
+ * Jetons du design system (couleurs, typographie, rayons, ombres, animations) :
+ * tailwind.config.js à la racine du dépôt, d'après docs/DESIGN.md.
+ * Compilation : « npm run build:css » à la racine, vers ../style/ecousp.css.
+ *
+ * Organisation :
+ *   base/        police, page, mise en page, focus clavier
+ *   local/       écrans du plugin local_ecousp (tableaux de bord, certificats, leçons, formateurs)
+ *   payment/     écrans de la passerelle de paiement paygw_ecousp
+ *   components/  composants réutilisés sur plusieurs pages (boutons, barre du haut, cartes...)
+ *   moodle/      habillage des pages de Moodle (blocs, quiz, cours)
+ *   pages/       pages complètes (accueil, catalogue, connexion, inscription)
+ *   base/motion  en dernier : coupe les animations si l'appareil le demande
+ *
+ * Les composants sont écrits avec @apply et les utilitaires préfixés « tw- » ; les
+ * gabarits Mustache peuvent aussi utiliser ces utilitaires directement. L'ordre des
+ * imports compte : il reprend celui des anciennes feuilles (plugins, puis thème).
+ */
+
+/* Variables internes de Tailwind seulement : le preflight est coupé (tailwind.config.js). */
+@import 'tailwindcss/base';
+
+@import './base/fonts.css';
+@import './base/global.css';
+@import './base/layout.css';
+@import './base/focus.css';
+
+@import './local/dashboard.css';
+@import './local/verify.css';
+@import './local/certificates.css';
+@import './local/course-payments.css';
+@import './local/lessons.css';
+@import './local/trainer.css';
+
+@import './payment/checkout.css';
+@import './payment/outcome.css';
+@import './payment/receipt.css';
+@import './payment/register.css';
+
+@import './components/buttons.css';
+@import './moodle/core.css';
+@import './components/navbar.css';
+@import './pages/home.css';
+@import './components/footer.css';
+@import './pages/catalogue.css';
+@import './components/course-card.css';
+@import './components/course-page.css';
+@import './components/myspace.css';
+@import './pages/signup.css';
+@import './pages/login.css';
+
+@import './base/motion.css';
+
+@import 'tailwindcss/utilities';

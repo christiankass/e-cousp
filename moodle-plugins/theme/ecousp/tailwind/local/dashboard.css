@@ -1,0 +1,117 @@
+/* Tableaux de bord (local/ecousp/dashboard.php). */
+
+#page-local-ecousp-dashboard #page.drawers .main-inner,
+#page-local-ecousp-dashboard #page-header {
+  @apply tw-max-w-7xl;
+}
+.ecousp-dash-head {
+  @apply tw-flex tw-flex-wrap tw-items-end tw-justify-between tw-gap-4 tw-bg-ecousp-gradient tw-text-white tw-mb-5 tw-px-7 tw-py-6 tw-rounded-2xl;
+}
+.ecousp-dash-head .ecousp-eyebrow {
+  @apply tw-inline-block tw-bg-[rgba(242,194,0,0.16)] tw-text-flag tw-text-[0.8rem] tw-font-bold tw-tracking-[0.03em] tw-mb-2 tw-px-[0.8rem] tw-py-[0.3rem] tw-rounded-[999px];
+}
+.ecousp-dash-title {
+  @apply tw-text-white tw-text-xl tw-font-extrabold tw-m-0;
+}
+.ecousp-dash-switch {
+  @apply tw-flex tw-flex-wrap tw-gap-2;
+}
+.ecousp-dash-switch .custom-select {
+  @apply tw-w-auto tw-min-w-52;
+}
+.ecousp-dash-switch .btn-primary {
+  @apply tw-bg-flag tw-text-ink tw-font-bold tw-border-flag;
+}
+.ecousp-dash-switch .btn-outline-secondary {
+  @apply tw-text-white tw-border-[rgba(255,255,255,0.6)];
+}
+.ecousp-kpis {
+  @apply tw-grid tw-grid-cols-[repeat(auto-fit,minmax(10.5rem,1fr))] tw-gap-4 tw-mt-0 tw-mb-6 tw-mx-0 tw-p-0;
+  list-style: none;
+}
+.ecousp-kpi {
+  @apply tw-flex tw-flex-col tw-gap-[0.35rem] tw-bg-white tw-border tw-px-[1.1rem] tw-py-4 tw-rounded-xl tw-border-solid tw-border-line;
+}
+.ecousp-kpi-alert {
+  @apply tw-bg-warning-soft;
+}
+.ecousp-kpi-label {
+  @apply tw-text-muted tw-text-[0.85rem] tw-font-semibold;
+}
+.ecousp-kpi-value {
+  @apply tw-text-ink tw-text-[1.9rem] tw-font-extrabold tw-leading-[1.1];
+}
+.ecousp-kpi-hint {
+  @apply tw-text-muted tw-text-[0.78rem];
+}
+.ecousp-bar {
+  @apply tw-block tw-h-[0.45rem] tw-bg-mist tw-overflow-hidden tw-rounded-[999px];
+}
+.ecousp-bar > span {
+  @apply tw-block tw-h-full tw-bg-primary;
+}
+.ecousp-bar-good > span {
+  @apply tw-bg-success;
+}
+.ecousp-rate {
+  @apply tw-flex tw-items-center tw-gap-[0.6rem] tw-min-w-36 tw-whitespace-nowrap;
+}
+.ecousp-rate .ecousp-bar {
+  @apply tw-flex-auto tw-max-w-32;
+}
+.ecousp-dash-panel {
+  @apply tw-bg-white tw-border tw-mb-6 tw-px-6 tw-py-5 tw-rounded-2xl tw-border-solid tw-border-line;
+}
+.ecousp-dash-panelhead {
+  @apply tw-flex tw-flex-wrap tw-justify-between tw-items-start tw-gap-4 tw-mb-4;
+}
+.ecousp-dash-panelhead .dataformatselector {
+  @apply tw-m-0;
+}
+.ecousp-dash-table {
+  @apply tw-mb-0;
+}
+.ecousp-dash-table thead th {
+  @apply tw-text-muted tw-text-[0.8rem] tw-font-bold tw-uppercase tw-tracking-[0.02em] tw-border-t-0;
+}
+.ecousp-dash-table th[scope='row'] {
+  @apply tw-font-semibold;
+}
+.ecousp-count-alert {
+  @apply tw-inline-block tw-min-w-[1.8rem] tw-text-center tw-bg-flag-soft tw-text-flag-ink tw-font-bold tw-px-[0.45rem] tw-py-0 tw-rounded-[999px];
+}
+.ecousp-count-badge {
+  @apply tw-bg-tint tw-text-navy tw-align-middle;
+}
+.ecousp-reason {
+  @apply tw-inline-block tw-text-xs tw-font-bold tw-whitespace-nowrap tw-mx-0 tw-my-[0.1rem] tw-px-[0.6rem] tw-py-[0.15rem] tw-rounded-[999px];
+}
+.ecousp-reason-notstarted {
+  @apply tw-bg-mist tw-text-body;
+}
+.ecousp-reason-inactive {
+  @apply tw-bg-flag-soft tw-text-flag-ink;
+}
+.ecousp-reason-late {
+  @apply tw-bg-danger-soft tw-text-danger;
+}
+.ecousp-dash-idle {
+  @apply tw-text-muted tw-text-[0.9rem] tw-mt-4 tw-mb-0 tw-mx-0;
+}
+.ecousp-dash-allgood {
+  @apply tw-text-success tw-font-semibold;
+}
+@media (max-width: 575.98px) {
+  .ecousp-dash-head {
+    @apply tw-p-5;
+  }
+  .ecousp-dash-switch .custom-select {
+    @apply tw-min-w-0 tw-flex-[1_1_100%];
+  }
+  .ecousp-kpis {
+    @apply tw-grid-cols-2;
+  }
+  .ecousp-kpi-value {
+    @apply tw-text-[1.5rem];
+  }
+}

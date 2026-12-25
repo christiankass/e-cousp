@@ -1,0 +1,17 @@
+/* Page : fond blanc, lissage des polices, titres serrés à l'encre du design system. */
+
+body {
+  @apply tw-bg-white tw-antialiased;
+}
+#page.drawers,
+#page-wrapper #page {
+  @apply tw-bg-transparent;
+}
+h1,
+h2,
+h3,
+.h1,
+.h2,
+.h3 {
+  @apply tw-tracking-[-0.02em] tw-text-ink;
+}

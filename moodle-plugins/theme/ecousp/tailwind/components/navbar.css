@@ -1,0 +1,43 @@
+/* Barre du haut : logo, menu, recherche, bouton « Créer un compte ». */
+
+/* Top bar. */
+.navbar.fixed-top {
+  @apply tw-shadow-none tw-border-b-line tw-border-b;
+  border-bottom-style: solid;
+}
+.ecousp-brand {
+  @apply tw-font-extrabold tw-text-[1.15rem] tw-tracking-[-0.02em] tw-text-ink tw-whitespace-nowrap;
+}
+.ecousp-brand span {
+  @apply tw-text-primary;
+}
+.navbar .navbar-brand .logo {
+  @apply tw-max-h-10 tw-rounded-sm;
+}
+.navbar .primary-navigation .navigation .nav-link {
+  @apply tw-text-body tw-font-medium;
+}
+.navbar .primary-navigation .navigation .nav-link.active,
+.navbar .primary-navigation .navigation .nav-link:hover {
+  @apply tw-text-ink;
+}
+.ecousp-navsearch {
+  @apply tw-flex-[1_1_18rem] tw-max-w-[30rem] tw-items-center tw-mx-5 tw-my-0;
+}
+.ecousp-navsearch input {
+  @apply tw-w-full tw-border tw-bg-white tw-text-[0.9375rem] tw-text-ink tw-bg-no-repeat tw-bg-[position:1rem_center] tw-pl-[2.6rem] tw-pr-4 tw-py-[0.55rem] tw-rounded-[999px] tw-border-solid tw-border-field placeholder:tw-text-subtle focus:tw-shadow-[0_0_0_4px_rgba(10,88,202,0.15)] focus:tw-border-primary;
+  background-image: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23475467' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M13 13l4 4'/%3E%3C/svg%3E");
+}
+.ecousp-navsearch input:focus {
+  outline: none;
+}
+.usermenu .login {
+  @apply tw-font-semibold;
+}
+.usermenu .login a {
+  @apply tw-text-body;
+}
+.ecousp-signup {
+  @apply tw-font-bold tw-whitespace-nowrap;
+}
