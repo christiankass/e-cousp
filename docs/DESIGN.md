@@ -11,7 +11,7 @@ Ce document fixe les règles visuelles de la plateforme. Toute nouvelle page (ce
 
 ## Aesthetic Direction
 - **Direction** : institutionnel clair (maquette A choisie le 9 novembre 2026).
-- **Décoration** : minimale. Pas de dégradé, pas d'illustration décorative ; les photos de formation et le logo INSP portent l'identité.
+- **Décoration** : mesurée. Depuis décembre 2026, des dégradés bleus et des halos doux (bleu, cyan, jaune du drapeau) colorent les fonds : connexion, accueil, bandeau certificat, en-têtes de « Mon espace » et des fiches. Jamais de liseré coloré ni d'illustration décorative ; les photos de formation et le logo INSP portent l'identité.
 - **Mood** : calme, lisible, digne de confiance. On doit sentir l'institution sans l'austérité d'une administration.
 - **Signes distinctifs** : un seul bleu, beaucoup de blanc, grande photo sur l'accueil, chiffres clés, logos partenaires.
 
@@ -28,6 +28,7 @@ Ce document fixe les règles visuelles de la plateforme. Toute nouvelle page (ce
 - **Primary** : `#0A58CA` — liens, boutons principaux, menu actif. Survol `#08468F`.
 - **Tint** : `#EEF4FF` — fonds de mise en avant (panneau d'inscription, badges).
 - **Neutrals** : `#FFFFFF` → `#F9FAFB` (fond doux) → `#EAECF0` (traits) → `#D0D5DD` (bords de champs) → `#475467` (texte discret) → `#344054` (texte) → `#101828` (titres).
+- **Dégradés (fonds uniquement)** : `$ecousp-gradient` = `#1A6FE8` → `#0A58CA` → marine `#0B2A5B` ; cyan santé `#12A4C0` et jaune `#F2C200` seulement en halos transparents. Le texte et les boutons gardent le bleu unique.
 - **Semantic** : succès `#067647`, alerte `#B54708` sur `#FFFAEB`, erreur `#B42318`, info = primary. Le jaune `#F2C200` (drapeau RDC) reste un accent ponctuel, jamais pour du texte.
 - **Contraste** : tout texte atteint WCAG AA (4,5:1) sur son fond.
 - **Dark mode** : non prévu ; Moodle 4.5 ne le gère pas nativement.
@@ -45,9 +46,13 @@ Ce document fixe les règles visuelles de la plateforme. Toute nouvelle page (ce
 - **Ombres** : très légères, uniquement au survol des cartes.
 
 ## Motion
-- **Approche** : minimale-fonctionnelle (réseau lent, téléphones modestes).
-- **Easing** : enter(ease-out) exit(ease-in) move(ease-in-out).
-- **Duration** : micro 100 ms, court 200 ms ; rien au-delà. `prefers-reduced-motion` coupe toute transition.
+- **Approche** : expressive mais légère (décembre 2026, demande du COUSP). CSS seulement, `transform` et `opacity`, aucune bibliothèque.
+- **Entrées** : la carte de connexion arrive avec un léger « pop » ; le titre, le texte et les boutons de l'accueil montent en cascade ; sections et cartes de formation apparaissent au défilement (petit script du pied de page, IntersectionObserver, une seule fois).
+- **Survol** : boutons principaux qui se soulèvent avec une ombre bleue, pression à 98 % au clic ; images des cartes qui montent et zooment légèrement.
+- **En continu** : seulement deux halos très lents derrière les panneaux bleus (14 à 18 s) et le dégradé du bandeau certificat (16 s).
+- **Easing** : `cubic-bezier(.16, 1, .3, 1)` pour les entrées et survols.
+- **Duration** : 200 ms pour les survols, 600 à 1000 ms pour les entrées.
+- `prefers-reduced-motion` coupe toutes les animations et transitions ; sans JavaScript, rien n'est masqué.
 
 ## Règles pour les nouvelles pages
 - Partir des variables `$ecousp-*` de `pre.scss`, jamais d'une couleur en dur.
@@ -66,3 +71,4 @@ Ce document fixe les règles visuelles de la plateforme. Toute nouvelle page (ce
 | 2026-11-10 | Passe design-taste-frontend | Vraie photo dans l'accueil, sous-titre de 20 mots, étapes sans cartes numérotées, « Nouveau » sorti des photos, plus de violet. |
 | 2026-11-10 | Création de ce document | Skill /design — formaliser le système existant avant certificats et paiements. |
 | 2026-11-23 | Certificats et page de vérification | PDF blanc, Inter, liseré bleu et jaune du drapeau comme seule décoration ; page de vérification en résultat + formulaire, un seul bouton principal. |
+| 2026-12-24 | Couleur et mouvement | L'utilisateur voulait une application plus vivante : page de connexion en deux panneaux (dégradé bleu + formulaire), dégradés et halos en fond, animations d'entrée, de survol et au défilement, toujours sans bordure colorée ni contour au clic. |

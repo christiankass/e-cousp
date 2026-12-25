@@ -24,6 +24,10 @@
     the e-COUSP site footer already carries the useful links.
     standard_end_of_body_html is kept: Moodle needs it for its JavaScript.
 
+    The small script reveals sections and course cards as they scroll into view.
+    Without JavaScript, without IntersectionObserver or with reduced motion,
+    nothing is hidden.
+
     Example context (json):
     {
         "output": {
@@ -33,6 +37,39 @@
     }
 }}
 {{> theme_ecousp/sitefooter }}
+<script>
+(function() {
+    if (!('IntersectionObserver' in window) ||
+            (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        return;
+    }
+    var items = document.querySelectorAll('.ecousp-section-head, .ecousp-section > .ecousp-container > h2, ' +
+        '.ecousp-grid > *, .ecousp-steps li, .ecousp-banner, .ecousp-partners-inner, .ecousp-reveal');
+    if (!items.length) {
+        return;
+    }
+    var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('ecousp-in');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {rootMargin: '0px 0px -8% 0px'});
+    var viewport = window.innerHeight;
+    items.forEach(function(item) {
+        var parent = item.parentElement;
+        var index = parent ? Array.prototype.indexOf.call(parent.children, item) % 4 : 0;
+        // Already on screen: shown at once, no flash.
+        if (item.getBoundingClientRect().top < viewport) {
+            return;
+        }
+        item.classList.add('ecousp-reveal-item');
+        item.style.transitionDelay = (index * 70) + 'ms';
+        observer.observe(item);
+    });
+})();
+</script>
 <footer id="page-footer" class="ecousp-page-footer">
     {{{ output.standard_end_of_body_html }}}
     <div class="footer-content-debugging footer-dark bg-dark text-light">

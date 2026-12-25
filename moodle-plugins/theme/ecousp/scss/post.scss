@@ -1617,3 +1617,619 @@ summary:focus-visible,
 .completion-info .badge {
     border-color: transparent;
 }
+
+// ---------------------------------------------------------------------------
+// Couleur et mouvement (décembre 2026, demande du COUSP : « embellir avec des
+// couleurs et des animations »). Colour comes from gradients and soft glows behind
+// content, never from coloured borders. Motion uses transform and opacity only, plays
+// once (except two slow background glows) and stops for prefers-reduced-motion.
+// ---------------------------------------------------------------------------
+
+$ecousp-ease-out: cubic-bezier(.16, 1, .3, 1);
+$ecousp-shadow-blue: 0 10px 24px -8px rgba(10, 88, 202, .45);
+
+@keyframes ecousp-rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes ecousp-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes ecousp-drift {
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(6%, -8%) scale(1.12);
+    }
+}
+
+@keyframes ecousp-flow {
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes ecousp-float {
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+    50% {
+        transform: translate(-6px, -10px);
+    }
+}
+
+// Buttons: the blue gets depth, a lift on hover and a press on click.
+.btn {
+    transition: transform .2s $ecousp-ease-out, box-shadow .2s $ecousp-ease-out,
+        background-color .2s ease, border-color .2s ease, color .2s ease;
+
+    &:active {
+        transform: scale(.98);
+    }
+}
+
+.btn-primary {
+    background-image: linear-gradient(180deg, #1A6FE8 0%, $ecousp-blue 100%);
+    border-color: $ecousp-blue;
+
+    &:hover {
+        background-image: linear-gradient(180deg, $ecousp-blue 0%, $ecousp-blue-dark 100%);
+        border-color: $ecousp-blue-dark;
+        box-shadow: $ecousp-shadow-blue;
+        transform: translateY(-1px);
+    }
+
+    &:active {
+        transform: scale(.98);
+        box-shadow: none;
+    }
+}
+
+.btn-lg:not(.btn-primary):hover {
+    transform: translateY(-1px);
+}
+
+// Site home: a soft colour wash behind the hero, staggered entrance, a floating
+// gradient tile behind the photo.
+.ecousp-hero {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(48rem 30rem at 0% 0%, rgba(26, 111, 232, .10), transparent 70%),
+        radial-gradient(36rem 24rem at 95% 20%, rgba(18, 164, 192, .12), transparent 70%),
+        #fff;
+}
+
+.ecousp-hero-text > * {
+    animation: ecousp-rise .8s $ecousp-ease-out both;
+}
+
+.ecousp-hero-text > :nth-child(2) {
+    animation-delay: .08s;
+}
+
+.ecousp-hero-text > :nth-child(3) {
+    animation-delay: .16s;
+}
+
+.ecousp-hero-text > :nth-child(4) {
+    animation-delay: .24s;
+}
+
+.ecousp-hero-text > :nth-child(5) {
+    animation-delay: .32s;
+}
+
+.ecousp-eyebrow {
+    background: $ecousp-tint;
+    border-radius: 999px;
+    padding: .35rem .85rem;
+}
+
+.ecousp-stats strong {
+    color: $ecousp-blue;
+}
+
+.ecousp-hero-media {
+    isolation: isolate;
+    animation: ecousp-pop 1s .15s $ecousp-ease-out both;
+
+    &::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 1.5rem -1.25rem -1.25rem 1.5rem;
+        border-radius: 2rem;
+        background: $ecousp-gradient;
+        opacity: .9;
+        animation: ecousp-float 9s ease-in-out infinite;
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        width: 7rem;
+        height: 7rem;
+        left: -1.5rem;
+        top: -1.5rem;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(242, 194, 0, .55), rgba(242, 194, 0, 0) 70%);
+    }
+}
+
+.ecousp-hero-photo {
+    box-shadow: 0 24px 48px -16px rgba(11, 42, 91, .35);
+}
+
+// Certificate banner: the gradient slowly flows.
+.ecousp-banner {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(120deg, $ecousp-navy, $ecousp-blue, #1A6FE8, $ecousp-cyan, $ecousp-blue);
+    background-size: 300% 300%;
+    animation: ecousp-flow 16s ease-in-out infinite;
+
+    &::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        right: -6rem;
+        top: -8rem;
+        width: 22rem;
+        height: 22rem;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 70%);
+    }
+}
+
+// Course cards: the image rises and zooms gently.
+.ecousp-card-image {
+    transition: box-shadow .3s $ecousp-ease-out, transform .3s $ecousp-ease-out;
+
+    img {
+        transition: transform .6s $ecousp-ease-out;
+    }
+}
+
+.ecousp-card:hover .ecousp-card-image,
+.ecousp-card:has(:focus-visible) .ecousp-card-image {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px -12px rgba(11, 42, 91, .28);
+
+    img {
+        transform: scale(1.05);
+    }
+}
+
+.ecousp-card-title a {
+    transition: color .2s ease;
+}
+
+.ecousp-tab {
+    transition: background-color .2s ease, color .2s ease, transform .2s $ecousp-ease-out;
+
+    &:hover {
+        transform: translateY(-1px);
+    }
+
+    &[aria-pressed="true"] {
+        background: $ecousp-blue;
+    }
+}
+
+// Sections and cards appear as they scroll into view: the footer script marks the
+// ones below the fold, then adds .ecousp-in once they are seen (and keeps it).
+.ecousp-reveal-item {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .7s $ecousp-ease-out, transform .7s $ecousp-ease-out;
+
+    &.ecousp-in {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+// Course presentation page and "Mon espace": the same colour wash as the home hero.
+.ecousp-course-hero {
+    border: 0;
+    background:
+        radial-gradient(36rem 22rem at 0% 0%, rgba(26, 111, 232, .12), transparent 70%),
+        radial-gradient(30rem 22rem at 100% 100%, rgba(18, 164, 192, .14), transparent 70%),
+        $ecousp-soft;
+    animation: ecousp-pop .7s $ecousp-ease-out both;
+}
+
+.ecousp-myspace-head {
+    border-bottom: 0;
+    border-radius: 1.5rem;
+    padding: 2rem;
+    margin-bottom: 1rem;
+    background:
+        radial-gradient(36rem 20rem at 0% 0%, rgba(26, 111, 232, .12), transparent 70%),
+        radial-gradient(30rem 20rem at 100% 100%, rgba(18, 164, 192, .14), transparent 70%),
+        $ecousp-soft;
+    animation: ecousp-pop .7s $ecousp-ease-out both;
+}
+
+.ecousp-myspace-stats li {
+    animation: ecousp-rise .7s $ecousp-ease-out both;
+
+    &:nth-child(2) {
+        animation-delay: .1s;
+    }
+
+    &:nth-child(3) {
+        animation-delay: .2s;
+    }
+
+    &:nth-child(4) {
+        animation-delay: .3s;
+    }
+}
+
+// Sign-in, account creation and password reset: a coloured page, the form in a
+// white card that arrives with a small pop, and a gradient presentation panel.
+#page-login-index,
+#page-login-signup,
+#page-login-forgot_password,
+#page-login-confirm {
+    background:
+        radial-gradient(50rem 36rem at 0% 0%, rgba(26, 111, 232, .16), transparent 70%),
+        radial-gradient(44rem 34rem at 100% 100%, rgba(18, 164, 192, .18), transparent 70%),
+        radial-gradient(24rem 18rem at 85% 10%, rgba(242, 194, 0, .10), transparent 70%),
+        #F4F7FC;
+
+    .login-container {
+        border-color: transparent;
+        box-shadow: 0 30px 60px -20px rgba(11, 42, 91, .30), 0 8px 16px -8px rgba(11, 42, 91, .12);
+        animation: ecousp-pop .7s $ecousp-ease-out both;
+    }
+}
+
+#page-login-index {
+    .login-wrapper {
+        align-items: center;
+    }
+
+    .login-container {
+        width: auto !important; // stylelint-disable-line declaration-no-important
+        max-width: 60rem;
+        padding: 0;
+        overflow: hidden;
+        border-radius: 1.5rem;
+    }
+}
+
+.ecousp-login-page {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    text-align: left;
+}
+
+.ecousp-signup-aside,
+.ecousp-login-aside {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: $ecousp-gradient;
+    border-right: 0;
+    color: #fff;
+
+    .ecousp-signup-kicker,
+    .ecousp-signup-kicker span,
+    .ecousp-signup-pitch,
+    .ecousp-signup-login {
+        color: #fff;
+    }
+
+    .ecousp-signup-benefits li {
+        color: #D1E0FF;
+    }
+
+    .ecousp-signup-benefits li::before {
+        background-color: rgba(255, 255, 255, .18);
+    }
+
+    .ecousp-signup-login a {
+        color: #fff;
+        text-decoration: underline;
+        text-underline-offset: .2em;
+    }
+}
+
+// Two soft glows drift slowly behind the panel text.
+.ecousp-signup-aside::before,
+.ecousp-signup-aside::after,
+.ecousp-login-glow {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: ecousp-drift 14s ease-in-out infinite;
+}
+
+.ecousp-signup-aside::before,
+.ecousp-login-glow-1 {
+    width: 26rem;
+    height: 26rem;
+    right: -10rem;
+    top: -10rem;
+    background: radial-gradient(circle, rgba(18, 164, 192, .55), rgba(18, 164, 192, 0) 70%);
+}
+
+.ecousp-signup-aside::after,
+.ecousp-login-glow-2 {
+    width: 20rem;
+    height: 20rem;
+    left: -8rem;
+    bottom: -8rem;
+    background: radial-gradient(circle, rgba(242, 194, 0, .30), rgba(242, 194, 0, 0) 70%);
+    animation-duration: 18s;
+    animation-direction: reverse;
+}
+
+.ecousp-login-aside {
+    display: flex;
+    padding: 3rem 2.5rem;
+}
+
+.ecousp-login-aside-inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    > * {
+        animation: ecousp-rise .8s $ecousp-ease-out both;
+    }
+
+    > :nth-child(2) {
+        animation-delay: .1s;
+    }
+
+    > :nth-child(3) {
+        animation-delay: .2s;
+    }
+
+    > :nth-child(4) {
+        animation-delay: .3s;
+    }
+}
+
+.ecousp-login-logo {
+    width: 5.5rem;
+    height: auto;
+    margin-bottom: 1.5rem;
+    border-radius: .875rem;
+    background: #fff;
+    padding: .4rem;
+    box-shadow: 0 12px 24px -10px rgba(0, 0, 0, .35);
+}
+
+.ecousp-login-kicker {
+    font-weight: 700;
+    margin-bottom: .5rem;
+    color: #fff;
+}
+
+.ecousp-login-pitch {
+    color: #fff;
+    font-size: 1.625rem;
+    line-height: 1.25;
+    letter-spacing: -.01em;
+    margin-bottom: 1.75rem;
+}
+
+.ecousp-login-benefits {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+        position: relative;
+        padding-left: 2rem;
+        margin-bottom: 1rem;
+        color: #D1E0FF;
+    }
+
+    li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: .1rem;
+        width: 1.25rem;
+        height: 1.25rem;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 10.5l3 3 6-7'/%3E%3C/svg%3E") center / 100% no-repeat;
+    }
+}
+
+.ecousp-login-main {
+    padding: 3rem 2.75rem 2rem;
+
+    .login-heading {
+        font-size: 1.875rem;
+        margin-bottom: .35rem;
+    }
+
+    .form-label {
+        font-weight: 600;
+        font-size: .875rem;
+        color: $ecousp-text;
+        margin-bottom: .35rem;
+    }
+
+    .form-control-lg {
+        font-size: 1rem;
+        border-radius: .625rem;
+        transition: border-color .2s ease, box-shadow .2s ease;
+
+        &:focus {
+            border-color: $ecousp-blue;
+            box-shadow: 0 0 0 4px rgba(10, 88, 202, .15);
+        }
+    }
+
+    .login-form {
+        margin-top: 1.5rem;
+    }
+
+    #loginbtn {
+        width: 100%;
+    }
+
+    .login-form-forgotpassword {
+        text-align: center;
+        font-size: .9375rem;
+    }
+
+    .login-divider {
+        border-top: 1px solid $ecousp-line;
+        margin: 1.25rem 0;
+    }
+
+    h2.login-heading {
+        font-size: 1rem;
+        font-weight: 600;
+        color: $ecousp-text;
+        margin-bottom: .6rem;
+    }
+
+    // Guest access and cookie notice: quiet grey buttons, the blue stays for signing in.
+    .btn-secondary {
+        background: #F2F4F7;
+        border-color: #F2F4F7;
+        color: $ecousp-text;
+
+        &:hover {
+            background: $ecousp-line;
+            border-color: $ecousp-line;
+            color: $ecousp-ink;
+        }
+    }
+}
+
+.ecousp-login-intro {
+    color: $ecousp-muted;
+    margin: 0;
+}
+
+.ecousp-login-signup {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+
+    p {
+        margin: 0;
+        color: $ecousp-muted;
+    }
+}
+
+@include media-breakpoint-down(md) {
+    #page-login-index .login-container {
+        max-width: 32rem;
+    }
+
+    .ecousp-login-page {
+        grid-template-columns: 1fr;
+    }
+
+    .ecousp-login-aside {
+        padding: 1.75rem 1.5rem;
+    }
+
+    .ecousp-login-logo {
+        width: 3.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .ecousp-login-pitch {
+        font-size: 1.25rem;
+        margin-bottom: 0;
+    }
+
+    .ecousp-login-benefits {
+        display: none;
+    }
+
+    .ecousp-login-main {
+        padding: 1.75rem 1.5rem;
+    }
+
+    .ecousp-signup-aside {
+        border-bottom: 0;
+    }
+
+    .ecousp-hero-media::before {
+        inset: 1rem -.75rem -.75rem 1rem;
+    }
+}
+
+// Motion off when the device asks for it: everything is shown at once, still.
+@media (prefers-reduced-motion: reduce) {
+    .ecousp-hero-text > *,
+    .ecousp-hero-media,
+    .ecousp-hero-media::before,
+    .ecousp-banner,
+    .ecousp-course-hero,
+    .ecousp-myspace-head,
+    .ecousp-myspace-stats li,
+    .ecousp-login-aside-inner > *,
+    .ecousp-login-glow,
+    .ecousp-signup-aside::before,
+    .ecousp-signup-aside::after,
+    #page-login-index .login-container,
+    #page-login-signup .login-container,
+    #page-login-forgot_password .login-container,
+    #page-login-confirm .login-container {
+        animation: none;
+    }
+
+    .btn,
+    .ecousp-tab,
+    .ecousp-card-image,
+    .ecousp-card-image img,
+    .ecousp-reveal-item {
+        transition: none;
+    }
+
+    .ecousp-reveal-item {
+        opacity: 1;
+        transform: none;
+    }
+
+    .btn:hover,
+    .btn:active,
+    .ecousp-tab:hover,
+    .ecousp-card:hover .ecousp-card-image,
+    .ecousp-card:hover .ecousp-card-image img {
+        transform: none;
+    }
+}
