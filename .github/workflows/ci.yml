@@ -205,6 +205,20 @@ jobs:
           $final = $r.BaseResponse.ResponseUri.AbsoluteUri
           Write-Host "after sign-up: $final"
           if ($final -notmatch '/user/edit\.php') { Write-Host $r.Content.Substring(0, [Math]::Min(3000, $r.Content.Length)); throw 'not signed in after sign-up' }
+      - name: Import the COUSP courses with the CLI (sources stay blocked on the web)
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Continue'
+          Push-Location C:\ecousp\moodle
+          C:\ecousp\php\php.exe local\ecousp\cli\import_courses.php
+          if ($LASTEXITCODE -ne 0) { throw "import exit $LASTEXITCODE" }
+          C:\ecousp\php\php.exe local\ecousp\cli\import_courses.php
+          if ($LASTEXITCODE -ne 0) { throw "second import exit $LASTEXITCODE" }
+          C:\ecousp\php\php.exe local\ecousp\cli\import_courses.php --list
+          Pop-Location
+          $ErrorActionPreference = 'Stop'
+          $c = Invoke-WebRequest -UseBasicParsing http://localhost:8085/local/ecousp/catalogue.php
+          if ($c.Content -notmatch 'gestion des incidents') { Write-Host $c.Content.Substring(0, [Math]::Min(2000, $c.Content.Length)); throw 'imported course not in the catalogue' }
       - name: Backup, update and second run of the installer
         shell: powershell
         run: |
