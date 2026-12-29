@@ -1,0 +1,107 @@
+/* Vérification d'un certificat (local/ecousp/verify.php). */
+
+.ecousp-verify-page {
+  @apply tw-grid tw-grid-cols-[minmax(0,1fr)_20rem] tw-gap-12 tw-max-w-[62rem] tw-mt-2 tw-mb-12 tw-mx-0;
+  align-items: start;
+}
+.ecousp-verify-result {
+  @apply tw-border tw-bg-white tw-mb-8 tw-p-6 tw-rounded-2xl tw-border-solid tw-border-line;
+}
+.ecousp-verify-status {
+  @apply tw-flex tw-gap-4 tw-items-start;
+}
+.ecousp-verify-status h2 {
+  @apply tw-text-lg tw-font-bold tw-text-ink tw-mt-0 tw-mb-1 tw-mx-0;
+}
+.ecousp-verify-status p {
+  @apply tw-text-body tw-max-w-prose tw-m-0;
+}
+.ecousp-verify-icon {
+  @apply tw-flex-[0_0_2.75rem] tw-w-11 tw-h-11 tw-inline-flex tw-items-center tw-justify-center tw-text-[1.25rem] tw-rounded-full;
+}
+.ecousp-verify-icon .icon {
+  @apply tw-w-auto tw-h-auto tw-text-[1.25rem] tw-text-[color:inherit] tw-m-0;
+}
+.ecousp-verify-result.is-valid .ecousp-verify-icon {
+  @apply tw-bg-success-soft tw-text-success;
+}
+.ecousp-verify-result.is-revoked .ecousp-verify-icon {
+  @apply tw-bg-danger-soft tw-text-danger;
+}
+.ecousp-verify-result.is-unknown {
+  @apply tw-bg-warning-soft;
+}
+.ecousp-verify-result.is-unknown .ecousp-verify-icon {
+  @apply tw-bg-white tw-text-warning;
+}
+.ecousp-verify-facts {
+  @apply tw-grid tw-grid-cols-2 tw-gap-[1.25rem_2rem] tw-mt-6 tw-mb-0 tw-mx-0 tw-pt-6 tw-border-t-line tw-border-t;
+  border-top-style: solid;
+}
+.ecousp-verify-facts .is-strong {
+  @apply tw-col-span-full;
+}
+.ecousp-verify-facts dt {
+  @apply tw-text-meta tw-font-semibold tw-text-muted tw-mb-0.5;
+}
+.ecousp-verify-facts dd {
+  @apply tw-text-ink tw-font-semibold tw-m-0;
+  overflow-wrap: anywhere;
+}
+.ecousp-verify-facts .is-strong dd {
+  @apply tw-text-xl tw-font-bold tw-leading-[1.2];
+}
+.ecousp-verify-facts .is-mono {
+  @apply tw-tabular-nums tw-tracking-[0.06em];
+}
+.ecousp-verify-checked {
+  @apply tw-text-meta tw-text-muted tw-mt-6 tw-mb-0 tw-mx-0;
+}
+.ecousp-verify-form label {
+  @apply tw-block tw-font-semibold tw-text-ink tw-mb-2;
+}
+.ecousp-verify-field {
+  @apply tw-flex tw-gap-2 tw-max-w-[30rem];
+}
+.ecousp-verify-field .form-control {
+  @apply tw-flex-auto tw-min-w-0 tw-h-11 tw-text-intro tw-tracking-[0.06em] tw-uppercase placeholder:tw-tracking-[0.06em] placeholder:tw-text-subtle;
+}
+.ecousp-verify-field .btn {
+  @apply tw-flex-none tw-h-11 tw-px-5 tw-py-0;
+}
+.ecousp-verify-help {
+  @apply tw-text-sm tw-text-muted tw-mt-2 tw-mb-0 tw-mx-0;
+}
+.ecousp-verify-aside {
+  @apply tw-bg-soft tw-text-[0.9375rem] tw-text-body tw-p-6 tw-rounded-2xl;
+}
+.ecousp-verify-aside h2 {
+  @apply tw-text-intro tw-font-bold tw-text-ink tw-mt-0 tw-mb-3 tw-mx-0;
+}
+.ecousp-verify-aside ol {
+  @apply tw-mt-0 tw-mb-4 tw-mx-0 tw-pl-[1.1rem];
+}
+.ecousp-verify-aside li + li {
+  @apply tw-mt-2;
+}
+.ecousp-verify-aside p {
+  @apply tw-text-muted tw-text-sm tw-m-0 tw-pt-4 tw-border-t-line tw-border-t;
+  border-top-style: solid;
+}
+@media (max-width: 767.98px) {
+  .ecousp-verify-page {
+    @apply tw-grid-cols-[minmax(0,1fr)] tw-gap-6;
+  }
+  .ecousp-verify-result {
+    @apply tw-mb-6 tw-p-5;
+  }
+  .ecousp-verify-facts {
+    @apply tw-grid-cols-[minmax(0,1fr)] tw-gap-4;
+  }
+  .ecousp-verify-facts .is-strong dd {
+    @apply tw-text-lg;
+  }
+  .ecousp-verify-field .btn {
+    @apply tw-px-4 tw-py-0;
+  }
+}

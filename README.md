@@ -47,6 +47,8 @@ moodle-plugins/local/ecousp Plugin COUSP
 moodle-plugins/theme/ecousp Thème COUSP (enfant de Boost)
 moodle-plugins/payment/gateway/ecousp Paiement par mobile money et carte
 scripts/install.sh         Installation initiale de la base
+tailwind.config.js         Design system (couleurs, typographie, rayons...) pour Tailwind CSS
+package.json               Compilation de la feuille du thème : npm run build:css
 docs/                      Architecture et décisions
 .github/workflows/ci.yml   Contrôles automatiques
 ```
@@ -98,12 +100,13 @@ docker compose exec --user www-data php php local/ecousp/cli/demo_accounts.php -
 
 ## Thème `theme_ecousp`
 
-Thème enfant de Boost, version 0.3.1, style « institutionnel clair » choisi sur maquettes : pages blanches, un seul bleu (#0A58CA), gris neutres, grands titres, cartes sans cadre. Police Inter servie par le thème lui-même (48 Ko, licence OFL), avec repli sur les polices système. Logo de l'INSP.
+Thème enfant de Boost, version 0.6.0, style « institutionnel clair » choisi sur maquettes : pages blanches, un seul bleu (#0A58CA), gris neutres, grands titres, cartes sans cadre. Police Inter servie par le thème lui-même (48 Ko, licence OFL), avec repli sur les polices système. Logo de l'INSP.
 
 - **Barre du haut** : logo et nom, menu (Accueil, Catalogue, Mon espace), recherche dans le catalogue, et pour les visiteurs un bouton « Créer un compte gratuit » (la création de compte par e-mail est activée par le plugin `local_ecousp`).
 - **Accueil** : titre et chiffres clés, illustration (ou photo, voir réglages), bandeau des partenaires, « Reprendre ma formation » avec la progression de l'apprenant connecté, « Formations à découvrir » avec onglets par thématique, bandeau certificat, « Comment ça marche ».
 - **Pied de page** commun à toutes les pages : présentation, liens vers le catalogue, les formations de l'utilisateur, le support et la politique de conservation des données.
 - **Cartes de formation** : image ou couverture générée d'une teinte par thématique, thématique, titre, niveau et durée, accès (gratuit, payant, réservé) et langues.
+- **Styles : Tailwind CSS.** Toutes les pages propres à e-COUSP (thème, `local_ecousp`, paiements) sont stylées avec Tailwind CSS 3 : jetons du design system dans `tailwind.config.js`, composants réutilisables dans `moodle-plugins/theme/ecousp/tailwind/` (un fichier par composant ou par page), compilés dans une seule feuille `theme/ecousp/style/ecousp.css`. Cette feuille est versionnée : le serveur n'a besoin ni de Node ni d'une étape de compilation. Après une modification des sources ou des gabarits : `npm install` (une fois) puis `npm run build:css`, et commiter la feuille ; le CI vérifie qu'elle est à jour. Ni Bootstrap ni Materialize ne sont utilisés pour nos écrans. Les pages internes de Moodle (administration, éditeur, quiz, fenêtres) gardent le Bootstrap du thème Boost, aux couleurs e-COUSP (`scss/pre.scss`) : le retirer les casserait.
 - **Réglages** (Administration > Apparence > Thèmes > e-COUSP) : photo de l'accueil (par exemple une équipe de riposte sur le terrain) et liste des partenaires, un par ligne. Sans photo, une illustration s'affiche ; sans partenaires, le bandeau est masqué.
 
 ## Paiements `paygw_ecousp`

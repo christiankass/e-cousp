@@ -180,11 +180,14 @@ Thème enfant de Boost, style « institutionnel clair » ([DESIGN.md](DESIGN.md)
 | Pied de page commun | `templates/sitefooter.mustache`, `templates/theme_boost/footer.mustache` |
 | Carte de formation | `templates/local_ecousp/course_card.mustache` (surcharge du gabarit du plugin) |
 | Formulaire d'inscription | `templates/core/signup_form_layout.mustache` |
-| Styles | `scss/pre.scss` (variables), `scss/post.scss` |
+| Styles (Tailwind CSS) | `tailwind/` (sources : `base/`, `components/`, `pages/`, `moodle/`, `local/`, `payment/`), compilées dans `style/ecousp.css` par `npm run build:css` ; jetons dans `tailwind.config.js` à la racine du dépôt |
+| Variables Bootstrap des pages de Moodle | `scss/pre.scss` (même bleu et même police pour l'administration, l'éditeur, les quiz) |
 | Réglages | `settings.php` (photo d'accueil, partenaires) |
 | Images et police | `pix/` (logo INSP, photo d'accueil, voir `pix/CREDITS.md`), police Inter (licence OFL) |
 
 L'installation du thème le règle comme thème du site.
+
+La feuille `style/ecousp.css` porte aussi les styles des écrans de `local_ecousp` et de `paygw_ecousp`, qui n'ont plus de `styles.css` : ces plugins s'affichent avec le thème e-COUSP. Choix techniques : Tailwind 3 (sa sortie n'est pas dans des « cascade layers », que les styles de Boost écraseraient, et ses couleurs restent lisibles par les anciens navigateurs Android), préfixe `tw-` pour ne pas entrer en collision avec les classes de Bootstrap (`.collapse`, `.container`...), « preflight » coupé pour laisser les pages de Moodle intactes.
 
 ### `paygw_ecousp`
 

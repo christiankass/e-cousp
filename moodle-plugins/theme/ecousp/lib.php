@@ -39,7 +39,8 @@ function theme_ecousp_boost_layouts(): array {
 }
 
 /**
- * Variables set before Bootstrap and Boost: COUSP colours and a system font stack.
+ * Variables set before Bootstrap and Boost: COUSP colours and fonts, so that Moodle's own
+ * pages (administration, editor, quiz, dialogues), which keep Bootstrap, use the same blue.
  *
  * @param theme_config $theme
  * @return string
@@ -50,15 +51,15 @@ function theme_ecousp_get_pre_scss($theme): string {
 }
 
 /**
- * Boost's default preset followed by the COUSP styles.
+ * Boost's default preset. The e-COUSP styles are written with Tailwind CSS (tailwind/) and
+ * compiled into style/ecousp.css, loaded after Boost by $THEME->sheets (config.php).
  *
  * @param theme_config $theme
  * @return string
  */
 function theme_ecousp_get_main_scss_content($theme): string {
     global $CFG;
-    return file_get_contents($CFG->dirroot . '/theme/boost/scss/preset/default.scss')
-        . "\n" . file_get_contents($CFG->dirroot . '/theme/ecousp/scss/post.scss');
+    return file_get_contents($CFG->dirroot . '/theme/boost/scss/preset/default.scss');
 }
 
 /**

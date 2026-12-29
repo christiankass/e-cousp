@@ -1,0 +1,147 @@
+/* Carte de formation (catalogue, accueil, Mon espace), couvertures générées et badges. */
+
+/* Course card: flat, image on top, text below without a box. */
+.ecousp-card {
+  @apply tw-flex tw-flex-col tw-relative tw-h-full;
+}
+.ecousp-card:hover .ecousp-card-image,
+.ecousp-card:has(:focus-visible) .ecousp-card-image {
+  @apply tw-shadow-card;
+}
+.ecousp-card:hover .ecousp-card-title a {
+  @apply tw-text-primary;
+}
+.ecousp-card-image {
+  @apply tw-aspect-[16_/_10] tw-relative tw-flex tw-items-center tw-justify-center tw-overflow-hidden tw-transition-shadow tw-duration-200 tw-ease-[ease] tw-rounded-[0.875rem] motion-reduce:tw-transition-none;
+}
+.ecousp-card-image img {
+  @apply tw-w-full tw-h-full tw-object-cover;
+}
+
+/* Generated covers until a course image is uploaded: a soft tint per theme. */
+.ecousp-cover-1 {
+  background:
+    radial-gradient(circle at 92% 8%, rgba(255, 255, 255, 0.7) 0 16%, transparent 16.5%),
+    radial-gradient(circle at 4% 100%, rgba(255, 255, 255, 0.55) 0 24%, transparent 24.5%), #dce7fb;
+}
+.ecousp-cover-1 .ecousp-cover-icon svg {
+  @apply tw-fill-primary;
+}
+.ecousp-cover-2 {
+  background:
+    radial-gradient(circle at 92% 8%, rgba(255, 255, 255, 0.7) 0 16%, transparent 16.5%),
+    radial-gradient(circle at 4% 100%, rgba(255, 255, 255, 0.55) 0 24%, transparent 24.5%), #d3f0df;
+}
+.ecousp-cover-2 .ecousp-cover-icon svg {
+  @apply tw-fill-success;
+}
+.ecousp-cover-3 {
+  background:
+    radial-gradient(circle at 92% 8%, rgba(255, 255, 255, 0.7) 0 16%, transparent 16.5%),
+    radial-gradient(circle at 4% 100%, rgba(255, 255, 255, 0.55) 0 24%, transparent 24.5%), #fbdcd8;
+}
+.ecousp-cover-3 .ecousp-cover-icon svg {
+  @apply tw-fill-danger;
+}
+.ecousp-cover-4 {
+  background:
+    radial-gradient(circle at 92% 8%, rgba(255, 255, 255, 0.7) 0 16%, transparent 16.5%),
+    radial-gradient(circle at 4% 100%, rgba(255, 255, 255, 0.55) 0 24%, transparent 24.5%), #eaecf0;
+}
+.ecousp-cover-4 .ecousp-cover-icon svg {
+  @apply tw-fill-body;
+}
+.ecousp-cover-5 {
+  background:
+    radial-gradient(circle at 92% 8%, rgba(255, 255, 255, 0.7) 0 16%, transparent 16.5%),
+    radial-gradient(circle at 4% 100%, rgba(255, 255, 255, 0.55) 0 24%, transparent 24.5%), #cfefea;
+}
+.ecousp-cover-5 .ecousp-cover-icon svg {
+  @apply tw-fill-[#107569];
+}
+.ecousp-cover-6 {
+  background:
+    radial-gradient(circle at 92% 8%, rgba(255, 255, 255, 0.7) 0 16%, transparent 16.5%),
+    radial-gradient(circle at 4% 100%, rgba(255, 255, 255, 0.55) 0 24%, transparent 24.5%), #fce3cc;
+}
+.ecousp-cover-6 .ecousp-cover-icon svg {
+  @apply tw-fill-[#B93815];
+}
+.ecousp-cover-icon {
+  @apply tw-w-[3.75rem] tw-h-[3.75rem] tw-bg-white tw-shadow-[0_6px_16px_rgba(16,24,40,0.1)] tw-flex tw-items-center tw-justify-center tw-rounded-2xl;
+}
+.ecousp-cover-icon svg {
+  @apply tw-w-7 tw-h-7;
+}
+.ecousp-card-flag {
+  @apply tw-text-primary tw-font-semibold tw-ml-2;
+}
+.ecousp-card-body {
+  @apply tw-flex tw-flex-col tw-gap-[0.35rem] tw-flex-1 tw-pt-[0.9rem] tw-pb-0 tw-px-[0.1rem];
+}
+.ecousp-card-theme {
+  @apply tw-text-meta tw-text-muted tw-m-0;
+}
+.ecousp-card-title {
+  @apply tw-text-intro tw-font-bold tw-leading-[1.35] tw-tracking-[-0.01em] tw-m-0;
+}
+.ecousp-card-title a {
+  @apply tw-text-ink tw-no-underline after:tw-content-[""] after:tw-absolute after:tw-inset-0;
+  /* Whole card is clickable. */
+}
+.ecousp-card-meta {
+  @apply tw-text-meta tw-text-muted tw-m-0;
+}
+.ecousp-card-foot {
+  @apply tw-text-meta tw-text-muted tw-flex tw-flex-wrap tw-gap-[0.25rem_0.9rem] tw-mt-auto tw-mb-0 tw-mx-0 tw-pt-[0.35rem];
+}
+.ecousp-card-foot .ecousp-badge {
+  @apply tw-bg-transparent tw-font-medium tw-text-muted tw-p-0 tw-rounded-none;
+}
+.ecousp-card-foot .ecousp-badge-free {
+  @apply tw-text-success tw-font-bold;
+}
+.ecousp-card-foot .ecousp-badge-paid,
+.ecousp-card-foot .ecousp-badge-mixed {
+  @apply tw-text-warning tw-font-bold;
+}
+.ecousp-card-foot .ecousp-badge-private {
+  @apply tw-text-ink tw-font-bold;
+}
+.ecousp-badges {
+  @apply tw-flex tw-flex-wrap tw-gap-[0.4rem];
+}
+.ecousp-badge {
+  @apply tw-text-xs tw-font-semibold tw-bg-mist tw-text-body tw-px-[0.65rem] tw-py-1 tw-rounded-[999px];
+}
+.ecousp-badge-free {
+  @apply tw-bg-success-soft tw-text-success;
+}
+.ecousp-badge-private {
+  @apply tw-bg-mist tw-text-ink;
+}
+.ecousp-badge-paid,
+.ecousp-badge-mixed {
+  @apply tw-bg-warning-soft tw-text-warning;
+}
+
+/* Course cards: the image rises and zooms gently. */
+.ecousp-card-image {
+  transition:
+    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ecousp-card-image img {
+  @apply tw-transition-transform tw-duration-[0.6s] tw-ease-[cubic-bezier(0.16,1,0.3,1)];
+}
+.ecousp-card:hover .ecousp-card-image,
+.ecousp-card:has(:focus-visible) .ecousp-card-image {
+  @apply tw--translate-y-1 tw-shadow-[0_18px_36px_-12px_rgba(11,42,91,0.28)];
+}
+.ecousp-card:hover .ecousp-card-image img,
+.ecousp-card:has(:focus-visible) .ecousp-card-image img {
+  @apply tw-scale-105;
+}
+.ecousp-card-title a {
+  @apply tw-transition-[color] tw-duration-200 tw-ease-[ease];
+}

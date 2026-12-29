@@ -1,0 +1,114 @@
+/* Fiche d'une formation : bandeau, carte d'inscription, programme, formateurs, progression. */
+
+.ecousp-course-buy .ecousp-cover-icon {
+  @apply tw-w-20 tw-h-20;
+}
+.ecousp-course-buy .ecousp-cover-icon svg {
+  @apply tw-w-[2.4rem] tw-h-[2.4rem];
+}
+
+/* Course presentation page: light header band, sticky enrolment card. */
+.ecousp-course-hero {
+  @apply tw-bg-soft tw-border tw-flex tw-flex-wrap tw-gap-10 tw-items-start tw-p-10 tw-rounded-3xl tw-border-solid tw-border-line;
+}
+.ecousp-course-hero h1 {
+  @apply tw-text-[clamp(1.8rem,3.5vw,2.6rem)] tw-font-extrabold tw-leading-[1.12] tw-tracking-[-0.03em] tw-mt-2 tw-mb-4 tw-mx-0;
+}
+.ecousp-course-hero .ecousp-eyebrow {
+  @apply tw-m-0;
+}
+.ecousp-course-hero .ecousp-hero-lead {
+  @apply tw-mb-5;
+}
+.ecousp-course-hero-text {
+  @apply tw-flex-[1_1_26rem] tw-min-w-0;
+}
+.ecousp-course-facts {
+  @apply tw-flex tw-flex-wrap tw-gap-[0.5rem_1.5rem] tw-text-muted tw-text-[0.9375rem] tw-mt-5 tw-mb-0 tw-mx-0;
+}
+.ecousp-course-buy {
+  @apply tw-flex-[0_1_21rem] tw-bg-white tw-border tw-overflow-hidden tw-shadow-card tw-rounded-[1.25rem] tw-border-solid tw-border-line;
+}
+.ecousp-course-buy .ecousp-card-image {
+  @apply tw-rounded-none;
+}
+.ecousp-course-buy .btn-lg {
+  @apply tw-font-bold;
+}
+.ecousp-course-buy-body {
+  @apply tw-p-5;
+}
+.ecousp-includes {
+  @apply tw-text-[0.9375rem] tw-text-body tw-m-0 tw-p-0;
+  list-style: none;
+}
+.ecousp-includes li {
+  @apply tw-relative tw-pl-[1.6rem] tw-pr-0 tw-py-[0.3rem] before:tw-content-[""] before:tw-absolute before:tw-w-[0.9rem] before:tw-h-2 before:tw--rotate-45 before:tw-border-l-2 before:tw-border-l-success before:tw-border-b-2 before:tw-border-b-success before:tw-left-[0.1rem] before:tw-top-[0.6rem];
+}
+.ecousp-includes li::before {
+  border-left-style: solid;
+  border-bottom-style: solid;
+}
+.ecousp-course-content {
+  @apply tw-max-w-[48rem] tw-mt-10;
+}
+.ecousp-panel {
+  @apply tw-mb-10;
+}
+.ecousp-panel h2 {
+  @apply tw-text-[1.5rem] tw-font-extrabold tw-mb-4;
+}
+.ecousp-programme {
+  @apply tw-border tw-overflow-hidden tw-m-0 tw-p-0 tw-rounded-2xl tw-border-solid tw-border-line;
+  list-style: none;
+}
+.ecousp-programme li {
+  @apply tw-flex tw-items-center tw-gap-4 tw-px-5 tw-py-4 tw-border-t-line tw-border-t first:tw-border-t-0;
+  border-top-style: solid;
+}
+.ecousp-programme-number {
+  @apply tw-flex-[0_0_2rem] tw-h-8 tw-bg-tint tw-text-primary tw-font-extrabold tw-flex tw-items-center tw-justify-center tw-rounded-[0.6rem];
+}
+.ecousp-programme-name {
+  @apply tw-flex-1 tw-font-semibold tw-text-ink;
+}
+.ecousp-programme-count {
+  @apply tw-text-muted tw-text-sm tw-whitespace-nowrap;
+}
+.ecousp-trainers {
+  @apply tw-flex tw-flex-wrap tw-gap-6 tw-m-0 tw-p-0;
+  list-style: none;
+}
+.ecousp-trainers li {
+  @apply tw-flex tw-gap-3 tw-items-center tw-text-muted;
+}
+.ecousp-trainers strong {
+  @apply tw-text-ink;
+}
+.ecousp-avatar {
+  @apply tw-w-12 tw-h-12 tw-rounded-[50%];
+  background: #eef4ff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230A58CA'%3E%3Ccircle cx='12' cy='9' r='4'/%3E%3Cpath d='M4 21c0-4 4-6 8-6s8 2 8 6z'/%3E%3C/svg%3E")
+    center / 60% no-repeat;
+}
+.ecousp-progress {
+  @apply tw-block tw-h-1.5 tw-bg-line tw-overflow-hidden tw-rounded-[999px];
+}
+.ecousp-progress span {
+  @apply tw-block tw-h-full tw-bg-primary tw-rounded-[999px];
+}
+@media (max-width: 767.98px) {
+  .ecousp-banner,
+  .ecousp-course-hero {
+    @apply tw-px-5 tw-py-7 tw-rounded-[1.25rem];
+  }
+}
+
+/* Course presentation page and "Mon espace": the same colour wash as the home hero. */
+.ecousp-course-hero {
+  @apply tw-border-0;
+  background:
+    radial-gradient(36rem 22rem at 0% 0%, rgba(26, 111, 232, 0.12), transparent 70%),
+    radial-gradient(30rem 22rem at 100% 100%, rgba(18, 164, 192, 0.14), transparent 70%), #f9fafb;
+  @apply tw-animate-pop;
+}

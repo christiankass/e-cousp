@@ -1,0 +1,215 @@
+/* Connexion, mot de passe oublié et confirmation : page colorée, carte blanche, panneau en dégradé. */
+
+#page-login-index,
+#page-login-signup,
+#page-login-forgot_password {
+  @apply tw-bg-soft;
+}
+#page-login-index .login-container,
+#page-login-signup .login-container,
+#page-login-forgot_password .login-container {
+  @apply tw-border tw-shadow-card tw-rounded-[1.25rem] tw-border-solid tw-border-line;
+}
+#page-login-index .login-logo img,
+#page-login-signup .login-logo img,
+#page-login-forgot_password .login-logo img {
+  @apply tw-max-h-[120px];
+}
+#page-login-index,
+#page-login-signup,
+#page-login-forgot_password {
+  /* Account creation is the main way in for new learners: make it stand out. */
+}
+#page-login-index .login-signup .btn-secondary,
+#page-login-signup .login-signup .btn-secondary,
+#page-login-forgot_password .login-signup .btn-secondary {
+  @apply tw-text-white tw-bg-primary tw-border-primary;
+}
+#page-login-index .login-signup .btn-secondary:hover,
+#page-login-signup .login-signup .btn-secondary:hover,
+#page-login-forgot_password .login-signup .btn-secondary:hover {
+  @apply tw-text-white tw-bg-primary-dark tw-border-primary-dark;
+}
+
+/* Sign-in, account creation and password reset: a coloured page, the form in a */
+/* white card that arrives with a small pop, and a gradient presentation panel. */
+#page-login-index,
+#page-login-signup,
+#page-login-forgot_password,
+#page-login-confirm {
+  background:
+    radial-gradient(50rem 36rem at 0% 0%, rgba(26, 111, 232, 0.16), transparent 70%),
+    radial-gradient(44rem 34rem at 100% 100%, rgba(18, 164, 192, 0.18), transparent 70%),
+    radial-gradient(24rem 18rem at 85% 10%, rgba(242, 194, 0, 0.1), transparent 70%), #f4f7fc;
+}
+#page-login-index .login-container,
+#page-login-signup .login-container,
+#page-login-forgot_password .login-container,
+#page-login-confirm .login-container {
+  @apply tw-shadow-[0_30px_60px_-20px_rgba(11,42,91,0.3),0_8px_16px_-8px_rgba(11,42,91,0.12)] tw-border-transparent;
+  @apply tw-animate-pop;
+}
+#page-login-index .login-wrapper {
+  @apply tw-items-center;
+}
+#page-login-index .login-container {
+  @apply !tw-w-auto tw-max-w-[60rem] tw-overflow-hidden tw-p-0 tw-rounded-3xl;
+}
+.ecousp-login-page {
+  @apply tw-grid tw-grid-cols-[minmax(0,5fr)_minmax(0,6fr)] tw-text-left;
+}
+.ecousp-signup-aside,
+.ecousp-login-aside {
+  @apply tw-relative tw-overflow-hidden tw-isolate tw-text-white tw-border-r-0;
+  background: linear-gradient(135deg, #1a6fe8 0%, #0a58ca 45%, #0b2a5b 100%);
+}
+.ecousp-signup-aside .ecousp-signup-kicker,
+.ecousp-signup-aside .ecousp-signup-kicker span,
+.ecousp-signup-aside .ecousp-signup-pitch,
+.ecousp-signup-aside .ecousp-signup-login,
+.ecousp-login-aside .ecousp-signup-kicker,
+.ecousp-login-aside .ecousp-signup-kicker span,
+.ecousp-login-aside .ecousp-signup-pitch,
+.ecousp-login-aside .ecousp-signup-login {
+  @apply tw-text-white;
+}
+.ecousp-signup-aside .ecousp-signup-benefits li,
+.ecousp-login-aside .ecousp-signup-benefits li {
+  @apply tw-text-primary-soft;
+}
+.ecousp-signup-aside .ecousp-signup-benefits li::before,
+.ecousp-login-aside .ecousp-signup-benefits li::before {
+  @apply tw-bg-[rgba(255,255,255,0.18)];
+}
+.ecousp-signup-aside .ecousp-signup-login a,
+.ecousp-login-aside .ecousp-signup-login a {
+  @apply tw-text-white tw-underline tw-underline-offset-[0.2em];
+}
+
+/* Two soft glows drift slowly behind the panel text. */
+.ecousp-signup-aside::before,
+.ecousp-signup-aside::after,
+.ecousp-login-glow {
+  @apply tw-content-[""] tw-absolute tw-z-[-1] tw-pointer-events-none tw-rounded-[50%];
+  @apply tw-animate-drift;
+}
+.ecousp-signup-aside::before,
+.ecousp-login-glow-1 {
+  @apply tw-w-[26rem] tw-h-[26rem] tw--right-40 tw--top-40;
+  background: radial-gradient(circle, rgba(18, 164, 192, 0.55), rgba(18, 164, 192, 0) 70%);
+}
+.ecousp-signup-aside::after,
+.ecousp-login-glow-2 {
+  @apply tw-w-80 tw-h-80 tw--left-32 tw--bottom-32;
+  background: radial-gradient(circle, rgba(242, 194, 0, 0.3), rgba(242, 194, 0, 0) 70%);
+  @apply [animation-duration:18s];
+  @apply [animation-direction:reverse];
+}
+.ecousp-login-aside {
+  @apply tw-flex tw-px-10 tw-py-12;
+}
+.ecousp-login-aside-inner {
+  @apply tw-flex tw-flex-col tw-justify-center;
+}
+.ecousp-login-aside-inner > * {
+  @apply tw-animate-rise;
+}
+.ecousp-login-aside-inner > :nth-child(2) {
+  @apply [animation-delay:.1s];
+}
+.ecousp-login-aside-inner > :nth-child(3) {
+  @apply [animation-delay:.2s];
+}
+.ecousp-login-aside-inner > :nth-child(4) {
+  @apply [animation-delay:.3s];
+}
+.ecousp-login-logo {
+  @apply tw-w-[5.5rem] tw-h-auto tw-bg-white tw-shadow-[0_12px_24px_-10px_rgba(0,0,0,0.35)] tw-mb-6 tw-p-[0.4rem] tw-rounded-[0.875rem];
+}
+.ecousp-login-kicker {
+  @apply tw-font-bold tw-text-white tw-mb-2;
+}
+.ecousp-login-pitch {
+  @apply tw-text-white tw-text-[1.625rem] tw-leading-tight tw-tracking-[-0.01em] tw-mb-7;
+}
+.ecousp-login-benefits {
+  @apply tw-m-0 tw-p-0;
+  list-style: none;
+}
+.ecousp-login-benefits li {
+  @apply tw-relative tw-text-primary-soft tw-mb-4 tw-pl-8 before:tw-content-[""] before:tw-absolute before:tw-w-5 before:tw-h-5 before:tw-rounded-[50%] before:tw-left-0 before:tw-top-[0.1rem];
+}
+.ecousp-login-benefits li::before {
+  background: rgba(255, 255, 255, 0.18)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 10.5l3 3 6-7'/%3E%3C/svg%3E")
+    center / 100% no-repeat;
+}
+.ecousp-login-main {
+  @apply tw-pt-12 tw-pb-8 tw-px-11;
+}
+.ecousp-login-main .login-heading {
+  @apply tw-text-[1.875rem] tw-mb-[0.35rem];
+}
+.ecousp-login-main .form-label {
+  @apply tw-font-semibold tw-text-sm tw-text-body tw-mb-[0.35rem];
+}
+.ecousp-login-main .form-control-lg {
+  @apply tw-text-base tw-rounded focus:tw-shadow-[0_0_0_4px_rgba(10,88,202,0.15)] focus:tw-border-primary;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.ecousp-login-main .login-form {
+  @apply tw-mt-6;
+}
+.ecousp-login-main #loginbtn {
+  @apply tw-w-full;
+}
+.ecousp-login-main .login-form-forgotpassword {
+  @apply tw-text-center tw-text-[0.9375rem];
+}
+.ecousp-login-main .login-divider {
+  @apply tw-mx-0 tw-my-5 tw-border-t-line tw-border-t;
+  border-top-style: solid;
+}
+.ecousp-login-main h2.login-heading {
+  @apply tw-text-base tw-font-semibold tw-text-body tw-mb-[0.6rem];
+}
+.ecousp-login-main {
+  /* Guest access and cookie notice: quiet grey buttons, the blue stays for signing in. */
+}
+.ecousp-login-main .btn-secondary {
+  @apply tw-bg-mist tw-text-body tw-border-mist hover:tw-bg-line hover:tw-text-ink hover:tw-border-line;
+}
+.ecousp-login-intro {
+  @apply tw-text-muted tw-m-0;
+}
+.ecousp-login-signup {
+  @apply tw-flex tw-flex-wrap tw-items-center tw-justify-between tw-gap-3;
+}
+.ecousp-login-signup p {
+  @apply tw-text-muted tw-m-0;
+}
+@media (max-width: 991.98px) {
+  #page-login-index .login-container {
+    @apply tw-max-w-lg;
+  }
+  .ecousp-login-page {
+    @apply tw-grid-cols-[1fr];
+  }
+  .ecousp-login-aside {
+    @apply tw-px-6 tw-py-7;
+  }
+  .ecousp-login-logo {
+    @apply tw-w-14 tw-mb-4;
+  }
+  .ecousp-login-pitch {
+    @apply tw-text-[1.25rem] tw-mb-0;
+  }
+  .ecousp-login-benefits {
+    @apply tw-hidden;
+  }
+  .ecousp-login-main {
+    @apply tw-px-6 tw-py-7;
+  }
+}

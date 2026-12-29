@@ -1,6 +1,6 @@
 # Design System — e‑COUSP RDC
 
-Ce document fixe les règles visuelles de la plateforme. Toute nouvelle page (certificats, paiements, tableaux de bord) les suit. Les valeurs sont celles du thème `theme_ecousp` (`scss/pre.scss` et `scss/post.scss`). L'aperçu visuel est dans [`design-preview.html`](design-preview.html).
+Ce document fixe les règles visuelles de la plateforme. Toute nouvelle page (certificats, paiements, tableaux de bord) les suit. Les valeurs sont les jetons Tailwind CSS de [`tailwind.config.js`](../tailwind.config.js) ; les composants sont dans `moodle-plugins/theme/ecousp/tailwind/`. L'aperçu visuel est dans [`design-preview.html`](design-preview.html).
 
 ## Product Context
 - **Quoi** : plateforme de formation en ligne (Moodle 4.5) du Centre des opérations d'urgence de santé publique de la RDC, rattaché à l'INSP.
@@ -54,8 +54,15 @@ Ce document fixe les règles visuelles de la plateforme. Toute nouvelle page (ce
 - **Duration** : 200 ms pour les survols, 600 à 1000 ms pour les entrées.
 - `prefers-reduced-motion` coupe toutes les animations et transitions ; sans JavaScript, rien n'est masqué.
 
+## Implémentation : Tailwind CSS
+- **Outil** : Tailwind CSS 3, utilitaires préfixés `tw-` (`tw-text-primary`, `tw-rounded-md`, `md:tw-grid-cols-2`). Pas de Bootstrap ni de Materialize pour les écrans e-COUSP ; Bootstrap reste seulement sous les pages internes de Moodle.
+- **Jetons** (`tailwind.config.js`) : palette fermée (`primary`, `primary-dark`, `tint`, `navy`, `cyan`, `flag`, `ink`, `body`, `muted`, `subtle`, `field`, `line`, `mist`, `soft`, `success`, `warning`, `danger`), échelle typographique (`xs` à `3xl`), rayons (`sm` 8 px, défaut 10 px, `md` 16 px, `lg` 24 px), ombres (`xs`, `card`, `blue`), dégradé `bg-ecousp-gradient`, easing `ease-out`, animations `rise`, `pop`, `drift`, `flow`, `float`. Une couleur absente de la palette n'existe pas en utilitaire : c'est voulu.
+- **Points de rupture** : ceux de Bootstrap 4, pour basculer en même temps que Moodle : `sm` 576, `md` 768, `lg` 992, `xl` 1200 px.
+- **Composants** : une classe `ecousp-*` par composant réutilisable (carte de formation, badge, panneau, bouton, barre du haut...), écrite avec `@apply` dans un fichier par composant ou par page. Les gabarits Mustache utilisent ces classes, et des utilitaires `tw-` pour la mise en page ponctuelle.
+- **Compilation** : `npm run build:css` produit `theme/ecousp/style/ecousp.css`, versionnée et vérifiée par le CI.
+
 ## Règles pour les nouvelles pages
-- Partir des variables `$ecousp-*` de `pre.scss`, jamais d'une couleur en dur.
+- Partir des jetons de `tailwind.config.js` (utilitaires `tw-` ou `@apply`), jamais d'une couleur en dur.
 - Un seul bouton principal (bleu plein) par écran ; les autres sont secondaires (contour) ou en lien.
 - Tester chaque écran à 360 px de large.
 - Pas de dégradé violet, pas de grille de 3 icônes dans des ronds colorés, pas de photo de banque d'images générique.
@@ -72,3 +79,4 @@ Ce document fixe les règles visuelles de la plateforme. Toute nouvelle page (ce
 | 2026-11-10 | Création de ce document | Skill /design — formaliser le système existant avant certificats et paiements. |
 | 2026-11-23 | Certificats et page de vérification | PDF blanc, Inter, liseré bleu et jaune du drapeau comme seule décoration ; page de vérification en résultat + formulaire, un seul bouton principal. |
 | 2026-12-24 | Couleur et mouvement | L'utilisateur voulait une application plus vivante : page de connexion en deux panneaux (dégradé bleu + formulaire), dégradés et halos en fond, animations d'entrée, de survol et au défilement, toujours sans bordure colorée ni contour au clic. |
+| 2026-12-25 | Passage à Tailwind CSS | Demande du COUSP : Tailwind exclusivement pour le style, composants réutilisables, architecture CSS propre, sans Bootstrap ni Materialize. Rendu inchangé (comparé capture par capture) ; tableaux de bord ramenés à la palette (dégradé e-COUSP, plus de couleurs hors palette). |

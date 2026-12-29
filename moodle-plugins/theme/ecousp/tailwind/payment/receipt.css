@@ -1,0 +1,34 @@
+/* Paiement : reçu imprimable. */
+
+/* Receipt. */
+.paygw-ecousp-receipt {
+  @apply tw-max-w-prose;
+}
+.paygw-ecousp-receipt-head {
+  @apply tw-flex tw-items-center tw-gap-4 tw-mb-6 tw-pb-5 tw-border-b-line tw-border-b;
+  border-bottom-style: solid;
+}
+.paygw-ecousp-receipt-head .paygw-ecousp-status {
+  @apply tw-ml-auto;
+}
+.paygw-ecousp-receipt-logo {
+  @apply tw-h-14 tw-w-auto;
+}
+.paygw-ecousp-receipt-issuer {
+  @apply tw-font-bold tw-text-ink tw-whitespace-pre-line tw-text-sm tw-m-0;
+}
+.paygw-ecousp-receipt-site {
+  @apply tw-text-muted tw-text-meta tw-m-0;
+}
+.paygw-ecousp-receipt-title {
+  @apply tw-text-lg tw-font-bold tw-text-ink tw-mt-0 tw-mb-1 tw-mx-0;
+}
+.paygw-ecousp-receipt-test {
+  @apply tw-text-warning tw-bg-warning-soft tw-text-sm tw-font-semibold tw-px-3 tw-py-2 tw-rounded-sm;
+}
+.paygw-ecousp-receipt-foot {
+  @apply tw-flex tw-justify-between tw-items-center tw-gap-4 tw-text-meta tw-text-muted;
+}
+.paygw-ecousp-receipt-foot p {
+  @apply tw-m-0;
+}

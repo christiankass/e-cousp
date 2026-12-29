@@ -1,0 +1,64 @@
+/* Certificats : « Mes certificats » dans Mon espace et registre (local/ecousp/certificates.php). */
+
+/* "My certificates" in My space. */
+.ecousp-cert-list {
+  @apply tw-m-0 tw-p-0 tw-border-t-line tw-border-t;
+  list-style: none;
+  border-top-style: solid;
+}
+.ecousp-cert-item {
+  @apply tw-grid tw-grid-cols-[6rem_minmax(0,1fr)_auto] tw-gap-5 tw-items-center tw-px-0 tw-py-4 tw-border-b-line tw-border-b;
+  border-bottom-style: solid;
+}
+.ecousp-cert-thumb {
+  @apply tw-w-24 tw-aspect-[16_/_10] tw-overflow-hidden tw-bg-tint tw-rounded-sm;
+}
+.ecousp-cert-thumb img {
+  @apply tw-w-full tw-h-full tw-object-cover;
+}
+.ecousp-cert-body h3 {
+  @apply tw-text-base tw-font-bold tw-text-ink tw-mt-0 tw-mb-1 tw-mx-0;
+}
+.ecousp-cert-meta {
+  @apply tw-text-sm tw-text-muted tw-mt-0 tw-mb-1 tw-mx-0;
+}
+.ecousp-cert-meta span {
+  @apply tw-tabular-nums tw-ml-3;
+}
+.ecousp-cert-links {
+  @apply tw-text-sm tw-m-0;
+}
+.ecousp-cert-links a + a {
+  @apply tw-ml-4;
+}
+.ecousp-cert-cta .btn .icon {
+  @apply tw-mr-1.5;
+}
+@media (max-width: 575.98px) {
+  .ecousp-cert-item {
+    @apply tw-grid-cols-[4.5rem_minmax(0,1fr)];
+  }
+  .ecousp-cert-thumb {
+    @apply tw-w-[4.5rem];
+  }
+  .ecousp-cert-cta {
+    @apply tw-col-span-full;
+  }
+  .ecousp-cert-cta .btn {
+    @apply tw-w-full;
+  }
+}
+
+/* Certificate register (local/ecousp/certificates.php). */
+.ecousp-cert-revoke {
+  @apply tw-inline-flex tw-gap-1 tw-mt-1;
+}
+.ecousp-cert-revoke .form-control {
+  @apply tw-w-44;
+}
+.ecousp-cert-table code {
+  @apply tw-whitespace-nowrap tw-text-ink;
+}
+.ecousp-cert-table td:last-child a {
+  @apply tw-mr-3;
+}

@@ -1,0 +1,97 @@
+/* Focus : aucun cadre après un clic ou un toucher (demande du COUSP) ; au clavier, un anneau discret. */
+
+/* Focus: no blue frame or halo after a mouse click or a tap, anywhere on the site. */
+/* Boost and Bootstrap draw one on :focus; we cancel it when the browser says the */
+/* focus does not need to be shown (:focus-visible is false after a click). */
+/* Keyboard users (Tab key) still get one discreet ring, below. Text fields keep */
+/* their own focus style, because browsers always treat them as focus-visible. */
+:focus:not(:focus-visible),
+.focus:not(:focus-visible) {
+  outline: 0 !important;
+}
+a:focus:not(:focus-visible),
+a.focus:not(:focus-visible),
+button:focus:not(:focus-visible),
+button.focus:not(:focus-visible),
+summary:focus:not(:focus-visible),
+summary.focus:not(:focus-visible),
+[role='button']:focus:not(:focus-visible),
+[role='button'].focus:not(:focus-visible),
+[role='tab']:focus:not(:focus-visible),
+[role='tab'].focus:not(:focus-visible),
+[role='menuitem']:focus:not(:focus-visible),
+[role='menuitem'].focus:not(:focus-visible),
+[role='treeitem']:focus:not(:focus-visible),
+[role='treeitem'].focus:not(:focus-visible),
+[tabindex]:focus:not(:focus-visible),
+[tabindex].focus:not(:focus-visible),
+.btn:focus:not(:focus-visible),
+.btn.focus:not(:focus-visible),
+.nav-link:focus:not(:focus-visible),
+.nav-link.focus:not(:focus-visible),
+.dropdown-item:focus:not(:focus-visible),
+.dropdown-item.focus:not(:focus-visible),
+.list-group-item-action:focus:not(:focus-visible),
+.list-group-item-action.focus:not(:focus-visible),
+.aabtn:focus:not(:focus-visible),
+.aabtn.focus:not(:focus-visible),
+.aalink:focus:not(:focus-visible),
+.aalink.focus:not(:focus-visible),
+input[type='checkbox']:focus:not(:focus-visible),
+input[type='checkbox'].focus:not(:focus-visible),
+input[type='radio']:focus:not(:focus-visible),
+input[type='radio'].focus:not(:focus-visible),
+input[type='file']:focus:not(:focus-visible),
+input[type='file'].focus:not(:focus-visible),
+input[type='image']:focus:not(:focus-visible),
+input[type='image'].focus:not(:focus-visible),
+input[type='submit']:focus:not(:focus-visible),
+input[type='submit'].focus:not(:focus-visible),
+input[type='button']:focus:not(:focus-visible),
+input[type='button'].focus:not(:focus-visible),
+.custom-control-input:focus:not(:focus-visible),
+.custom-control-input.focus:not(:focus-visible),
+.form-check-input:focus:not(:focus-visible),
+.form-check-input.focus:not(:focus-visible) {
+  @apply !tw-shadow-none;
+}
+
+/* Boost also tints plain links (light blue background, dark text) on :focus. */
+.aalink:focus:not(:focus-visible),
+#page-footer a:not([class]):focus:not(:focus-visible),
+.arrow_link:focus:not(:focus-visible),
+a:not([class]):focus:not(:focus-visible),
+.activityinstance > a:focus:not(:focus-visible) {
+  @apply tw-text-primary tw-bg-transparent;
+}
+
+/* Top menu tabs: Boost greys the tab on :focus; after a click it stays grey. */
+.moremenu .nav-link:not(.active):not(:focus-visible) {
+  @apply focus:tw-bg-transparent;
+}
+.custom-control-input:focus:not(:focus-visible) ~ .custom-control-label::before {
+  @apply tw-shadow-none;
+}
+
+/* Keyboard navigation only: one discreet ring, the same everywhere. */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[role='button']:focus-visible,
+[role='tab']:focus-visible,
+[role='menuitem']:focus-visible,
+.btn:focus-visible,
+.nav-link:focus-visible,
+.dropdown-item:focus-visible {
+  @apply tw-outline-offset-2 !tw-shadow-none;
+  outline: 2px solid rgba(10, 88, 202, 0.55) !important;
+}
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus-visible {
+  @apply tw-text-ink tw-bg-soft tw-border-field;
+}
+
+/* Inside the top menu the ring sits inside the tab, so it is not cut by the bar. */
+.moremenu .nav-link {
+  @apply focus-visible:tw--outline-offset-2;
+}

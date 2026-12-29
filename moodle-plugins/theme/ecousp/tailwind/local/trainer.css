@@ -1,0 +1,234 @@
+/* Espace formateur : devenir formateur, demandes, atelier de cours, apprenants et notes. */
+
+/* Trainer space: become a trainer, requests, course workshop, learners and grades. */
+.ecousp-builder-page {
+  @apply tw-max-w-6xl tw-text-body tw-mx-auto tw-my-0;
+}
+.ecousp-builder-page.ecousp-narrow {
+  @apply tw-max-w-[52rem];
+}
+.ecousp-builder-page .ecousp-lead {
+  @apply tw-text-intro tw-text-muted tw-max-w-[46rem];
+}
+.ecousp-muted {
+  @apply tw-text-subtle;
+}
+.ecousp-inline span + span {
+  @apply before:tw-content-[""] before:tw-inline-block before:tw-w-3;
+}
+.ecousp-steps {
+  @apply tw-mt-0 tw-mb-8 tw-mx-0 tw-pl-5;
+}
+.ecousp-steps li + li {
+  @apply tw-mt-[0.35rem];
+}
+.ecousp-panel {
+  @apply tw-bg-soft tw-p-7 tw-rounded-2xl;
+}
+.ecousp-panel h2 {
+  @apply tw-text-[1.25rem] tw-font-bold tw-text-ink;
+}
+.ecousp-facts {
+  @apply tw-grid tw-grid-cols-[minmax(10rem,max-content)_minmax(0,1fr)] tw-gap-[0.5rem_1.5rem] tw-mt-4 tw-mb-0 tw-mx-0;
+}
+.ecousp-facts dt {
+  @apply tw-font-semibold tw-text-muted;
+}
+.ecousp-facts dd {
+  @apply tw-text-ink tw-m-0;
+}
+.ecousp-count {
+  @apply tw-inline-block tw-min-w-7 tw-bg-tint tw-text-primary tw-text-sm tw-text-center tw-align-middle tw-px-2 tw-py-[0.1rem] tw-rounded-[999px];
+}
+
+/* Requests and trainers. */
+.ecousp-request-list,
+.ecousp-people,
+.ecousp-modules,
+.ecousp-activities,
+.ecousp-results {
+  @apply tw-m-0 tw-p-0;
+  list-style: none;
+}
+.ecousp-request {
+  @apply tw-bg-soft tw-p-6 tw-rounded-2xl;
+}
+.ecousp-request + .ecousp-request {
+  @apply tw-mt-4;
+}
+.ecousp-request-head {
+  @apply tw-flex tw-justify-between tw-gap-4 tw-flex-wrap;
+}
+.ecousp-request-head h3 {
+  @apply tw-text-[1.125rem] tw-font-bold tw-mt-0 tw-mb-1 tw-mx-0;
+}
+.ecousp-decision {
+  @apply tw-max-w-prose tw-mt-5;
+}
+.ecousp-decision label,
+.ecousp-grant label,
+.ecousp-revoke label {
+  @apply tw-font-semibold tw-text-sm tw-mb-[0.35rem];
+}
+.ecousp-decision-actions {
+  @apply tw-flex tw-gap-2 tw-mt-3;
+}
+.ecousp-people > li {
+  @apply tw-flex tw-justify-between tw-items-start tw-gap-4 tw-px-0 tw-py-[0.9rem] tw-border-b-line tw-border-b;
+  border-bottom-style: solid;
+}
+.ecousp-people > li > div {
+  @apply tw-flex tw-flex-col;
+}
+.ecousp-revoke summary {
+  @apply tw-text-danger tw-cursor-pointer tw-text-sm;
+}
+.ecousp-revoke {
+  @apply open:tw-min-w-72;
+}
+.ecousp-grant {
+  @apply tw-max-w-prose tw-mb-6;
+}
+.ecousp-grant-row {
+  @apply tw-flex tw-gap-2 tw-mb-[0.35rem];
+}
+
+/* Course workshop. */
+.ecousp-workshop-head {
+  @apply tw-flex tw-items-center tw-gap-6 tw-mb-6;
+}
+.ecousp-workshop-head .ecousp-teach-thumb {
+  @apply tw-flex-[0_0_10rem] tw-h-[6.25rem];
+}
+.ecousp-workshop-title h2 {
+  @apply tw-text-[1.5rem] tw-font-bold tw-text-ink tw-mt-1 tw-mb-2 tw-mx-0;
+}
+.ecousp-workshop-status {
+  @apply tw-flex tw-justify-between tw-items-center tw-gap-6 tw-flex-wrap tw-bg-soft tw-mb-8 tw-px-6 tw-py-5 tw-rounded-2xl;
+}
+.ecousp-workshop-status > div {
+  @apply tw-flex-[1_1_22rem];
+}
+.ecousp-reject {
+  @apply tw-text-danger tw-mt-2;
+}
+.ecousp-submit-form {
+  @apply tw-flex tw-gap-2 tw-flex-[1_1_26rem];
+}
+.ecousp-module {
+  @apply tw-border tw-px-6 tw-py-5 tw-rounded-2xl tw-border-solid tw-border-line;
+}
+.ecousp-module + .ecousp-module {
+  @apply tw-mt-4;
+}
+.ecousp-module-head {
+  @apply tw-flex tw-justify-between tw-gap-4;
+}
+.ecousp-module-head h3 {
+  @apply tw-text-[1.125rem] tw-font-bold tw-text-ink tw-m-0;
+}
+.ecousp-module-summary {
+  @apply tw-text-muted tw-text-[0.9375rem] tw-mt-[0.35rem];
+}
+.ecousp-module-summary p {
+  @apply last:tw-mb-0;
+}
+.ecousp-module-tools,
+.ecousp-activity-tools {
+  @apply tw-flex tw-gap-4 tw-text-sm tw-whitespace-nowrap;
+}
+.ecousp-activities {
+  @apply tw-mt-4;
+}
+.ecousp-activities > li {
+  @apply tw-grid tw-grid-cols-[8.5rem_minmax(0,1fr)_auto] tw-items-center tw-gap-4 tw-px-0 tw-py-[0.7rem] tw-border-t-line tw-border-t;
+  border-top-style: solid;
+}
+.ecousp-activity-kind {
+  @apply tw-inline-flex tw-items-center tw-gap-[0.4rem] tw-text-meta tw-font-semibold tw-text-muted;
+}
+.ecousp-activity-kind .ecousp-kind-icon {
+  @apply tw-w-5 tw-h-5;
+}
+.ecousp-activity-kind .icon {
+  @apply tw-text-primary tw-m-0;
+}
+.ecousp-activity-name a {
+  @apply tw-text-ink tw-font-semibold;
+}
+.ecousp-tag {
+  @apply tw-inline-block tw-bg-tint tw-text-primary tw-text-xs tw-font-semibold tw-ml-2 tw-px-2 tw-py-[0.05rem] tw-rounded-[999px];
+}
+.ecousp-module-empty {
+  @apply tw-mt-4 tw-mb-0 tw-mx-0;
+}
+.ecousp-add-row {
+  @apply tw-flex tw-flex-wrap tw-items-center tw-gap-2 tw-mt-4 tw-pt-4 tw-border-t-line tw-border-t;
+  border-top-style: solid;
+}
+.ecousp-add-row > span {
+  @apply tw-text-sm tw-font-semibold tw-text-muted tw-mr-1;
+}
+
+/* Learners and grades. */
+.ecousp-learners-stats {
+  @apply tw-mt-6 tw-mb-2 tw-mx-0;
+}
+.ecousp-learners-table th {
+  @apply tw-text-meta tw-font-semibold tw-text-muted tw-whitespace-nowrap;
+}
+.ecousp-learners-table td {
+  @apply tw-align-top tw-text-[0.9375rem];
+}
+.ecousp-progress {
+  @apply tw-w-28 tw-h-1.5 tw-bg-line tw-overflow-hidden tw-mt-2 tw-mb-[0.35rem] tw-mx-0 tw-rounded-[999px];
+}
+.ecousp-progress span {
+  @apply tw-block tw-h-full tw-bg-primary;
+}
+.ecousp-results li {
+  @apply tw-flex tw-justify-between tw-gap-3 tw-text-sm;
+}
+.ecousp-ok {
+  @apply tw-text-success tw-font-semibold;
+}
+.ecousp-ko {
+  @apply tw-text-danger;
+}
+.ecousp-learners-table .ecousp-grade-input {
+  @apply tw-w-20;
+}
+.ecousp-cert-cell a {
+  @apply tw-text-sm tw-mr-3;
+}
+.ecousp-learners-foot {
+  @apply tw-flex tw-justify-between tw-items-center tw-gap-4 tw-flex-wrap tw-mt-4;
+}
+.ecousp-myspace-section.ecousp-invite {
+  @apply tw-flex tw-justify-between tw-items-center tw-gap-6 tw-flex-wrap tw-bg-soft tw-mt-8 tw-px-7 tw-py-6 tw-rounded-2xl;
+}
+.ecousp-myspace-section.ecousp-invite h2 {
+  @apply tw-text-[1.125rem] tw-mb-1;
+}
+@media (max-width: 767.98px) {
+  .ecousp-workshop-head {
+    @apply tw-flex-col tw-items-start;
+  }
+  .ecousp-activities > li {
+    @apply tw-grid-cols-[minmax(0,1fr)] tw-gap-[0.35rem];
+  }
+  .ecousp-submit-form,
+  .ecousp-grant-row {
+    @apply tw-flex-col;
+  }
+  .ecousp-facts {
+    @apply tw-grid-cols-[minmax(0,1fr)] tw-gap-[0.15rem];
+  }
+  .ecousp-facts dd {
+    @apply tw-mb-2;
+  }
+}
+.ecousp-grant-row .btn,
+.ecousp-submit-form .btn {
+  @apply tw-whitespace-nowrap;
+}

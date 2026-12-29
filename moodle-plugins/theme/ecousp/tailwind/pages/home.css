@@ -1,0 +1,227 @@
+/* Accueil : bandeau photo, chiffres clés, partenaires, sections, onglets, bandeau certificat, étapes. */
+
+/* e-COUSP pages sit directly on the white page. */
+.ecousp-frontpage #page.drawers .main-inner,
+.ecousp-wide #page.drawers .main-inner {
+  @apply tw-bg-transparent tw-shadow-none;
+}
+.ecousp-frontpage #page-header,
+.ecousp-landing #page-header {
+  @apply tw-hidden;
+}
+
+/* Site home: full-width bands, content in a centred container. */
+.ecousp-frontpage #page.drawers {
+  @apply tw-px-0;
+}
+.ecousp-frontpage #page.drawers .main-inner {
+  @apply tw-min-h-0 tw-my-0 tw-py-0;
+}
+.ecousp-frontpage #page-content {
+  @apply !tw-pb-0;
+}
+.ecousp-hero {
+  @apply tw-pt-16 tw-pb-14 tw-px-0;
+}
+.ecousp-hero-inner {
+  @apply tw-flex tw-flex-wrap tw-gap-12 tw-items-center;
+}
+.ecousp-hero-text {
+  @apply tw-flex-[1_1_30rem] tw-min-w-0;
+}
+.ecousp-hero-text h1 {
+  @apply tw-text-[clamp(2.2rem,4.6vw,3.4rem)] tw-font-extrabold tw-leading-[1.06] tw-tracking-[-0.035em] tw-mt-0 tw-mb-5 tw-mx-0;
+}
+.ecousp-eyebrow {
+  @apply tw-inline-block tw-text-sm tw-font-semibold tw-text-primary tw-no-underline tw-mt-0 tw-mb-4 tw-mx-0;
+}
+.ecousp-hero-lead {
+  @apply tw-text-[1.1875rem] tw-leading-[1.6] tw-text-muted tw-max-w-[38rem] tw-mt-0 tw-mb-8 tw-mx-0;
+}
+.ecousp-hero-actions {
+  @apply tw-flex tw-flex-wrap tw-gap-3;
+}
+.ecousp-stats {
+  @apply tw-flex tw-flex-wrap tw-gap-[1rem_2.5rem] tw-mt-10 tw-mb-0 tw-mx-0 tw-p-0;
+  list-style: none;
+}
+.ecousp-stats strong {
+  @apply tw-block tw-text-xl tw-font-extrabold tw-leading-[1.2] tw-tracking-[-0.02em] tw-text-ink;
+}
+.ecousp-stats span {
+  @apply tw-text-sm tw-text-muted;
+}
+.ecousp-hero-media {
+  @apply tw-flex-[1_1_24rem] tw-self-center tw-min-w-0 tw-relative;
+}
+.ecousp-hero-photo {
+  @apply tw-block tw-w-full tw-h-auto tw-aspect-[4_/_3] tw-object-cover tw-object-[35%_center] tw-rounded-3xl;
+}
+
+/* Partners. */
+.ecousp-partners {
+  @apply tw-bg-soft tw-border-y-line tw-border-t tw-border-b;
+  border-top-style: solid;
+  border-bottom-style: solid;
+}
+.ecousp-partners-inner {
+  @apply tw-flex tw-flex-wrap tw-gap-[1rem_2.5rem] tw-items-center tw-py-6;
+}
+.ecousp-partners-inner ul {
+  @apply tw-flex tw-flex-wrap tw-gap-[1rem_2.5rem] tw-m-0 tw-p-0;
+  list-style: none;
+}
+.ecousp-partners-inner li {
+  @apply tw-font-bold tw-text-[1.05rem] tw-text-subtle tw-tracking-[-0.01em];
+}
+.ecousp-partners-label {
+  @apply tw-text-sm tw-font-semibold tw-text-muted;
+}
+
+/* Sections. */
+.ecousp-section {
+  @apply tw-pt-14 tw-pb-0 tw-px-0 last:tw-pb-[4.5rem];
+}
+.ecousp-section h2 {
+  @apply tw-font-extrabold tw-text-[clamp(1.5rem,2.6vw,2rem)] tw-m-0;
+}
+.ecousp-section-head {
+  @apply tw-flex tw-flex-wrap tw-justify-between tw-items-end tw-gap-4 tw-mb-6;
+}
+.ecousp-section-head > a {
+  @apply tw-font-semibold;
+}
+.ecousp-tabs {
+  @apply tw-flex tw-flex-wrap tw-gap-2;
+}
+.ecousp-tab {
+  @apply tw-text-sm tw-font-semibold tw-bg-mist tw-text-body tw-cursor-pointer tw-px-4 tw-py-[0.55rem] tw-rounded-[999px] tw-border-0 hover:tw-bg-line aria-pressed:tw-bg-ink aria-pressed:tw-text-white;
+}
+.ecousp-more {
+  @apply tw-text-center tw-mt-8 tw-mb-0 tw-mx-0;
+}
+.ecousp-banner {
+  @apply tw-text-white tw-flex tw-flex-wrap tw-gap-8 tw-items-center tw-justify-between tw-p-12 tw-rounded-3xl;
+  background: radial-gradient(circle at 100% 0, rgba(255, 255, 255, 0.12) 0 22%, transparent 22.5%), #0a58ca;
+}
+.ecousp-banner > div {
+  @apply tw-flex-[1_1_26rem];
+}
+.ecousp-banner h2 {
+  @apply tw-text-white !tw-mb-3;
+}
+.ecousp-banner p {
+  @apply tw-text-primary-soft tw-text-intro tw-max-w-prose tw-m-0;
+}
+.ecousp-banner .btn-light {
+  @apply tw-text-primary tw-bg-white tw-border-white;
+}
+.ecousp-steps {
+  @apply tw-grid tw-grid-cols-[repeat(auto-fit,minmax(15rem,1fr))] tw-gap-[2rem_3rem] tw-mt-6 tw-mb-0 tw-mx-0 tw-p-0;
+  list-style: none;
+}
+.ecousp-steps li {
+  @apply tw-pt-5 tw-border-t-2 tw-border-t-line;
+  border-top-style: solid;
+}
+.ecousp-steps h3 {
+  @apply tw-text-[1.125rem] tw-font-bold tw-mt-0 tw-mb-[0.4rem] tw-mx-0;
+}
+.ecousp-steps p {
+  @apply tw-text-muted tw-max-w-[22rem] tw-m-0;
+}
+@media (max-width: 991.98px) {
+  .ecousp-hero {
+    @apply tw-pt-10 tw-pb-8 tw-px-0;
+  }
+  .ecousp-hero-inner {
+    @apply tw-gap-8;
+  }
+  .ecousp-hero-media {
+    @apply tw-pl-0;
+  }
+}
+@media (max-width: 767.98px) {
+  .ecousp-hero-actions .btn {
+    @apply tw-flex-[1_1_100%];
+  }
+}
+
+/* Site home: a soft colour wash behind the hero, staggered entrance, a floating */
+/* gradient tile behind the photo. */
+.ecousp-hero {
+  @apply tw-relative tw-overflow-hidden;
+  background:
+    radial-gradient(48rem 30rem at 0% 0%, rgba(26, 111, 232, 0.1), transparent 70%),
+    radial-gradient(36rem 24rem at 95% 20%, rgba(18, 164, 192, 0.12), transparent 70%), #fff;
+}
+.ecousp-hero-text > * {
+  @apply tw-animate-rise;
+}
+.ecousp-hero-text > :nth-child(2) {
+  @apply [animation-delay:.08s];
+}
+.ecousp-hero-text > :nth-child(3) {
+  @apply [animation-delay:.16s];
+}
+.ecousp-hero-text > :nth-child(4) {
+  @apply [animation-delay:.24s];
+}
+.ecousp-hero-text > :nth-child(5) {
+  @apply [animation-delay:.32s];
+}
+.ecousp-eyebrow {
+  @apply tw-bg-tint tw-px-[0.85rem] tw-py-[0.35rem] tw-rounded-[999px];
+}
+.ecousp-stats strong {
+  @apply tw-text-primary;
+}
+.ecousp-hero-media {
+  @apply tw-isolate before:tw-content-[""] before:tw-absolute before:tw-z-[-1] before:tw-opacity-90 before:tw-rounded-[2rem] before:tw-left-6 before:tw--right-5 before:tw-top-6 before:tw--bottom-5 after:tw-content-[""] after:tw-absolute after:tw-z-[-1] after:tw-w-28 after:tw-h-28 after:tw-rounded-[50%] after:tw--left-6 after:tw--top-6;
+  @apply tw-animate-pop [animation-duration:1s] [animation-delay:.15s];
+}
+.ecousp-hero-media::before {
+  background: linear-gradient(135deg, #1a6fe8 0%, #0a58ca 45%, #0b2a5b 100%);
+  @apply tw-animate-float;
+}
+.ecousp-hero-media::after {
+  background: radial-gradient(circle, rgba(242, 194, 0, 0.55), rgba(242, 194, 0, 0) 70%);
+}
+.ecousp-hero-photo {
+  @apply tw-shadow-[0_24px_48px_-16px_rgba(11,42,91,0.35)];
+}
+
+/* Certificate banner: the gradient slowly flows. */
+.ecousp-banner {
+  @apply tw-relative tw-overflow-hidden tw-isolate after:tw-content-[""] after:tw-absolute after:tw-z-[-1] after:tw-w-[22rem] after:tw-h-[22rem] after:tw-rounded-[50%] after:tw--right-24 after:tw--top-32;
+  background: linear-gradient(120deg, #0b2a5b, #0a58ca, #1a6fe8, #12a4c0, #0a58ca);
+  background-size: 300% 300%;
+  @apply tw-animate-flow;
+}
+.ecousp-banner::after {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 70%);
+}
+.ecousp-tab {
+  @apply hover:tw--translate-y-px aria-pressed:tw-bg-primary;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Sections and cards appear as they scroll into view: the footer script marks the */
+/* ones below the fold, then adds .ecousp-in once they are seen (and keeps it). */
+.ecousp-reveal-item {
+  @apply tw-opacity-0 tw-translate-y-6;
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ecousp-reveal-item.ecousp-in {
+  @apply tw-opacity-100 tw-transform-none;
+}
+@media (max-width: 991.98px) {
+  .ecousp-hero-media {
+    @apply before:tw-left-4 before:tw--right-3 before:tw-top-4 before:tw--bottom-3;
+  }
+}

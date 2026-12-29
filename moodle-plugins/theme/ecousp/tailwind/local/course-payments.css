@@ -1,0 +1,39 @@
+/* Prix sur la fiche d'une formation et paiements dans Mon espace. */
+
+/* Price on the course page. */
+.ecousp-course-price {
+  @apply tw-text-xl tw-font-bold tw-text-ink tw-tabular-nums tw-mt-0 tw-mb-3 tw-mx-0;
+}
+.ecousp-course-pricenote {
+  @apply tw-text-meta tw-text-muted tw-mt-2 tw-mb-0 tw-mx-0;
+}
+
+/* Payments in "My space". */
+.ecousp-pay-list {
+  @apply tw-border tw-bg-white tw-m-0 tw-p-0 tw-rounded-2xl tw-border-solid tw-border-line;
+  list-style: none;
+}
+.ecousp-pay-item {
+  @apply tw-grid tw-grid-cols-[minmax(0,1fr)_auto_8rem] tw-gap-4 tw-items-center tw-px-5 tw-py-4;
+}
+.ecousp-pay-item + .ecousp-pay-item {
+  @apply tw-border-t-line tw-border-t;
+  border-top-style: solid;
+}
+.ecousp-pay-body h3 {
+  @apply tw-text-base tw-font-semibold tw-text-ink tw-mt-0 tw-mb-1 tw-mx-0;
+}
+.ecousp-pay-amount {
+  @apply tw-flex tw-flex-col tw-items-end tw-gap-1 tw-tabular-nums tw-text-ink;
+}
+.ecousp-pay-cta {
+  @apply tw-text-right tw-text-sm tw-font-semibold;
+}
+@media (max-width: 575.98px) {
+  .ecousp-pay-item {
+    @apply tw-grid-cols-[minmax(0,1fr)_auto];
+  }
+  .ecousp-pay-cta {
+    @apply tw-col-span-full tw-text-left;
+  }
+}

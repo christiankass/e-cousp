@@ -1,0 +1,167 @@
+/* Création de compte : panneau de présentation à côté du formulaire, champs groupés par section. */
+
+/* Account creation: presentation panel next to the form, fields grouped by section. */
+#page-login-signup .login-container {
+  @apply !tw-w-auto tw-max-w-5xl tw-overflow-hidden tw-p-0;
+}
+#page-login-signup .login-logo {
+  @apply tw-hidden;
+}
+.ecousp-signup-page {
+  @apply tw-grid tw-grid-cols-[minmax(0,5fr)_minmax(0,7fr)];
+}
+.ecousp-signup-aside {
+  @apply tw-bg-tint tw-flex tw-flex-col tw-px-10 tw-py-12 tw-border-r-line tw-border-r;
+  border-right-style: solid;
+}
+.ecousp-signup-logo {
+  @apply tw-w-[5.5rem] tw-h-auto tw-bg-white tw-mb-6 tw-p-[0.35rem] tw-rounded-xl;
+}
+.ecousp-signup-kicker {
+  @apply tw-font-bold tw-text-ink tw-mb-2;
+}
+.ecousp-signup-kicker span {
+  @apply tw-text-primary;
+}
+.ecousp-signup-pitch {
+  @apply tw-text-[1.625rem] tw-leading-tight tw-tracking-[-0.01em] tw-mb-7;
+}
+.ecousp-signup-benefits {
+  @apply tw-mt-0 tw-mb-8 tw-mx-0 tw-p-0;
+  list-style: none;
+}
+.ecousp-signup-benefits li {
+  @apply tw-relative tw-text-body tw-mb-4 tw-pl-8 before:tw-content-[""] before:tw-absolute before:tw-w-5 before:tw-h-5 before:tw-rounded-[50%] before:tw-left-0 before:tw-top-[0.1rem];
+}
+.ecousp-signup-benefits li::before {
+  background: #0a58ca
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 10.5l3 3 6-7'/%3E%3C/svg%3E")
+    center / 100% no-repeat;
+}
+.ecousp-signup-login {
+  @apply tw-text-muted tw-mt-auto tw-mb-0 tw-mx-0;
+}
+.ecousp-signup-login a {
+  @apply tw-font-semibold;
+}
+.ecousp-signup-main {
+  @apply tw-pt-12 tw-pb-9 tw-px-11;
+}
+.ecousp-signup-main .login-heading {
+  @apply tw-text-[1.875rem] tw-mb-[0.35rem];
+}
+.ecousp-signup-intro {
+  @apply tw-text-muted tw-mb-2;
+}
+.ecousp-signup-note {
+  @apply tw-text-meta tw-text-muted tw-m-0;
+}
+.ecousp-signup-main form.mform {
+  @apply tw-grid tw-grid-cols-[minmax(0,1fr)_minmax(0,1fr)] tw-gap-x-4;
+}
+.ecousp-signup-main form.mform > * {
+  @apply tw-col-span-full;
+}
+.ecousp-signup-main {
+  /* Fields that sit side by side. */
+}
+.ecousp-signup-main #fitem_id_firstname,
+.ecousp-signup-main #fitem_id_lastname,
+.ecousp-signup-main #fitem_id_country,
+.ecousp-signup-main #fitem_id_profile_field_ecouspprovince {
+  @apply tw-col-auto;
+}
+.ecousp-signup-main .fitem {
+  @apply !tw-mb-4;
+}
+.ecousp-signup-main .col-form-label {
+  @apply tw-font-semibold tw-text-sm tw-text-body tw-pt-0 tw-pb-[0.3rem];
+}
+.ecousp-signup-main .form-control,
+.ecousp-signup-main .form-select,
+.ecousp-signup-main .custom-select {
+  @apply tw-w-full tw-max-w-none tw-h-11;
+}
+.ecousp-signup-main {
+  /* Required fields: a discreet asterisk instead of the red icon. */
+}
+.ecousp-signup-main .form-label-addon .text-danger .icon {
+  @apply tw-hidden;
+}
+.ecousp-signup-main .form-label-addon .text-danger {
+  @apply after:tw-content-["*"] after:tw-text-danger after:tw-font-bold after:tw-ml-[0.15rem];
+}
+.ecousp-signup-main .fdescription.required,
+.ecousp-signup-main .btn-cancel {
+  @apply tw-hidden;
+}
+.ecousp-signup-main #fitem_id_passwordpolicyinfo {
+  @apply tw--mt-2;
+}
+.ecousp-signup-main #fitem_id_passwordpolicyinfo .col-form-label {
+  @apply !tw-hidden;
+}
+.ecousp-signup-main #fitem_id_passwordpolicyinfo .form-control-static {
+  @apply tw-text-meta tw-text-muted tw-p-0;
+}
+.ecousp-signup-main {
+  /* The fields of the "COUSP" fieldset (the province) join the grid of the form. */
+}
+.ecousp-signup-main .ecousp-signup-extra,
+.ecousp-signup-main .ecousp-signup-extra .fcontainer {
+  @apply tw-contents;
+}
+.ecousp-signup-main .ecousp-signup-extra > .d-flex {
+  @apply first-of-type:!tw-hidden;
+}
+.ecousp-signup-main #fgroup_id_buttonar {
+  @apply tw-mt-3;
+}
+.ecousp-signup-main #fgroup_id_buttonar .fitem {
+  @apply tw-w-full !tw-mb-3;
+}
+.ecousp-signup-main #fgroup_id_buttonar span[data-fieldtype='submit'],
+.ecousp-signup-main #fgroup_id_buttonar #id_submitbutton {
+  @apply tw-w-full;
+}
+.ecousp-signup-main #fgroup_id_buttonar #id_submitbutton {
+  @apply tw-text-base tw-px-4 tw-py-[0.8rem];
+}
+.ecousp-signup-section {
+  @apply tw-text-meta tw-font-bold tw-uppercase tw-tracking-[0.06em] tw-text-primary tw-col-span-full tw-mt-7 tw-mb-[0.9rem] tw-mx-0 tw-pt-5 tw-border-t-line tw-border-t;
+  border-top-style: solid;
+}
+@media (max-width: 991.98px) {
+  .ecousp-signup-page {
+    @apply tw-grid-cols-[1fr];
+  }
+  .ecousp-signup-aside {
+    @apply tw-px-6 tw-py-7 tw-border-r-0 tw-border-b-line tw-border-b;
+    border-bottom-style: solid;
+  }
+  .ecousp-signup-benefits {
+    @apply tw-hidden;
+  }
+  .ecousp-signup-login {
+    @apply tw-mt-4;
+  }
+  .ecousp-signup-pitch {
+    @apply tw-text-[1.25rem] tw-mb-0;
+  }
+  .ecousp-signup-logo {
+    @apply tw-w-14 tw-mb-4;
+  }
+  .ecousp-signup-main {
+    @apply tw-px-6 tw-py-7;
+  }
+}
+@media (max-width: 767.98px) {
+  .ecousp-signup-main form.mform {
+    @apply tw-grid-cols-[minmax(0,1fr)];
+  }
+}
+@media (max-width: 991.98px) {
+  .ecousp-signup-aside {
+    @apply tw-border-b-0;
+  }
+}

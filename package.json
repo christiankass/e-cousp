@@ -1,0 +1,12 @@
+{
+  "name": "e-cousp",
+  "private": true,
+  "description": "Outils de développement d'e-COUSP : compilation de la feuille Tailwind CSS du thème.",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i moodle-plugins/theme/ecousp/tailwind/ecousp.css -o moodle-plugins/theme/ecousp/style/ecousp.css --minify",
+    "watch:css": "tailwindcss -c tailwind.config.js -i moodle-plugins/theme/ecousp/tailwind/ecousp.css -o moodle-plugins/theme/ecousp/style/ecousp.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
